@@ -174,6 +174,30 @@ footer{background:var(--teal);color:#a9c6cc;padding:38px 0 calc(38px + max(env(s
 .foot b{color:#fff;font-family:Archivo}
 .foot a{color:var(--gold);font-weight:700;text-decoration:none;padding:8px 2px;display:inline-block}
 
+
+/* support + legal */
+#support{background:var(--surface);border-block:1px solid var(--line)}
+.support-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch}
+.support-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.support-card h3{font-size:1.25rem;margin-bottom:10px}
+.support-card p{color:var(--muted);margin-bottom:14px}
+.support-mail{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;font-size:1.02rem;color:var(--teal3);word-break:break-all}
+@media(prefers-color-scheme:dark){.support-mail{color:var(--gold)}}
+.support-list{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-weight:600}
+.support-list li{display:flex;gap:10px}
+.support-list li::before{content:"✓";color:var(--good);font-weight:900}
+@media(max-width:860px){.support-grid{grid-template-columns:1fr}}
+.legal{max-width:860px;margin-inline:auto}
+.legal-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px 32px;margin-bottom:18px;scroll-margin-top:84px}
+.legal-block h3{font-size:1.35rem;margin-bottom:6px}
+.legal-block .updated{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.legal-block h4{font-family:Archivo,system-ui,sans-serif;font-size:1rem;margin:18px 0 6px}
+.legal-block p,.legal-block li{color:var(--muted)}
+.legal-block ul{margin:6px 0;padding-left:20px;display:grid;gap:6px}
+.legal-block a{color:var(--teal3);font-weight:700}
+@media(prefers-color-scheme:dark){.legal-block a{color:var(--gold)}}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+
 /* lightbox */
 .lb{position:fixed;inset:0;background:rgba(4,20,26,.92);z-index:100;display:none;place-items:center;padding:22px}
 .lb.open{display:grid}
@@ -192,6 +216,7 @@ figure{margin:0}
       <a href="#systems">The 5 systems</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
+      <a href="#support">Support</a>
       <a href="#pricing" class="nav-cta">Get it — from $49</a>
     </nav>
   </div>
@@ -434,6 +459,90 @@ figure{margin:0}
   </div>
 </section>
 
+
+<section id="support">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Contact &amp; support</span>
+      <h2>Real support, from the person who built it</h2>
+      <p>Agency Client OS is built and supported by Karim Ali, a Google Sheets &amp; Excel systems builder. If something doesn't work as described, email support — no ticket portals, no chatbots.</p>
+    </div>
+    <div class="support-grid">
+      <div class="support-card">
+        <h3>Email support</h3>
+        <p><a class="support-mail" href="mailto:mikellaly1520@gmail.com">mikellaly1520@gmail.com</a></p>
+        <p>Replies within <b>2 business days</b>. Support covers setup questions, formula behavior, and the Apps Script automation setup described in the guides.</p>
+        <a class="btn btn-teal" href="mailto:mikellaly1520@gmail.com?subject=Agency%20Client%20OS%20support">Email support</a>
+      </div>
+      <div class="support-card">
+        <h3>To get a fast answer, include</h3>
+        <ul class="support-list">
+          <li>The system name (e.g. CRM Lead Tracker)</li>
+          <li>Excel or Google Sheets, and your plan (Standard / Pro)</li>
+          <li>A screenshot of the issue — no client data needed</li>
+          <li>What you expected vs. what happened</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="legal" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" style="margin-inline:auto;text-align:center">
+      <span class="kicker">The fine print, in plain language</span>
+      <h2>Terms, privacy &amp; refunds</h2>
+    </div>
+    <div class="legal">
+
+      <article class="legal-block" id="terms">
+        <h3>Terms of Use</h3>
+        <p class="updated">Last updated: 13 December 2026</p>
+        <h4>What you are buying</h4>
+        <p>Agency Client OS is a digital bundle of Excel &amp; Google Sheets systems for small agencies and consultants. Standard ($49, one-time) includes the CRM Lead Tracker, Marketing &amp; Social KPI, and Sales KPI Dashboard. Pro ($79, one-time) includes all five systems, adding the Automated Email Reports and Automated PDF Reports with their Apps Script code, plus future updates of this bundle. Each system includes a sample copy, a blank copy, and a PDF quick-start guide, delivered as a digital download.</p>
+        <h4>License</h4>
+        <ul>
+          <li>Use the systems inside your own agency or business, and share the reports and dashboards you produce with your clients.</li>
+          <li>Do not resell, redistribute, sublicense, or share the files or Apps Script code themselves, in whole or in part, as a product or free download.</li>
+        </ul>
+        <h4>Honest limits</h4>
+        <ul>
+          <li>This is a spreadsheet system, not SaaS, and not accounting, tax, or invoicing-compliance software. You remain responsible for verifying figures before acting on them.</li>
+          <li>Capacity is 500 rows per main table, 200 campaigns, and 50 sales reps, as described on this page.</li>
+          <li>The automations run in Google Sheets via Apps Script inside your own Google account and require the one-time setup in the guide. Excel files work standalone without the automations.</li>
+        </ul>
+        <h4>Support &amp; updates</h4>
+        <p>Email support at <a href="mailto:mikellaly1520@gmail.com">mikellaly1520@gmail.com</a>, with replies within 2 business days. Pro includes future updates of this bundle; Standard includes the version purchased.</p>
+        <h4>Disclaimer</h4>
+        <p>The product is provided as described on this page. To the extent permitted by law, liability is limited to the amount you paid for the product. If any part of these terms is unenforceable, the rest remains in effect.</p>
+      </article>
+
+      <article class="legal-block" id="privacy">
+        <h3>Privacy Policy</h3>
+        <p class="updated">Last updated: 13 December 2026</p>
+        <h4>This website</h4>
+        <p>This is a static product page. It has no user accounts, sets no advertising cookies, and runs no analytics or tracking scripts. Your browser may load fonts from Google Fonts, which is subject to Google's privacy policy.</p>
+        <h4>Email contact</h4>
+        <p>If you email support, your email address and message are used only to reply to you and resolve your issue. They are not sold or added to marketing lists.</p>
+        <h4>Checkout</h4>
+        <p>Purchases are processed by the marketplace or checkout provider you buy through (for example Gumroad or AppSumo). Payment details go to that provider, not to us, and their privacy policies apply to the transaction.</p>
+        <h4>Your spreadsheet data</h4>
+        <p>The systems and Apps Script automations run in your own Excel files and Google account. We receive none of your client, lead, campaign, or sales data.</p>
+      </article>
+
+      <article class="legal-block" id="refunds">
+        <h3>Refund Policy</h3>
+        <p class="updated">Last updated: 13 December 2026</p>
+        <h4>Marketplace purchases</h4>
+        <p>If you buy Agency Client OS through a marketplace, that marketplace's refund policy and window apply to your purchase — for example, AppSumo's 60-day refund window on AppSumo purchases, and Gumroad's policy on Gumroad purchases. Refunds are requested through the channel you bought from.</p>
+        <h4>If something is wrong</h4>
+        <p>If a file is defective, missing, or materially different from the description on this page, email <a href="mailto:mikellaly1520@gmail.com">mikellaly1520@gmail.com</a> first. We will fix the issue or help you obtain a refund through your purchase channel. Because this is an instantly downloadable digital product, please check the stated limits before buying: Excel &amp; Google Sheets systems, 500 rows per main table, and automations that run in Google Sheets only.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 <section class="final">
   <div class="wrap">
     <h2>Your next client report could already be written.</h2>
@@ -445,7 +554,13 @@ figure{margin:0}
 <footer>
   <div class="wrap foot">
     <div><b>Agency Client OS</b> by Karim Ali — Excel &amp; Google Sheets systems for small businesses and agencies.</div>
-    <div>Support: <a href="mailto:mikellaly1520@gmail.com">mikellaly1520@gmail.com</a></div>
+    <div class="foot-links">
+      <a href="#support">Support</a>
+      <a href="#terms">Terms of Use</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#refunds">Refund Policy</a>
+      <a href="mailto:mikellaly1520@gmail.com">mikellaly1520@gmail.com</a>
+    </div>
   </div>
 </footer>
 
