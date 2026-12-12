@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agency Client OS — Web App</title>
+<meta name="description" content="Agency Client OS web app: CRM pipeline, marketing KPIs, sales KPIs and client reports, with license activation and CSV import/export.">
+<style>
+:root{--bg:#f4f7f8;--card:#fff;--ink:#102a33;--mut:#5b7480;--teal:#0b5568;--teal2:#0e7490;--gold:#f5b731;--line:#dbe7eb;--bad:#c0392b;--ok:#177245}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--teal2)}button{cursor:pointer;font:inherit}
+.top{background:linear-gradient(140deg,#07303d,#0b5568);color:#fff;padding:18px 0}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}.toprow{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-size:1.45rem;font-weight:900}.brand span{color:var(--gold)}.sub{color:#bcd6dd;font-size:.92rem;margin-top:3px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px;font-size:.88rem;font-weight:700}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav button{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;font-weight:800;color:var(--teal)}nav button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(7,48,61,.06)}
+.kpi b{font-size:1.8rem;display:block}.kpi span{color:var(--mut);font-weight:700;font-size:.88rem}
+section{display:none}section.on{display:block}h2{margin:8px 0 14px}.mut{color:var(--mut)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.btn{background:var(--teal);color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:800}.btn.gold{background:var(--gold);color:#3a2a00}.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--line)}.btn.small{padding:6px 10px;font-size:.85rem}.btn.danger{background:#fdecea;color:var(--bad)}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:.95rem}th{color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.bar{height:12px;background:#e6eff2;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--gold))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.split{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+#gate{position:fixed;inset:0;background:rgba(4,32,41,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}#gate.on{display:flex}
+.gatecard{background:#fff;max-width:460px;width:100%;border-radius:20px;padding:28px}.gatecard h2{margin-top:0}.err{color:var(--bad);font-weight:700;min-height:1.2em}.ok{color:var(--ok);font-weight:800}
+footer{color:var(--mut);padding:30px 0;font-size:.9rem}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}table{font-size:.85rem}}
+</style></head><body>
+<header class="top"><div class="wrap toprow">
+<div><div class="brand">Agency Client <span>OS</span></div><div class="sub">Client management software · CRM, marketing &amp; sales KPIs, reports</div></div>
+<div class="row"><span class="pill" id="licPill">Demo mode</span><button class="btn gold" id="activateBtn">Activate license</button></div>
+</div></header>
+<main class="wrap">
+<nav id="tabs">
+<button data-t="dash" class="on">Dashboard</button><button data-t="crm">CRM Pipeline</button><button data-t="mkt">Marketing KPI</button><button data-t="sales">Sales KPI</button><button data-t="reports">Reports</button>
+</nav>
+<div class="row" style="margin-bottom:16px">
+<label class="pill" style="background:#fff;color:var(--ink);border-color:var(--line)"><input type="checkbox" id="sampleToggle" style="width:auto"> Sample data</label>
+<select id="csvModule" style="width:auto"><option value="leads">CRM leads</option><option value="campaigns">Campaigns</option><option value="sales">Sales</option></select>
+<button class="btn ghost" id="exportBtn">Export CSV</button>
+<label class="btn ghost">Import CSV<input type="file" id="importFile" accept=".csv,text/csv" hidden></label>
+<a href="../">← Product site</a>
+</div>
+
+<section id="dash" class="on">
+<div class="grid" id="kpis"></div>
+<div class="split" style="margin-top:14px">
+<div class="card"><h2>Pipeline by stage</h2><div id="pipeChart"></div></div>
+<div class="card"><h2>Marketing reach by channel</h2><canvas id="mktChart" width="520" height="260" style="width:100%"></canvas></div>
+</div>
+</section>
+
+<section id="crm"><div class="card"><h2>CRM leads pipeline</h2>
+<form id="leadForm"><input name="name" placeholder="Lead name" required><input name="company" placeholder="Company"><input name="value" type="number" min="0" step="any" placeholder="Deal value $" required>
+<select name="stage"><option>New</option><option>Qualified</option><option>Proposal</option><option>Won</option><option>Lost</option></select><input name="due" type="date"><button class="btn">Save lead</button></form>
+<table><thead><tr><th>Lead</th><th>Company</th><th>Value</th><th>Stage</th><th>Follow-up</th><th></th></tr></thead><tbody id="leadRows"></tbody></table>
+</div></section>
+
+<section id="mkt"><div class="card"><h2>Marketing KPI</h2>
+<form id="campForm"><input name="name" placeholder="Campaign" required><select name="channel"><option>Instagram</option><option>Facebook</option><option>Google Ads</option><option>TikTok</option><option>Email</option><option>Other</option></select>
+<input name="reach" type="number" min="0" placeholder="Reach" required><input name="leads" type="number" min="0" placeholder="Leads" required><input name="spend" type="number" min="0" step="any" placeholder="Spend $"><button class="btn">Save campaign</button></form>
+<table><thead><tr><th>Campaign</th><th>Channel</th><th>Reach</th><th>Leads</th><th>Spend</th><th>Cost / lead</th><th></th></tr></thead><tbody id="campRows"></tbody></table>
+</div></section>
+
+<section id="sales"><div class="card"><h2>Sales KPI</h2>
+<form id="saleForm"><input name="rep" placeholder="Sales rep" required><input name="month" type="month" required><input name="amount" type="number" min="0" step="any" placeholder="Sales $" required><input name="target" type="number" min="1" step="any" placeholder="Target $" required><button class="btn">Save sales</button></form>
+<div id="saleRows"></div>
+</div></section>
+
+<section id="reports"><div class="card"><h2>Client report</h2><div id="reportBox"></div>
+<div class="row" style="margin-top:14px"><button class="btn" onclick="window.print()">Print / save PDF</button><button class="btn ghost" id="copyReport">Copy report text</button></div>
+<p class="mut">Reports are generated from the data in this app. The Pro Google Sheets add-on system also emails scheduled PDF reports from your own Google account.</p>
+</div></section>
+<footer>Agency Client OS · Data is stored locally in your browser (localStorage). Support: <a href="mailto:mikellaly1520@gmail.com">mikellaly1520@gmail.com</a></footer>
+</main>
+
+<div id="gate"><div class="gatecard">
+<h2>Activate Agency Client OS</h2>
+<p class="mut">Enter the license key from your purchase confirmation. Format: ACO-XXXX-XXXX-XXXX</p>
+<input id="licKey" placeholder="ACO-XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase">
+<p class="err" id="licErr"></p>
+<div class="row"><button class="btn gold" id="licGo">Activate</button><button class="btn ghost" id="licDemo">Continue in demo mode</button></div>
+</div></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), money=n=>"$"+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:0});
+const sampleData=()=>({leads:[
+{id:1,name:"Sarah Mitchell",company:"Bloom Skincare",value:8500,stage:"Proposal",due:"2026-12-18"},
+{id:2,name:"Omar Haddad",company:"FitFuel Gyms",value:6200,stage:"Qualified",due:"2026-12-16"},
+{id:3,name:"Lena Brooks",company:"Northwind Dental",value:12000,stage:"Won",due:"2026-12-10"},
+{id:4,name:"Marco Ruiz",company:"Casa Verde Hotels",value:9800,stage:"New",due:"2026-12-20"},
+{id:5,name:"Priya Nair",company:"CloudNest SaaS",value:15000,stage:"Proposal",due:"2026-12-19"}],
+campaigns:[
+{id:1,name:"Winter Glow Launch",channel:"Instagram",reach:148200,leads:842,spend:1260},
+{id:2,name:"Search — Dental Implants",channel:"Google Ads",reach:38200,leads:391,spend:2140},
+{id:3,name:"Retargeting Q4",channel:"Facebook",reach:76400,leads:512,spend:890},
+{id:4,name:"Newsletter December",channel:"Email",reach:18900,leads:204,spend:60}],
+sales:[
+{id:1,rep:"Alex Carter",month:"2026-12",amount:18980,target:20000},
+{id:2,rep:"Maya Chen",month:"2026-12",amount:16450,target:18000},
+{id:3,rep:"Jordan Lee",month:"2026-12",amount:11230,target:15000}]});
+let state;
+try{state=JSON.parse(localStorage.getItem("aco_data_v1"))||null}catch(e){state=null}
+if(!state||!state.mine)state={mode:"sample",sample:sampleData(),mine:{leads:[],campaigns:[],sales:[]}};
+let editId={leads:null,campaigns:null,sales:null};
+const db=()=>state[state.mode];
+const save=()=>localStorage.setItem("aco_data_v1",JSON.stringify(state));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function render(){
+ const d=db();
+ $("#sampleToggle").checked=state.mode==="sample";
+ const open=d.leads.filter(l=>!["Won","Lost"].includes(l.stage));
+ const pipe=open.reduce((a,l)=>a+ +l.value,0), won=d.leads.filter(l=>l.stage==="Won").reduce((a,l)=>a+ +l.value,0);
+ const reach=d.campaigns.reduce((a,c)=>a+ +c.reach,0), mLeads=d.campaigns.reduce((a,c)=>a+ +c.leads,0);
+ const sales=d.sales.reduce((a,s)=>a+ +s.amount,0), target=d.sales.reduce((a,s)=>a+ +s.target,0);
+ $("#kpis").innerHTML=[[money(pipe),"Open pipeline"],[money(won),"Won deals"],[reach.toLocaleString(),"Campaign reach"],[mLeads.toLocaleString(),"Marketing leads"],[money(sales),"Sales this period"],[(target?Math.round(sales/target*100):0)+"%","Of sales target"],[open.length,"Open leads"],[d.campaigns.length,"Active campaigns"]]
+ .map(x=>`<div class="card kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+ const stages=["New","Qualified","Proposal","Won","Lost"];
+ $("#pipeChart").innerHTML=stages.map(st=>{const v=d.leads.filter(l=>l.stage===st).reduce((a,l)=>a+ +l.value,0);const mx=Math.max(1,...stages.map(s2=>d.leads.filter(l=>l.stage===s2).reduce((a,l)=>a+ +l.value,0)));
+ return `<p><b>${st}</b> · ${money(v)}</p><div class="bar"><i style="width:${Math.round(v/mx*100)}%"></i></div>`}).join("");
+ drawChart(d);
+ $("#leadRows").innerHTML=d.leads.map(l=>`<tr><td>${esc(l.name)}</td><td>${esc(l.company)}</td><td>${money(l.value)}</td><td>${esc(l.stage)}</td><td>${esc(l.due)}</td><td><button class="btn ghost small" data-edit="leads:${l.id}">Edit</button> <button class="btn danger small" data-del="leads:${l.id}">Delete</button></td></tr>`).join("")||`<tr><td colspan="6" class="mut">No leads yet — add one above or import CSV.</td></tr>`;
+ $("#campRows").innerHTML=d.campaigns.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.channel)}</td><td>${(+c.reach).toLocaleString()}</td><td>${(+c.leads).toLocaleString()}</td><td>${money(c.spend)}</td><td>${c.leads?money(c.spend/c.leads):"—"}</td><td><button class="btn ghost small" data-edit="campaigns:${c.id}">Edit</button> <button class="btn danger small" data-del="campaigns:${c.id}">Delete</button></td></tr>`).join("")||`<tr><td colspan="7" class="mut">No campaigns yet.</td></tr>`;
+ $("#saleRows").innerHTML=d.sales.map(s=>{const p=s.target?Math.min(100,Math.round(s.amount/s.target*100)):0;return `<div style="margin:14px 0"><b>${esc(s.rep)}</b> · ${esc(s.month)} · ${money(s.amount)} / ${money(s.target)} (${p}%) <button class="btn ghost small" data-edit="sales:${s.id}">Edit</button> <button class="btn danger small" data-del="sales:${s.id}">Delete</button><div class="bar" style="margin-top:6px"><i style="width:${p}%"></i></div></div>`}).join("")||`<p class="mut">No sales records yet.</p>`;
+ $("#reportBox").innerHTML=`<p><b>Pipeline:</b> ${money(pipe)} open across ${open.length} leads · <b>Won:</b> ${money(won)}</p>
+ <p><b>Marketing:</b> ${reach.toLocaleString()} reach, ${mLeads.toLocaleString()} leads${mLeads?", "+money(d.campaigns.reduce((a,c)=>a+ +c.spend,0)/mLeads)+" average cost per lead":""}</p>
+ <p><b>Sales:</b> ${money(sales)} of ${money(target)} target (${target?Math.round(sales/target*100):0}%)</p>`;
+ save();
+}
+function drawChart(d){
+ const cv=$("#mktChart"),ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);
+ const by={};d.campaigns.forEach(c=>by[c.channel]=(by[c.channel]||0)+ +c.reach);
+ const rows=Object.entries(by),mx=Math.max(1,...rows.map(r=>r[1]));
+ rows.forEach((r,i)=>{const y=24+i*52,h=30,w=(cv.width-170)*r[1]/mx;
+ ctx.fillStyle="#0e7490";ctx.fillRect(130,y,w,h);ctx.fillStyle="#102a33";ctx.font="14px system-ui";
+ ctx.fillText(r[0],8,y+20);ctx.fillText(r[1].toLocaleString(),140+w,y+20);});
+ if(!rows.length){ctx.fillStyle="#5b7480";ctx.font="15px system-ui";ctx.fillText("No campaign data yet",20,40);}
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));});
+$("#sampleToggle").onchange=e=>{state.mode=e.target.checked?"sample":"mine";render();};
+function bindForm(formId,mod,fields){
+ $(formId).onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),rec={};
+ fields.forEach(f=>rec[f]=fd.get(f));
+ ["value","reach","leads","spend","amount","target"].forEach(f=>{if(f in rec)rec[f]=Number(rec[f]||0)});
+ if(editId[mod]){Object.assign(db()[mod].find(r=>r.id===editId[mod]),rec);editId[mod]=null;}
+ else{rec.id=Date.now();db()[mod].push(rec);}
+ e.target.reset();render();};
+}
+bindForm("#leadForm","leads",["name","company","value","stage","due"]);
+bindForm("#campForm","campaigns",["name","channel","reach","leads","spend"]);
+bindForm("#saleForm","sales",["rep","month","amount","target"]);
+document.body.addEventListener("click",e=>{
+ const del=e.target.dataset.del,ed=e.target.dataset.edit;
+ if(del){const[mod,id]=del.split(":");state[state.mode][mod]=db()[mod].filter(r=>r.id!=id);render();}
+ if(ed){const[mod,id]=ed.split(":");const rec=db()[mod].find(r=>r.id==id);editId[mod]=rec.id;
+  const form={leads:"#leadForm",campaigns:"#campForm",sales:"#saleForm"}[mod];
+  Object.entries(rec).forEach(([k,v])=>{const el=$(form+" [name='"+k+"']");if(el)el.value=v;});
+  document.querySelector(`#tabs button[data-t="${{leads:"crm",campaigns:"mkt",sales:"sales"}[mod]}"]`).click();}
+});
+const csvEsc=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+$("#exportBtn").onclick=()=>{
+ const mod=$("#csvModule").value,rows=db()[mod];
+ const cols=rows.length?Object.keys(rows[0]).filter(c=>c!=="id"):{leads:["name","company","value","stage","due"],campaigns:["name","channel","reach","leads","spend"],sales:["rep","month","amount","target"]}[mod];
+ const csv=[cols.join(","),...rows.map(r=>cols.map(c=>csvEsc(r[c])).join(","))].join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="agency-client-os-"+mod+".csv";a.click();URL.revokeObjectURL(a.href);};
+$("#importFile").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;const mod=$("#csvModule").value;
+ f.text().then(t=>{const lines=t.trim().split(/\r?\n/);if(lines.length<2)return;
+ const cols=lines[0].split(",").map(c=>c.trim().replace(/^"|"$/g,""));
+ lines.slice(1).forEach(line=>{const vals=line.match(/("([^"]|"")*"|[^,]*)/g).filter((_,i)=>i%2===0).map(v=>v.replace(/^"|"$/g,"").replace(/""/g,'"'));
+ const rec={id:Date.now()+Math.random()};cols.forEach((c,i)=>{rec[c]=isNaN(vals[i])||vals[i]===""?vals[i]:Number(vals[i]);});
+ if(mod==="leads"&&!rec.stage)rec.stage="New";db()[mod].push(rec);});
+ render();alert("CSV imported into "+mod+".");});e.target.value="";};
+$("#copyReport").onclick=()=>navigator.clipboard.writeText($("#reportBox").innerText).then(()=>alert("Report copied."));
+
+// License keys: ACO-XXXX-XXXX-XXXX, last 2 chars are a base36 checksum of the 10-char payload.
+function validKey(raw){
+ const k=String(raw||"").trim().toUpperCase();
+ if(!/^ACO-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(k))return false;
+ const body=k.replace(/-/g,"").slice(3),payload=body.slice(0,10),chk=body.slice(10);
+ const C="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";let s=0;
+ for(let i=0;i<payload.length;i++)s+=(i+1)*payload.charCodeAt(i);
+ s%=1296;return chk===C[Math.floor(s/36)]+C[s%36];
+}
+function licUI(){
+ const lic=localStorage.getItem("aco_license");
+ $("#licPill").textContent=lic?"Licensed ✓ "+lic.slice(0,8)+"…":"Demo mode";
+}
+$("#activateBtn").onclick=()=>$("#gate").classList.add("on");
+$("#licDemo").onclick=()=>$("#gate").classList.remove("on");
+$("#licGo").onclick=()=>{
+ const k=$("#licKey").value.trim().toUpperCase();
+ if(validKey(k)){localStorage.setItem("aco_license",k);$("#licErr").innerHTML="<span class='ok'>License activated. Thank you!</span>";licUI();
+ setTimeout(()=>$("#gate").classList.remove("on"),700);}
+ else $("#licErr").textContent="That key is not valid. Check it and try again, or email support.";
+};
+if(!localStorage.getItem("aco_license")&&!sessionStorage.getItem("aco_demo_seen")){$("#gate").classList.add("on");sessionStorage.setItem("aco_demo_seen","1");}
+licUI();render();
+</script></body></html>
