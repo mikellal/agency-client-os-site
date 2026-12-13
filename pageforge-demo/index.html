@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PageForge — PDF Tools SaaS (PHP) | Live Demo</title>
+<meta name="description" content="PageForge is a PHP 8 PDF tools SaaS with 14 tools, admin panel, pricing plans, Stripe and PayPal payments, SEO and PWA support. No database required.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:#0b1020;color:#e8ecf8}a{color:#8ab4ff}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:800;font-size:24px}.logo span{color:#ff5c5c}.btn{background:#ff5c5c;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:#1b2447;color:#e8ecf8;border:1px solid #33406e}.hero{text-align:center;padding:56px 0 34px}h1{font-size:52px;line-height:1.05;margin:14px 0}h1 em{color:#ff5c5c;font-style:normal}
+.sub{color:#aab4d4;font-size:19px;max-width:720px;margin:auto}.badge{display:inline-block;background:#16204a;border:1px solid #2b3a75;padding:6px 14px;border-radius:99px;color:#bcd0ff;font-size:13px}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px 0}.stat{background:#121a38;border:1px solid #24305e;border-radius:14px;padding:16px 24px}.stat b{font-size:24px;display:block}.stat small{color:#93a1c7}
+h2{font-size:32px;margin:52px 0 8px}.lead{color:#aab4d4;margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.tool{background:#121a38;border:1px solid #24305e;border-radius:16px;padding:20px;text-align:left;color:inherit;cursor:pointer;font:inherit}.tool:hover,.tool.on{border-color:#ff5c5c;background:#171f42}
+.tool .ic{font-size:28px}.tool h3{margin:10px 0 6px;font-size:17px}.tool p{margin:0;color:#93a1c7;font-size:14px;line-height:1.5}
+.panel{background:#121a38;border:1px dashed #3a4a8a;border-radius:18px;padding:34px;text-align:center;margin-top:20px}.panel h3{margin:0 0 8px;font-size:22px}.panel p{color:#93a1c7}
+#log{margin-top:16px;color:#7ee2a8;font-weight:600;min-height:22px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#121a38;border:1px solid #24305e;border-radius:16px;padding:24px}.card h3{margin-top:0}.card li{color:#aab4d4;margin:8px 0}.price{font-size:38px;font-weight:800}
+footer{border-top:1px solid #24305e;margin-top:64px;padding:28px 0 44px;color:#93a1c7;font-size:14px}details{background:#121a38;border:1px solid #24305e;border-radius:12px;padding:16px 20px;margin:10px 0}summary{cursor:pointer;font-weight:700}details p{color:#aab4d4}
+@media(max-width:640px){h1{font-size:36px}}
+</style></head><body><div class="wrap">
+<header><div class="logo">Page<span>Forge</span></div><nav><a href="#tools">Tools</a> &nbsp; <a href="#pricing">Pricing</a> &nbsp; <a href="#admin">Admin</a> &nbsp; <a class="btn" href="#pricing">Get PageForge — $24</a></nav></header>
+<section class="hero"><span class="badge">PHP 8 &middot; No database &middot; Stripe + PayPal &middot; SEO + PWA ready</span>
+<h1>Your own <em>PDF tools SaaS</em>,<br>ready to launch.</h1>
+<p class="sub">PageForge gives you 14 ready-to-sell PDF tools, user pricing plans, an admin panel and payments — upload it to any PHP 8 host and start charging.</p>
+<div class="stats"><div class="stat"><b>14</b><small>PDF tools</small></div><div class="stat"><b>PHP 8</b><small>no database needed</small></div><div class="stat"><b>2</b><small>payment gateways</small></div><div class="stat"><b>$24</b><small>one-time price</small></div></div>
+<a class="btn" href="#tools">Try the tools below</a> <a class="btn alt" href="#admin">See the admin side</a></section>
+<h2 id="tools">14 tools, one workspace</h2><p class="lead">Pick a tool to preview the workspace your customers get.</p>
+<div class="grid" id="grid"></div>
+<div class="panel"><h3 id="pt">Merge PDF</h3><p id="pd">Combine several PDFs into one tidy document.</p>
+<input type="file" id="file" accept=".pdf,image/*" multiple hidden><button class="btn" id="pick">Select files</button>
+<div id="log">Demo preview — files stay in your browser and are never uploaded here.</div></div>
+<h2 id="pricing">Pricing plans built in</h2><p class="lead">Sell subscriptions with Stripe and PayPal. Edit plan names, prices and limits from the admin panel.</p>
+<div class="cols"><div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>Core PDF tools</li><li>Daily file limit</li><li>Standard processing</li></ul></div>
+<div class="card"><h3>Pro</h3><div class="price">$9<small>/mo</small></div><ul><li>All 14 tools unlocked</li><li>Higher limits &amp; larger files</li><li>Invoice, certificate &amp; resume generators</li></ul></div>
+<div class="card"><h3>Business</h3><div class="price">$29<small>/mo</small></div><ul><li>Everything in Pro</li><li>Priority processing</li><li>Team-ready usage</li></ul></div></div>
+<h2 id="admin">Admin, SEO &amp; PWA included</h2><p class="lead">Run the whole business from one panel — no database to install or maintain.</p>
+<div class="cols"><div class="card"><h3>Admin panel</h3><ul><li>Manage plans, prices and tool access</li><li>Stripe &amp; PayPal settings</li><li>Site name, branding and pages</li></ul></div>
+<div class="card"><h3>SEO ready</h3><ul><li>Clean tool landing pages</li><li>Meta titles &amp; descriptions</li><li>Search-friendly URLs</li></ul></div>
+<div class="card"><h3>PWA</h3><ul><li>Installable on phone &amp; desktop</li><li>Fast, app-like experience</li><li>Works on any PHP 8 hosting</li></ul></div></div>
+<h2>Questions</h2>
+<details><summary>What do I need to run PageForge?</summary><p>Any web hosting with PHP 8. There is no database to set up — upload the files and configure your site from the admin panel.</p></details>
+<details><summary>How do I get paid?</summary><p>Connect Stripe and/or PayPal in the admin settings and your pricing plans are ready to sell.</p></details>
+<details><summary>Can I change the plans and prices?</summary><p>Yes. Plan names, prices, limits and which tools each plan unlocks are all editable.</p></details>
+<footer>PageForge — PDF Tools SaaS in PHP by Karim Ali. Demo preview; the full product includes the complete PHP application, admin panel and payment integration.</footer>
+</div><script>
+var T=[['Merge PDF','Combine several PDFs into one tidy document.','\u{1F4C4}'],['Split PDF','Extract pages or split a PDF into separate files.','\u2702\uFE0F'],['Rotate PDF','Rotate pages to the right orientation.','\u{1F504}'],['Compress PDF','Shrink file size while keeping quality.','\u{1F5DC}\uFE0F'],['PDF to Images','Turn PDF pages into JPG or PNG images.','\u{1F5BC}\uFE0F'],['Images to PDF','Build a PDF from your photos and scans.','\u{1F4F7}'],['Extract Text','Pull selectable text out of any PDF.','\u{1F4DD}'],['Invoice Generator','Create professional PDF invoices in minutes.','\u{1F9FE}'],['Certificate Generator','Design and issue certificates as PDFs.','\u{1F3C6}'],['Resume Builder','Build a clean, printable PDF resume.','\u{1F4BC}'],['Metadata Editor','View and edit PDF title, author and more.','\u{1F3F7}\uFE0F'],['Barcode Generator','Generate barcodes and add them to documents.','\u{1F4CA}'],['Add Signature','Sign PDFs with a drawn or typed signature.','\u270D\uFE0F'],['Protect PDF','Add a password to keep documents private.','\u{1F512}']];
+var g=document.getElementById('grid');
+T.forEach(function(t,i){var b=document.createElement('button');b.className='tool'+(i?'':' on');b.innerHTML='<div class="ic">'+t[2]+'</div><h3>'+t[0]+'</h3><p>'+t[1]+'</p>';b.onclick=function(){document.querySelectorAll('.tool').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('pt').textContent=t[0];document.getElementById('pd').textContent=t[1];document.getElementById('log').textContent='Ready: '+t[0]+' — select files to preview the flow.'};g.appendChild(b)});
+var f=document.getElementById('file');document.getElementById('pick').onclick=function(){f.click()};
+f.onchange=function(){if(f.files.length)document.getElementById('log').textContent=f.files.length+' file(s) selected for '+document.getElementById('pt').textContent+'. In the full product, processing runs on your server and the result downloads instantly.'};
+</script></body></html>
