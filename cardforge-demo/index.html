@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardForge - Digital Business Card & NFC SaaS Demo</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#0ea5a4;--brand2:#2563eb;--ink:#10222e;--muted:#5b7183;--bg:#eef4f6;--card:#fff;--line:#dce7ec;--side:#0b1f2a;--amber:#f59e0b;--red:#e11d48}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--brand);text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:248px;background:var(--side);color:#cfe3ec;padding:26px 18px;flex-shrink:0}
+.logo{display:flex;gap:12px;align-items:center;margin-bottom:30px}
+.logo-badge{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:19px}
+.logo b{color:#fff;font-size:20px;display:block}
+.logo span{font-size:13px;color:#8fb0c0}
+.nav a{display:block;color:#cfe3ec;padding:12px 14px;border-radius:11px;margin-bottom:5px;font-size:15.5px}
+.nav a:hover{background:#12303f}
+.nav a.active{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;font-weight:700}
+.side-foot{margin-top:34px;font-size:13px;color:#8fb0c0;line-height:1.7}
+.side-foot a{color:#cfe3ec}
+.main{flex:1;padding:34px 40px;max-width:1280px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+h1{font-size:38px;letter-spacing:-.5px}
+h2{font-size:23px;margin-bottom:8px}
+.sub{color:var(--muted);margin-top:5px;font-size:15.5px}
+.pill{background:#d9f2f1;color:#0b6e6d;font-weight:700;padding:9px 16px;border-radius:999px;font-size:14.5px}
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1000px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.sidebar{display:none}.main{padding:22px}}
+@media(max-width:620px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.stat .label{color:var(--muted);font-size:15px}
+.stat .num{font-size:40px;font-weight:800;margin:6px 0 2px;letter-spacing:-.5px}
+.stat .hint{color:var(--muted);font-size:14px}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;border:0;padding:12px 20px;border-radius:11px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.btn:hover{opacity:.92}
+.btn.ghost{background:#e6f0f3;color:var(--ink)}
+.btn.danger{background:#fde8ee;color:var(--red)}
+.btn.small{padding:8px 14px;font-size:14px;border-radius:9px}
+label{display:block;font-weight:700;font-size:14.5px;margin:16px 0 7px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;font-size:15.5px;font-family:inherit;background:#fbfdfe;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--muted);font-size:13.5px;text-transform:uppercase;letter-spacing:.4px;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:13px 8px;border-bottom:1px solid #eef3f6;vertical-align:middle}
+.tag{display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;background:#d9f2f1;color:#0b6e6d}
+.tag.amber{background:#fef0d3;color:#92600a}
+.tag.grey{background:#e6edf1;color:#48606f}
+.flash{background:#d9f2f1;border:1px solid #9fdcdb;color:#0b5e5d;padding:14px 18px;border-radius:13px;margin-bottom:20px;font-weight:600}
+.flash.err{background:#fde8ee;border-color:#f5b8c8;color:#9f1239}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.bizcard{border-radius:20px;padding:26px;color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 30px rgba(11,31,42,.18)}
+.bizcard .avatar{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:21px}
+.bizcard h3{font-size:25px;margin-top:14px}
+.bizcard .role{opacity:.88;font-size:15px;margin-top:2px}
+.bizcard .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;font-size:13.5px;opacity:.92}
+.nfc-waves{font-size:22px;letter-spacing:2px}
+.tpl-teal{background:linear-gradient(135deg,#0ea5a4,#2563eb)}
+.tpl-midnight{background:linear-gradient(135deg,#0b1f2a,#334155)}
+.tpl-coral{background:linear-gradient(135deg,#fb7185,#f97316)}
+.tpl-minimal{background:linear-gradient(135deg,#f8fafc,#e2e8f0);color:#10222e}
+.tpl-minimal .avatar{background:#0ea5a4;color:#fff;border-color:#0ea5a4}
+.tpl-royal{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.tpl-sunset{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.qrbox{text-align:center}
+.qrbox img{width:190px;height:190px;border:1px solid var(--line);border-radius:14px;padding:8px;background:#fff}
+.linkrow{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;margin-bottom:10px}
+.bar-row{display:grid;grid-template-columns:52px 1fr 64px;gap:12px;align-items:center;margin:11px 0;font-size:14.5px}
+.bar-track{background:#e6eef2;border-radius:999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:999px}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#0b1f2a,#0e3a4a 55%,#0ea5a4)}
+.login-card{background:#fff;border-radius:22px;padding:40px;width:100%;max-width:430px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.login-card h1{font-size:30px}
+.public-wrap{min-height:100vh;display:flex;justify-content:center;padding:34px 16px 60px;background:#e8f0f3}
+.public-card{width:100%;max-width:440px}
+.public-head{border-radius:26px;padding:34px 28px 28px;color:#fff;text-align:center;box-shadow:0 18px 40px rgba(11,31,42,.22)}
+.public-head .avatar{width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:33px;margin:0 auto}
+.public-head h1{font-size:30px;margin-top:16px}
+.public-body{background:#fff;border-radius:22px;padding:24px;margin-top:18px;border:1px solid var(--line)}
+.pub-link{display:flex;justify-content:space-between;align-items:center;background:#f2f8fa;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:11px;color:var(--ink);font-weight:700;font-size:16px}
+.pub-link span{color:var(--muted);font-weight:500;font-size:14px}
+.save-btn{width:100%;text-align:center;font-size:16.5px;padding:15px}
+code{background:#e6eef2;padding:2px 7px;border-radius:6px;font-size:13.5px;word-break:break-all}
+ol.steps{margin:12px 0 0 20px;line-height:1.9;color:var(--ink)}
+.mt{margin-top:20px}
+</style>
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var TEMPLATES={teal:'Modern Teal',midnight:'Midnight',coral:'Coral Pop',minimal:'Minimal White',royal:'Royal Purple',sunset:'Sunset'};
+function seed(){
+  var cards=[
+    {id:1,name:'Maya Chen',title:'Product Designer',company:'Northwind Studio',slug:'maya-chen',email:'maya@northwindstudio.com',phone:'+1 555 010 2201',whatsapp:'15550102201',website:'https://northwindstudio.com',location:'Austin, TX',bio:'I design calm, useful products for busy teams. Book a portfolio review or send me your brief.',template:'teal',team_id:1,member:'Maya Chen',active:1,views:1284,qr_scans:642,nfc_taps:318,saves:204,links:[{label:'Portfolio',url:'https://northwindstudio.com/work',clicks:386},{label:'LinkedIn',url:'https://www.linkedin.com',clicks:244},{label:'Book a call',url:'https://cal.com',clicks:131}]},
+    {id:2,name:'James Carter',title:'Real Estate Agent',company:'Harbor Realty',slug:'james-carter',email:'james@harborrealty.com',phone:'+1 555 010 8842',whatsapp:'15550108842',website:'https://harborrealty.com',location:'San Diego, CA',bio:'Helping families buy and sell coastal homes for 12 years. Tap to save my contact and see current listings.',template:'midnight',team_id:2,member:'James Carter',active:1,views:986,qr_scans:471,nfc_taps:255,saves:167,links:[{label:'Current listings',url:'https://harborrealty.com/listings',clicks:298},{label:'Instagram',url:'https://www.instagram.com',clicks:176},{label:'Book a viewing',url:'https://cal.com',clicks:94}]},
+    {id:3,name:'Sofia Marino',title:'Photographer',company:'Studio Marino',slug:'sofia-marino',email:'hello@studiomarino.com',phone:'+1 555 010 3390',whatsapp:'15550103390',website:'https://studiomarino.com',location:'Chicago, IL',bio:'Weddings, portraits and brand shoots. See recent galleries and check my 2027 dates.',template:'coral',team_id:1,member:'Sofia Marino',active:1,views:743,qr_scans:389,nfc_taps:142,saves:118,links:[{label:'Galleries',url:'https://studiomarino.com/galleries',clicks:231},{label:'Instagram',url:'https://www.instagram.com',clicks:205},{label:'Pricing',url:'https://studiomarino.com/pricing',clicks:87}]},
+    {id:4,name:'David Okafor',title:'Sales Director',company:'Apex Consulting',slug:'david-okafor',email:'david@apexconsulting.com',phone:'+1 555 010 7715',whatsapp:'15550107715',website:'https://apexconsulting.com',location:'Denver, CO',bio:'I help B2B teams shorten their sales cycle. Save my contact and grab the free pipeline checklist.',template:'royal',team_id:2,member:'David Okafor',active:1,views:1105,qr_scans:518,nfc_taps:287,saves:176,links:[{label:'Pipeline checklist',url:'https://apexconsulting.com/checklist',clicks:342},{label:'LinkedIn',url:'https://www.linkedin.com',clicks:219},{label:'Book a demo',url:'https://cal.com',clicks:118}]},
+    {id:5,name:'Lena Fischer',title:'Marketing Lead',company:'Brightpath Agency',slug:'lena-fischer',email:'lena@brightpath.agency',phone:'+1 555 010 5528',whatsapp:'15550105528',website:'https://brightpath.agency',location:'Seattle, WA',bio:'Growth marketing for local brands. See case studies and say hello.',template:'sunset',team_id:1,member:'Lena Fischer',active:1,views:658,qr_scans:301,nfc_taps:119,saves:94,links:[{label:'Case studies',url:'https://brightpath.agency/work',clicks:164},{label:'LinkedIn',url:'https://www.linkedin.com',clicks:121},{label:'Newsletter',url:'https://brightpath.agency/news',clicks:58}]},
+    {id:6,name:'Omar Haddad',title:'Founder',company:'Cedar Labs',slug:'omar-haddad',email:'omar@cedarlabs.io',phone:'+1 555 010 9904',whatsapp:'15550109904',website:'https://cedarlabs.io',location:'Boston, MA',bio:'Building tools for small operations teams. Save my contact or book 20 minutes.',template:'minimal',team_id:2,member:'Omar Haddad',active:1,views:892,qr_scans:433,nfc_taps:201,saves:141,links:[{label:'Cedar Labs',url:'https://cedarlabs.io',clicks:257},{label:'LinkedIn',url:'https://www.linkedin.com',clicks:149},{label:'Book 20 minutes',url:'https://cal.com',clicks:83}]}
+  ];
+  var first=['Emma','Liam','Ava','Noah','Mia','Lucas','Amelia','Ethan','Harper','Mason','Ella','Logan','Grace','Henry','Chloe','Owen','Ruby','Caleb','Nora','Felix','Ivy','Hugo','Lily','Adam'];
+  var last=['Wilson','Brown','Taylor','Moore','Clark','Lewis','Walker','Hall','Young','King','Wright','Scott','Green','Adams','Baker','Hill','Rivera','Campbell','Mitchell','Carter','Roberts','Turner','Phillips','Parker'];
+  var notes=['Met at the networking breakfast.','Interested in a quote.','Please send your portfolio.','Wants a call next week.','Saw the card at the expo stand.','Asking about availability.','Referred by a colleague.','Wants pricing details.'];
+  var leads=[];
+  for(var i=0;i<48;i++){
+    var nm=first[i%24]+' '+last[(i*7+3)%24];
+    var d=new Date(); d.setDate(d.getDate()-(47-i));
+    leads.push({id:i+1,name:nm,email:nm.toLowerCase().replace(' ','.')+'@example.com',
+      phone:'+1 555 01'+String((i*37)%100).padStart(2,'0')+' '+(1000+(i*53)%9000),
+      message:notes[i%8],card_id:(i%6)+1,created:d.toISOString().slice(0,10)});
+  }
+  var week=[412,468,521,489,604,688,742],events=[];
+  for(var k=0;k<7;k++){var dd=new Date();dd.setDate(dd.getDate()-(6-k));events.push({date:dd.toISOString().slice(0,10),views:week[k]});}
+  return {settings:{app_name:'CardForge',brand_color:'#0ea5a4',base_url:'https://cards.example.com/',lead_form:1,admin_email:'admin@cardforge.local'},
+    cards:cards,
+    teams:[{id:1,name:'Creative Team',company:'Northwind Studio'},{id:2,name:'Sales Team',company:'Apex Consulting'}],
+    members:[{id:1,name:'Maya Chen',email:'maya@northwindstudio.com',role:'Admin',team_id:1},
+      {id:2,name:'Sofia Marino',email:'hello@studiomarino.com',role:'Member',team_id:1},
+      {id:3,name:'Lena Fischer',email:'lena@brightpath.agency',role:'Member',team_id:1},
+      {id:4,name:'David Okafor',email:'david@apexconsulting.com',role:'Admin',team_id:2},
+      {id:5,name:'James Carter',email:'james@harborrealty.com',role:'Member',team_id:2},
+      {id:6,name:'Omar Haddad',email:'omar@cedarlabs.io',role:'Member',team_id:2}],
+    leads:leads,events:events,seq:{card:7,team:3,member:7,lead:49}};
+}
+var S=seed(), page='login', flash='', editId=0, publicSlug='';
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function num(n){return Number(n).toLocaleString('en-US');}
+function initials(name){return name.trim().split(/\s+/).slice(0,2).map(function(p){return p[0].toUpperCase();}).join('')||'CF';}
+function totals(){var t={views:0,qr_scans:0,nfc_taps:0,saves:0,clicks:0};
+  S.cards.forEach(function(c){t.views+=c.views;t.qr_scans+=c.qr_scans;t.nfc_taps+=c.nfc_taps;t.saves+=c.saves;
+    c.links.forEach(function(l){t.clicks+=l.clicks;});});return t;}
+function cardUrl(c,src){return S.settings.base_url+'?card='+c.slug+(src?'&src='+src:'');}
+function qrImg(url,size){return 'https://api.qrserver.com/v1/create-qr-code/?size='+(size||380)+'x'+(size||380)+'&margin=10&data='+encodeURIComponent(url);}
+function cardName(id){var c=S.cards.filter(function(x){return x.id===id;})[0];return c?c.name:'-';}
+function go(p){page=p;render();}
+function copyText(text,btn){function done(){if(btn){var t=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=t;},1600);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){prompt('Copy this link:',text);});}
+  else prompt('Copy this link:',text);}
+function bizcard(c,foot){return '<div class="bizcard tpl-'+c.template+'"><div><div class="avatar">'+initials(c.name)+'</div><h3>'+esc(c.name)+'</h3><div class="role">'+esc(c.title)+' &middot; '+esc(c.company)+'</div></div><div class="foot"><span>'+esc(foot||('?card='+c.slug))+'</span><span class="nfc-waves">)))</span></div></div>';}
+var NAV=[['dashboard','Dashboard'],['cards','Cards'],['editor','Card Editor'],['qr_nfc','QR & NFC'],['leads','Leads'],['teams','Teams'],['templates','Templates'],['analytics','Analytics'],['settings','Settings']];
+var TITLES={dashboard:['Dashboard','Every tap, scan, save and lead across your cards.'],
+cards:['Cards','Digital business cards with public links, QR codes and NFC URLs.'],
+editor:['Card Editor','Create or edit a card: profile, contact buttons and custom links.'],
+qr_nfc:['QR & NFC','Print-ready QR codes and the exact URL to write to an NFC card or tag.'],
+leads:['Leads','Contacts captured from the exchange form on your public cards.'],
+teams:['Teams','Organize cards by team and manage members and roles.'],
+templates:['Templates','Six ready-made card designs. Apply one to any card in one click.'],
+analytics:['Analytics','Views, QR scans, NFC taps, contact saves, link clicks and leads.'],
+settings:['Settings','App name, brand color, base URL, lead form and admin account.']};
+
+function render(){
+  var app=document.getElementById('app');
+  if(page==='login'){app.innerHTML=viewLogin();return;}
+  if(page==='public'){app.innerHTML=viewPublic();return;}
+  var t=totals();
+  var nav=NAV.map(function(n){return '<a href="#" onclick="go(\''+n[0]+'\');return false;" class="'+(page===n[0]?'active':'')+'">'+n[1]+'</a>';}).join('');
+  var body={dashboard:viewDashboard,cards:viewCards,editor:viewEditor,qr_nfc:viewQr,leads:viewLeads,teams:viewTeams,templates:viewTemplates,analytics:viewAnalytics,settings:viewSettings}[page]();
+  app.innerHTML='<div class="layout"><aside class="sidebar">'
+    +'<div class="logo"><div class="logo-badge">CF</div><div><b>'+esc(S.settings.app_name)+'</b><span>Digital Card &amp; NFC SaaS</span></div></div>'
+    +'<nav class="nav">'+nav+'</nav>'
+    +'<div class="side-foot">Signed in as<br>'+esc(S.settings.admin_email)+'<br><a href="#" onclick="go(\'login\');return false;">Sign out</a></div></aside>'
+    +'<main class="main"><div class="topbar"><div><h1>'+TITLES[page][0]+'</h1><p class="sub">'+TITLES[page][1]+'</p></div>'
+    +'<div class="pill">'+S.cards.length+' cards &middot; '+num(t.views)+' views &middot; '+S.leads.length+' leads</div></div>'
+    +(flash?'<div class="flash">'+esc(flash)+'</div>':'')+body+'</main></div>';
+  flash='';
+}
+function viewLogin(){
+  return '<div class="login-wrap"><div class="login-card">'
+  +'<div class="logo"><div class="logo-badge">CF</div><div><b style="color:#10222e">CardForge</b><span>Digital Business Card &amp; NFC SaaS</span></div></div>'
+  +'<h1>Welcome back</h1><p class="sub">Manage cards, QR codes, NFC links, leads and teams.</p>'
+  +'<form onsubmit="go(\'dashboard\');return false;">'
+  +'<label>Email</label><input type="email" value="admin@cardforge.local" required>'
+  +'<label>Password</label><input type="password" value="demo1234" required>'
+  +'<div class="mt"><button class="btn save-btn" type="submit">Sign in</button></div></form>'
+  +'<p class="muted small mt">Interactive demo - the same screens, features and sample data as the PHP package. Nothing is saved to a server.</p>'
+  +'</div></div>';
+}
+function statCards(t){
+  return '<div class="grid g4">'
+  +'<div class="card stat"><div class="label">Card views</div><div class="num">'+num(t.views)+'</div><div class="hint">'+S.cards.length+' active cards</div></div>'
+  +'<div class="card stat"><div class="label">QR scans</div><div class="num">'+num(t.qr_scans)+'</div><div class="hint">Printed &amp; shared codes</div></div>'
+  +'<div class="card stat"><div class="label">NFC taps</div><div class="num">'+num(t.nfc_taps)+'</div><div class="hint">Tap-to-share cards</div></div>'
+  +'<div class="card stat"><div class="label">Leads captured</div><div class="num">'+S.leads.length+'</div><div class="hint">'+num(t.saves)+' contact saves</div></div></div>';
+}
+function viewDashboard(){
+  var t=totals();
+  var sorted=S.cards.slice().sort(function(a,b){return b.views-a.views;}).slice(0,5);
+  var rows=sorted.map(function(c){var cl=S.leads.filter(function(l){return l.card_id===c.id;}).length;
+    return '<tr><td><b>'+esc(c.name)+'</b><br><span class="muted small">'+esc(c.title)+', '+esc(c.company)+'</span></td><td>'+num(c.views)+'</td><td>'+cl+'</td></tr>';}).join('');
+  var leads=S.leads.slice().reverse().slice(0,5).map(function(l){
+    return '<tr><td><b>'+esc(l.name)+'</b><br><span class="muted small">'+esc(l.email)+'</span></td><td>'+esc(cardName(l.card_id))+'</td><td>'+l.created+'</td></tr>';}).join('');
+  var cards=S.cards.slice(0,3).map(function(c){
+    return '<div>'+bizcard(c)+'<div class="row mt"><button class="btn ghost small" onclick="openPublic(\''+c.slug+'\')">Open card</button>'
+    +'<button class="btn ghost small" onclick="copyText(\''+cardUrl(c)+'\',this)">Copy link</button>'
+    +'<button class="btn ghost small" onclick="editCard('+c.id+')">Edit</button></div></div>';}).join('');
+  return statCards(t)
+  +'<div class="grid g2 mt"><div class="card"><div class="spread"><h2>Top cards</h2><button class="btn small" onclick="editCard(0)">+ New card</button></div>'
+  +'<table><tr><th>Card</th><th>Views</th><th>Leads</th></tr>'+rows+'</table></div>'
+  +'<div class="card"><div class="spread"><h2>Latest leads</h2><button class="btn ghost small" onclick="go(\'leads\')">View all</button></div>'
+  +'<table><tr><th>Name</th><th>Card</th><th>Date</th></tr>'+leads+'</table></div></div>'
+  +'<div class="grid g3 mt">'+cards+'</div>';
+}
+function viewCards(){
+  var items=S.cards.map(function(c){
+    return '<div>'+bizcard(c)+'<div class="card" style="margin-top:12px;padding:16px 18px">'
+    +'<div class="row"><span class="tag">'+num(c.views)+' views</span><span class="tag grey">'+num(c.qr_scans)+' scans</span><span class="tag grey">'+num(c.nfc_taps)+' taps</span>'
+    +(c.active?'':'<span class="tag amber">Paused</span>')+'</div>'
+    +'<div class="row mt"><button class="btn small" onclick="openPublic(\''+c.slug+'\')">Open</button>'
+    +'<button class="btn ghost small" onclick="editCard('+c.id+')">Edit</button>'
+    +'<button class="btn ghost small" onclick="downloadVcard(\''+c.slug+'\')">vCard</button>'
+    +'<button class="btn danger small" onclick="deleteCard('+c.id+')">Delete</button></div></div></div>';}).join('');
+  return '<div class="spread" style="margin-bottom:18px"><p class="muted">Share the public link, print the QR code, or write the NFC URL to a tap card.</p>'
+  +'<button class="btn" onclick="editCard(0)">+ New card</button></div><div class="grid g3">'+items+'</div>';
+}
+function editCard(id){editId=id;go('editor');}
+function deleteCard(id){if(!confirm('Delete this card?'))return;S.cards=S.cards.filter(function(c){return c.id!==id;});flash='Card deleted.';render();}
+function viewEditor(){
+  var c=S.cards.filter(function(x){return x.id===editId;})[0]||null;
+  var v=function(k,d){return c?esc(c[k]):(d||'');};
+  var tplOpts=Object.keys(TEMPLATES).map(function(k){return '<option value="'+k+'"'+((c?c.template:'teal')===k?' selected':'')+'>'+TEMPLATES[k]+'</option>';}).join('');
+  var teamOpts='<option value="0">No team</option>'+S.teams.map(function(tm){return '<option value="'+tm.id+'"'+(c&&c.team_id===tm.id?' selected':'')+'>'+esc(tm.name)+'</option>';}).join('');
+  var links=(c?c.links:[{label:'LinkedIn',url:'https://www.linkedin.com'},{label:'Book a call',url:'https://cal.com'}]).map(function(l){
+    return '<div class="linkrow"><input class="ll" value="'+esc(l.label)+'" placeholder="Label"><input class="lu" value="'+esc(l.url)+'" placeholder="https://...">'
+    +'<button type="button" class="btn ghost small" onclick="this.parentNode.remove()">Remove</button></div>';}).join('');
+  var pv=c||S.cards[0];
+  return '<div class="grid g2"><form class="card" onsubmit="saveCard(event)">'
+  +'<h2>'+(c?'Edit card':'Create a card')+'</h2>'
+  +'<label>Full name</label><input id="f_name" required value="'+v('name')+'" placeholder="Maya Chen">'
+  +'<label>Job title</label><input id="f_title" value="'+v('title')+'" placeholder="Product Designer">'
+  +'<label>Company</label><input id="f_company" value="'+v('company')+'" placeholder="Northwind Studio">'
+  +'<label>Card slug (public URL)</label><input id="f_slug" value="'+v('slug')+'" placeholder="maya-chen">'
+  +'<label>Email</label><input id="f_email" type="email" value="'+v('email')+'" placeholder="maya@company.com">'
+  +'<label>Phone</label><input id="f_phone" value="'+v('phone')+'" placeholder="+1 555 010 2201">'
+  +'<label>WhatsApp number (country code, digits only)</label><input id="f_whatsapp" value="'+v('whatsapp')+'" placeholder="15550102201">'
+  +'<label>Website</label><input id="f_website" value="'+v('website')+'" placeholder="https://company.com">'
+  +'<label>Location</label><input id="f_location" value="'+v('location')+'" placeholder="Austin, TX">'
+  +'<label>Bio</label><textarea id="f_bio" placeholder="One or two lines about what you do.">'+v('bio')+'</textarea>'
+  +'<label>Template</label><select id="f_template">'+tplOpts+'</select>'
+  +'<label>Team</label><select id="f_team">'+teamOpts+'</select>'
+  +'<label>Assigned member</label><input id="f_member" value="'+v('member')+'" placeholder="Member name">'
+  +'<label>Custom links (portfolio, LinkedIn, booking...)</label><div id="link-rows">'+links+'</div>'
+  +'<button type="button" class="btn ghost small" onclick="addLinkRow()">+ Add link</button>'
+  +'<label style="font-weight:600"><input type="checkbox" id="f_active" style="width:auto"'+(!c||c.active?' checked':'')+'> Card is live (public link works)</label>'
+  +'<div class="mt"><button class="btn" type="submit">'+(c?'Save changes':'Create card')+'</button></div></form>'
+  +'<div><div class="card"><h2>Live preview</h2><p class="muted small" style="margin-bottom:16px">This is how the card header looks to anyone who taps or scans.</p>'
+  +bizcard(pv)
+  +'<div class="mt"><p><b>Public link</b><br><code>'+esc(cardUrl(pv))+'</code></p>'
+  +'<p class="mt"><b>QR code URL</b> (counts scans)<br><code>'+esc(cardUrl(pv,'qr'))+'</code></p>'
+  +'<p class="mt"><b>NFC URL</b> (counts taps)<br><code>'+esc(cardUrl(pv,'nfc'))+'</code></p></div></div>'
+  +'<div class="card mt"><h2>What visitors can do</h2><ol class="steps"><li>Tap an NFC card or scan the QR code.</li>'
+  +'<li>Save the contact as a vCard in one tap.</li><li>Call, WhatsApp, email or open any custom link.</li>'
+  +'<li>Exchange their own details - saved as a lead.</li></ol></div></div></div>';
+}
+function addLinkRow(){var w=document.getElementById('link-rows');var d=document.createElement('div');d.className='linkrow';
+  d.innerHTML='<input class="ll" placeholder="Label (e.g. LinkedIn)"><input class="lu" placeholder="https://..."><button type="button" class="btn ghost small" onclick="this.parentNode.remove()">Remove</button>';
+  w.appendChild(d);}
+function slugify(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function saveCard(ev){ev.preventDefault();
+  var g=function(id){return document.getElementById(id).value.trim();};
+  var name=g('f_name'),slug=slugify(g('f_slug')||name)||('card-'+Date.now());
+  var base=slug,n=2;
+  while(S.cards.some(function(c){return c.slug===slug&&c.id!==editId;})){slug=base+'-'+n;n++;}
+  var links=[];
+  document.querySelectorAll('#link-rows .linkrow').forEach(function(r){
+    var label=r.querySelector('.ll').value.trim(),url=r.querySelector('.lu').value.trim();
+    if(label&&url){if(!/^https?:\/\//i.test(url))url='https://'+url;links.push({label:label,url:url,clicks:0});}});
+  var old=S.cards.filter(function(c){return c.id===editId;})[0];
+  if(old)links.forEach(function(l){old.links.forEach(function(o){if(o.label===l.label&&o.url===l.url)l.clicks=o.clicks;});});
+  var card={id:editId||S.seq.card++,name:name,title:g('f_title'),company:g('f_company'),slug:slug,email:g('f_email'),
+    phone:g('f_phone'),whatsapp:g('f_whatsapp').replace(/[^0-9]/g,''),website:g('f_website'),location:g('f_location'),
+    bio:g('f_bio'),template:g('f_template'),team_id:Number(g('f_team')),member:g('f_member'),
+    active:document.getElementById('f_active').checked?1:0,
+    views:old?old.views:0,qr_scans:old?old.qr_scans:0,nfc_taps:old?old.nfc_taps:0,saves:old?old.saves:0,links:links};
+  if(old){S.cards=S.cards.map(function(c){return c.id===editId?card:c;});flash='Card updated: '+name+' ('+slug+')';}
+  else{S.cards.push(card);flash='Card created: '+name+' - share it with the QR code or NFC link.';}
+  go('cards');
+}
+function viewQr(){
+  var items=S.cards.map(function(c){
+    return '<div class="card qrbox"><h2>'+esc(c.name)+'</h2><p class="muted small">'+esc(c.title)+', '+esc(c.company)+'</p>'
+    +'<div class="mt"><img src="'+qrImg(cardUrl(c,'qr'))+'" alt="QR code for '+esc(c.name)+'"></div>'
+    +'<div class="row mt" style="justify-content:center"><span class="tag">'+num(c.qr_scans)+' scans</span><span class="tag grey">'+num(c.nfc_taps)+' NFC taps</span></div>'
+    +'<p class="mt small" style="text-align:left"><b>Write this URL to the NFC card/tag:</b><br><code>'+esc(cardUrl(c,'nfc'))+'</code></p>'
+    +'<div class="row mt" style="justify-content:center"><button class="btn small" onclick="copyText(\''+cardUrl(c,'nfc')+'\',this)">Copy NFC URL</button>'
+    +'<a class="btn ghost small" href="'+qrImg(cardUrl(c,'qr'),1000)+'" target="_blank" rel="noopener">Download QR PNG</a></div></div>';}).join('');
+  return '<div class="grid g3">'+items+'</div>'
+  +'<div class="card mt"><h2>How NFC writing works</h2><ol class="steps">'
+  +'<li>Copy the NFC URL for the card above.</li>'
+  +'<li>Open any NFC writer app on your phone (for example NFC Tools) and choose <b>Write &rarr; Add a record &rarr; URL</b>.</li>'
+  +'<li>Paste the URL, hold the blank NFC card or tag to the phone, and write.</li>'
+  +'<li>Anyone who taps the card opens the public profile - the tap is counted in Analytics automatically.</li></ol>'
+  +'<p class="muted small mt">QR codes open the same profile with scan tracking. Set your public domain in Settings &rarr; Base URL before printing or writing cards.</p></div>';
+}
+function viewLeads(){
+  var rows=S.leads.slice().reverse().map(function(l){
+    return '<tr><td><b>'+esc(l.name)+'</b></td><td>'+esc(l.email)+'<br><span class="muted small">'+esc(l.phone)+'</span></td>'
+    +'<td>'+esc(l.message)+'</td><td>'+esc(cardName(l.card_id))+'</td><td>'+l.created+'</td>'
+    +'<td><button class="btn danger small" onclick="deleteLead('+l.id+')">Delete</button></td></tr>';}).join('');
+  return '<div class="card"><div class="spread"><div><h2>'+S.leads.length+' captured leads</h2>'
+  +'<p class="muted small">From the exchange form on public cards. Export to CSV for your CRM or spreadsheet.</p></div>'
+  +'<button class="btn" onclick="exportLeads()">Export CSV</button></div>'
+  +'<div style="overflow-x:auto" class="mt"><table><tr><th>Name</th><th>Contact</th><th>Message</th><th>Card</th><th>Date</th><th></th></tr>'+rows+'</table></div></div>';
+}
+function deleteLead(id){if(!confirm('Delete this lead?'))return;S.leads=S.leads.filter(function(l){return l.id!==id;});flash='Lead deleted.';render();}
+function exportLeads(){
+  var csv='Name,Email,Phone,Message,Card,Date\n'+S.leads.map(function(l){
+    return [l.name,l.email,l.phone,l.message,cardName(l.card_id),l.created].map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='cardforge-leads.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function viewTeams(){
+  var teamRows=S.teams.map(function(tm){
+    var tc=S.cards.filter(function(c){return c.team_id===tm.id;}).length;
+    var mm=S.members.filter(function(m){return m.team_id===tm.id;}).length;
+    return '<tr><td><b>'+esc(tm.name)+'</b></td><td>'+esc(tm.company)+'</td><td>'+tc+'</td><td>'+mm+'</td>'
+    +'<td><button class="btn danger small" onclick="deleteTeam('+tm.id+')">Delete</button></td></tr>';}).join('');
+  var memberRows=S.members.map(function(m){
+    var tm=S.teams.filter(function(x){return x.id===m.team_id;})[0];
+    return '<tr><td><b>'+esc(m.name)+'</b><br><span class="muted small">'+esc(m.email)+'</span></td>'
+    +'<td><span class="tag'+(m.role==='Admin'?'':' grey')+'">'+esc(m.role)+'</span></td><td>'+esc(tm?tm.name:'-')+'</td>'
+    +'<td><button class="btn danger small" onclick="deleteMember('+m.id+')">Remove</button></td></tr>';}).join('');
+  var teamOpts=S.teams.map(function(tm){return '<option value="'+tm.id+'">'+esc(tm.name)+'</option>';}).join('');
+  return '<div class="grid g2"><div class="card"><h2>Teams</h2>'
+  +'<table><tr><th>Team</th><th>Company</th><th>Cards</th><th>Members</th><th></th></tr>'+teamRows+'</table>'
+  +'<form class="mt" onsubmit="addTeam(event)"><label>Team name</label><input id="t_name" required placeholder="Sales Team">'
+  +'<label>Company</label><input id="t_company" placeholder="Apex Consulting">'
+  +'<div class="mt"><button class="btn" type="submit">Add team</button></div></form></div>'
+  +'<div class="card"><h2>Members</h2><table><tr><th>Member</th><th>Role</th><th>Team</th><th></th></tr>'+memberRows+'</table>'
+  +'<form class="mt" onsubmit="addMember(event)"><label>Member name</label><input id="m_name" required placeholder="Full name">'
+  +'<label>Email</label><input id="m_email" type="email" placeholder="member@company.com">'
+  +'<label>Role</label><select id="m_role"><option>Member</option><option>Admin</option></select>'
+  +'<label>Team</label><select id="m_team">'+teamOpts+'</select>'
+  +'<div class="mt"><button class="btn" type="submit">Add member</button></div></form></div></div>';
+}
+function addTeam(ev){ev.preventDefault();S.teams.push({id:S.seq.team++,name:document.getElementById('t_name').value.trim(),company:document.getElementById('t_company').value.trim()});flash='Team added.';render();}
+function deleteTeam(id){if(!confirm('Delete this team?'))return;S.teams=S.teams.filter(function(t){return t.id!==id;});flash='Team deleted.';render();}
+function addMember(ev){ev.preventDefault();S.members.push({id:S.seq.member++,name:document.getElementById('m_name').value.trim(),email:document.getElementById('m_email').value.trim(),role:document.getElementById('m_role').value,team_id:Number(document.getElementById('m_team').value)});flash='Team member added.';render();}
+function deleteMember(id){if(!confirm('Remove this member?'))return;S.members=S.members.filter(function(m){return m.id!==id;});flash='Team member removed.';render();}
+function viewTemplates(){
+  var sample=S.cards[0];
+  var items=Object.keys(TEMPLATES).map(function(k){
+    var opts=S.cards.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>';}).join('');
+    return '<div>'+bizcard(Object.assign({},sample,{template:k}),TEMPLATES[k])
+    +'<div class="card" style="margin-top:12px;padding:16px 18px"><label style="margin-top:0">Apply "'+TEMPLATES[k]+'" to</label>'
+    +'<div class="row"><select id="tpl-'+k+'" style="flex:1">'+opts+'</select>'
+    +'<button class="btn small" onclick="applyTemplate(\''+k+'\')">Apply</button></div></div></div>';}).join('');
+  return '<div class="grid g3">'+items+'</div>';
+}
+function applyTemplate(k){var id=Number(document.getElementById('tpl-'+k).value);
+  S.cards.forEach(function(c){if(c.id===id)c.template=k;});flash='Template "'+TEMPLATES[k]+'" applied.';render();}
+function viewAnalytics(){
+  var t=totals(),events=S.events.slice(-7);
+  var maxV=Math.max.apply(null,events.map(function(e){return e.views;}).concat([1]));
+  var conv=t.views?Math.round(S.leads.length/t.views*1000)/10:0;
+  var saveRate=t.views?Math.round(t.saves/t.views*1000)/10:0;
+  var bars=events.map(function(ev){var d=new Date(ev.date+'T12:00:00');
+    return '<div class="bar-row"><span>'+d.toLocaleDateString('en-US',{weekday:'short'})+'</span>'
+    +'<div class="bar-track"><div class="bar-fill" style="width:'+Math.max(3,Math.round(ev.views/maxV*100))+'%"></div></div><b>'+num(ev.views)+'</b></div>';}).join('');
+  var rows=S.cards.slice().sort(function(a,b){return b.views-a.views;}).map(function(c){
+    return '<tr><td><b>'+esc(c.name)+'</b></td><td>'+num(c.views)+'</td><td>'+num(c.qr_scans)+'</td><td>'+num(c.nfc_taps)+'</td><td>'+num(c.saves)+'</td></tr>';}).join('');
+  return '<div class="grid g4">'
+  +'<div class="card stat"><div class="label">Card views</div><div class="num">'+num(t.views)+'</div><div class="hint">All cards, all time</div></div>'
+  +'<div class="card stat"><div class="label">QR scans + NFC taps</div><div class="num">'+num(t.qr_scans+t.nfc_taps)+'</div><div class="hint">'+num(t.qr_scans)+' scans &middot; '+num(t.nfc_taps)+' taps</div></div>'
+  +'<div class="card stat"><div class="label">Contact saves</div><div class="num">'+num(t.saves)+'</div><div class="hint">'+saveRate+'% of views save the vCard</div></div>'
+  +'<div class="card stat"><div class="label">Leads</div><div class="num">'+S.leads.length+'</div><div class="hint">'+conv+'% lead conversion</div></div></div>'
+  +'<div class="grid g2 mt"><div class="card"><h2>Card views - last 7 days</h2><div class="mt">'+bars+'</div>'
+  +'<p class="muted small mt">'+num(t.clicks)+' total custom-link clicks across all cards.</p></div>'
+  +'<div class="card"><h2>Per-card performance</h2><table><tr><th>Card</th><th>Views</th><th>Scans</th><th>Taps</th><th>Saves</th></tr>'+rows+'</table></div></div>';
+}
+function viewSettings(){
+  return '<div class="grid g2"><form class="card" onsubmit="saveSettings(event)"><h2>App settings</h2>'
+  +'<label>App name</label><input id="s_name" value="'+esc(S.settings.app_name)+'">'
+  +'<label>Brand color</label><input id="s_color" type="color" value="'+esc(S.settings.brand_color)+'" style="height:52px;padding:6px">'
+  +'<label>Base URL (public domain for QR / NFC links)</label><input id="s_base" value="'+esc(S.settings.base_url)+'" placeholder="https://cards.yourcompany.com">'
+  +'<p class="muted small" style="margin-top:7px">Set this before printing QR codes or writing NFC cards so links keep working.</p>'
+  +'<label style="font-weight:600"><input type="checkbox" id="s_lead" style="width:auto"'+(S.settings.lead_form?' checked':'')+'> Show lead capture form on public cards</label>'
+  +'<label>Admin email</label><input id="s_email" type="email" value="'+esc(S.settings.admin_email)+'">'
+  +'<label>New admin password (leave empty to keep)</label><input type="password" placeholder="New password">'
+  +'<div class="mt"><button class="btn" type="submit">Save settings</button></div></form>'
+  +'<div><div class="card"><h2>Data &amp; backup</h2><p style="line-height:1.7">In the PHP package, everything - cards, teams, members, leads, analytics and settings - lives in one file: <code>data/store.json</code>. Back up that file and you have backed up the whole system.</p>'
+  +'<p class="mt" style="line-height:1.7"><b>Current base URL:</b><br><code>'+esc(S.settings.base_url)+'</code></p></div>'
+  +'<div class="card mt"><h2>Reset demo data</h2><p class="muted" style="line-height:1.7">Restore the 6 sample cards, teams, members and leads.</p>'
+  +'<div class="mt"><button class="btn danger" onclick="resetDemo()">Reset to demo data</button></div></div></div></div>';
+}
+function saveSettings(ev){ev.preventDefault();
+  S.settings.app_name=document.getElementById('s_name').value.trim()||'CardForge';
+  S.settings.brand_color=document.getElementById('s_color').value;
+  var b=document.getElementById('s_base').value.trim();if(b&&b.slice(-1)!=='/')b+='/';
+  if(b)S.settings.base_url=b;
+  S.settings.lead_form=document.getElementById('s_lead').checked?1:0;
+  S.settings.admin_email=document.getElementById('s_email').value.trim();
+  document.documentElement.style.setProperty('--brand',S.settings.brand_color);
+  flash='Settings saved.';render();}
+function resetDemo(){if(!confirm('Reset to demo data?'))return;S=seed();flash='Demo data restored.';render();}
+function openPublic(slug){publicSlug=slug;
+  var c=S.cards.filter(function(x){return x.slug===slug;})[0];if(c)c.views++;
+  go('public');}
+function downloadVcard(slug){
+  var c=S.cards.filter(function(x){return x.slug===slug;})[0];if(!c)return;c.saves++;
+  var parts=c.name.split(' '),family=parts.slice(1).join(' ');
+  var v=['BEGIN:VCARD','VERSION:3.0','N:'+family+';'+parts[0]+';;;','FN:'+c.name,'ORG:'+c.company,'TITLE:'+c.title,
+    'TEL;TYPE=CELL:'+c.phone,'EMAIL;TYPE=WORK:'+c.email,'URL:'+c.website,'ADR;TYPE=WORK:;;'+c.location+';;;;',
+    'NOTE:'+c.bio,'END:VCARD'].join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));
+  a.download=c.slug+'.vcf';a.click();URL.revokeObjectURL(a.href);
+}
+function submitLead(ev){ev.preventDefault();
+  var c=S.cards.filter(function(x){return x.slug===publicSlug;})[0];
+  S.leads.push({id:S.seq.lead++,name:document.getElementById('p_name').value.trim(),
+    email:document.getElementById('p_email').value.trim(),phone:document.getElementById('p_phone').value.trim(),
+    message:document.getElementById('p_msg').value.trim(),card_id:c.id,created:new Date().toISOString().slice(0,10)});
+  flash='Thanks - your details were sent to '+c.name+'.';render();}
+function viewPublic(){
+  var c=S.cards.filter(function(x){return x.slug===publicSlug;})[0]||S.cards[0];var f=flash;flash='';
+  var links=c.links.map(function(l,i){
+    return '<a class="pub-link" href="'+esc(l.url)+'" target="_blank" rel="noopener" onclick="S.cards.forEach(function(x){if(x.slug===\''+c.slug+'\')x.links['+i+'].clicks++;})">'+esc(l.label)+' <span>Open</span></a>';}).join('');
+  return '<div class="public-wrap"><div class="public-card">'
+  +'<div class="public-head tpl-'+c.template+'"><div class="avatar">'+initials(c.name)+'</div><h1>'+esc(c.name)+'</h1>'
+  +'<div>'+esc(c.title)+' &middot; '+esc(c.company)+'</div><div class="small" style="opacity:.85;margin-top:6px">'+esc(c.location)+'</div></div>'
+  +'<div class="public-body">'+(f?'<div class="flash">'+esc(f)+'</div>':'')
+  +'<p style="line-height:1.65">'+esc(c.bio)+'</p>'
+  +'<div class="mt"><button class="btn save-btn" onclick="downloadVcard(\''+c.slug+'\')">Save contact (vCard)</button></div>'
+  +'<div class="mt">'
+  +(c.phone?'<a class="pub-link" href="tel:'+c.phone.replace(/[^0-9+]/g,'')+'">Call <span>'+esc(c.phone)+'</span></a>':'')
+  +(c.whatsapp?'<a class="pub-link" href="https://wa.me/'+c.whatsapp+'" target="_blank" rel="noopener">WhatsApp <span>Chat now</span></a>':'')
+  +(c.email?'<a class="pub-link" href="mailto:'+esc(c.email)+'">Email <span>'+esc(c.email)+'</span></a>':'')
+  +links+'</div>'
+  +(S.settings.lead_form?'<h2 class="mt">Exchange contacts</h2><p class="muted small">Share your details and '+esc(c.name)+' will get back to you.</p>'
+    +'<form onsubmit="submitLead(event)"><label>Your name</label><input id="p_name" required placeholder="Full name">'
+    +'<label>Email</label><input id="p_email" type="email" required placeholder="you@company.com">'
+    +'<label>Phone (optional)</label><input id="p_phone" placeholder="+1 555 000 0000">'
+    +'<label>Message (optional)</label><textarea id="p_msg" placeholder="Great meeting you..."></textarea>'
+    +'<div class="mt"><button class="btn save-btn" type="submit">Send my details</button></div></form>':'')
+  +'<p class="muted small" style="text-align:center;margin-top:22px">Powered by '+esc(S.settings.app_name)+'</p>'
+  +'<div class="mt" style="text-align:center"><button class="btn ghost small" onclick="go(\'cards\')">Back to admin demo</button></div>'
+  +'</div></div></div>';
+}
+render();
+</script>
+</body></html>
