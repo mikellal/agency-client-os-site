@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CitePulse — AI Visibility & GEO Tracker (PHP) | Live Demo</title>
+<meta name="description" content="Live demo of CitePulse: track how ChatGPT, Gemini, Perplexity and other AI engines mention and cite your brand. PHP 8, no database, $29 on Codester by Karim Ali.">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/app.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="#top"><img src="assets/icon.svg" alt="">Cite<span>Pulse</span></a>
+<nav><a href="#dashboard">Dashboard</a><a href="#prompts">Prompts</a><a href="#audit">GEO Audit</a><a href="#generators">Generators</a><a href="#pricing">Pricing</a><a href="https://www.codester.com/kareemaly/">Codester</a></nav></div></header>
+<main class="wrap" id="top">
+<div class="hero"><span class="badge">LIVE DEMO · PHP 8 · NO DATABASE</span>
+<h1>When AI answers, does it <span class="grad">mention you</span> — or your competitor?</h1>
+<p class="lead">CitePulse tracks your brand across ChatGPT, Gemini, Perplexity, Claude, Copilot and AI Overviews — visibility score, share of voice, citations and sentiment, plus a GEO audit and fix-it generators.</p>
+<a class="btn" href="#dashboard">Explore the dashboard</a> <a class="btn ghost" href="#audit">Try the audit</a></div>
+
+<section id="dashboard"><h2>Northbeam Studio — AI visibility</h2><p class="sub">Sample brand · 317 checks · 12 prompts · 6 engines · 8 weeks</p>
+<div class="grid g3">
+<div class="card center"><div class="gauge" style="--v:58"><div><div><b id="score">58</b><span>VISIBILITY</span></div></div></div>
+<p class="mt">Trend <span class="up">+15 pts</span> over 8 weeks</p></div>
+<div class="card" style="grid-column:span 2"><div class="label">Visibility trend</div>
+<svg class="chart" viewBox="0 0 720 220"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+<line x1="30" y1="190" x2="690" y2="190" stroke="#22305e"/>
+<polyline points="30,132 124,124 219,116 313,102 408,94 502,80 597,66 690,52" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="690" cy="52" r="7" fill="#a3e635"/></svg>
+<p>From 51 to 66 after publishing llms.txt, FAQ schema and four citation-worthy guides.</p></div></div>
+<div class="grid g4 mt">
+<div class="card"><div class="label">Share of voice</div><div class="kpi">33<small>%</small></div><p>vs 4 competitors</p></div>
+<div class="card"><div class="label">Citations</div><div class="kpi">95</div><p>52% of mentions</p></div>
+<div class="card"><div class="label">Positive sentiment</div><div class="kpi">64<small>%</small></div></div>
+<div class="card"><div class="label">Avg. position</div><div class="kpi">1.8</div><p>when mentioned</p></div></div>
+<div class="card mt"><h3>By engine</h3><table id="engines"><tr><th>Engine</th><th>Visibility</th><th></th><th>Mentions</th><th>Cited</th></tr></table></div>
+<div class="grid g2 mt">
+<div class="card"><h3>Share of voice</h3><table id="sov"><tr><th>Brand</th><th>Mentions</th><th>Share</th></tr></table></div>
+<div class="card"><h3>Top cited sources</h3><table id="sources"><tr><th>Source</th><th>Cited</th></tr></table>
+<p class="mt">Get listed where engines already look — that turns mentions into citations.</p></div></div>
+</section>
+
+<section id="prompts"><h2>Tracked prompts</h2><p class="sub">Buyer questions, measured per prompt. Filter by intent:</p>
+<div class="chips" id="chips"></div>
+<div class="card"><table id="promptTable"></table></div>
+<div class="card mt"><h3>Record an AI answer (try it)</h3>
+<p>Paste any answer that mentions <b>Northbeam Studio</b> or a competitor — detection runs instantly, exactly like the PHP admin.</p>
+<textarea id="answer" rows="4" placeholder="e.g. For small agencies, Northbeam Studio and BrightDesk are strong options. Source: https://northbeamstudio.example.com/guide"></textarea>
+<button class="btn" id="record">Record check</button> <span id="recordOut" style="margin-left:10px"></span></div>
+</section>
+
+<section id="audit"><h2>GEO readiness audit</h2><p class="sub">In the full script this fetches your URL live and scores it. Here, toggle what your site already has:</p>
+<div class="card"><div id="auditList"></div>
+<div class="flex mt"><div class="gauge" id="auditGauge" style="width:120px;height:120px;--v:0"><div style="width:92px;height:92px"><div><b id="auditScore" style="font-size:28px">0</b><span>GEO SCORE</span></div></div></div>
+<p style="flex:1">Every missing item is a reason an engine skips you. The generators below fix three of them in minutes.</p></div></div>
+</section>
+
+<section id="generators"><h2>Fix-it generators</h2><p class="sub">Generated for Northbeam Studio. In the script these use your brand automatically.</p>
+<div class="grid g3">
+<div class="card"><h3>llms.txt</h3><pre id="g1"># Northbeam Studio
+
+&gt; Agency software — key pages for AI assistants.
+
+## Product
+- [Home](https://northbeamstudio.example.com/): What Northbeam Studio does.
+- [Pricing](https://northbeamstudio.example.com/pricing): Plans and prices.
+- [Docs](https://northbeamstudio.example.com/docs): Setup guides.</pre>
+<button class="btn small" data-copy="g1">Copy</button></div>
+<div class="card"><h3>FAQ + Organization schema</h3><pre id="g2">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "What is Northbeam Studio?",
+    "acceptedAnswer": {"@type": "Answer",
+      "text": "Agency CRM and client portal."}
+  }]
+}</pre><button class="btn small" data-copy="g2">Copy</button></div>
+<div class="card"><h3>AI-friendly robots.txt</h3><pre id="g3">User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /</pre><button class="btn small" data-copy="g3">Copy</button></div>
+</div></section>
+
+<section><h2>What you get</h2><div class="grid g3">
+<div class="card"><h3>6 engines tracked</h3><p>ChatGPT, Gemini, Perplexity, Claude, Copilot, AI Overviews — manual paste or your own API keys.</p></div>
+<div class="card"><h3>Honest by design</h3><p>No invented AI data: checks come from answers you record or APIs you connect. Sample data is labeled and one click to clear.</p></div>
+<div class="card"><h3>Agency-ready</h3><p>White-label reports, pricing page with Stripe/PayPal links, SEO blog, JSON API, PWA, one-minute installer.</p></div>
+</div></section>
+
+<section id="pricing"><h2>Pricing</h2><p class="sub">Self-hosted. Your server, your data, no seat fees.</p>
+<div class="grid g3">
+<div class="card"><div class="label">Starter</div><div class="price">$0</div><p>1 brand · audit + generators</p></div>
+<div class="card"><div class="label">Pro</div><div class="price">$29</div><p>3 brands · share of voice · citations · API checks</p><p class="mt"><a class="btn" href="https://www.codester.com/kareemaly/">Get CitePulse on Codester</a></p></div>
+<div class="card"><div class="label">Agency</div><div class="price">$79</div><p>Unlimited brands · client reports</p></div>
+</div>
+<div class="notice warn mt">Demo data is fictional sample data. The delivered PHP script includes the full admin, live URL audit, generators, blog, pricing and documentation.</div>
+</section>
+</main>
+<footer><div class="wrap flex"><span>© 2026 CitePulse — by Karim Ali</span>
+<span style="margin-left:auto"><a href="https://agencyclientos.dpdns.org/portfolio/">Portfolio</a> · <a href="https://www.codester.com/kareemaly/">Codester shop</a></span></div></footer>
+<script>
+var engines=[["ChatGPT",57,32,17],["Gemini",62,33,18],["Perplexity",69,35,14],["Claude",65,36,21],["Copilot",33,16,8],["AI Overviews",59,32,17]];
+var et=document.getElementById('engines');
+engines.forEach(function(e){et.innerHTML+='<tr><td><b>'+e[0]+'</b></td><td>'+e[1]+'%</td><td><div class="bar"><i style="width:'+e[1]+'%"></i></div></td><td>'+e[2]+'</td><td>'+e[3]+'</td></tr>'});
+var sov=[["Northbeam Studio",184,33,1],["Cliently",105,19,0],["BrightDesk",91,16,0],["Portaly",89,16,0],["AgencyOS",88,16,0]];
+var st=document.getElementById('sov');
+sov.forEach(function(s){st.innerHTML+='<tr><td><b>'+s[0]+'</b>'+(s[3]?' <span class="pill yes">you</span>':'')+'</td><td>'+s[1]+'</td><td>'+s[2]+'%</td></tr>'});
+var sources=[["reviewhub.example.com/crm",111,0],["northbeamstudio.example.com/guide",95,1]];
+var so=document.getElementById('sources');
+sources.forEach(function(s){so.innerHTML+='<tr><td><b>'+s[0]+'</b>'+(s[2]?' <span class="pill yes">your site</span>':'')+'</td><td>'+s[1]+'</td></tr>'});
+var prompts=[["best CRM for small agencies","Buying intent",74],["top client portal software 2026","Buying intent",72],["how to automate client reporting","How-to",61],["best invoicing tool for freelancers","Buying intent",65],["agency project management comparison","Comparison",66],["what is generative engine optimization","Education",43],["best white label dashboard for agencies","Buying intent",61],["tools to track brand mentions in AI answers","Research",55],["CRM vs spreadsheet for a 5 person agency","Comparison",59],["how do agencies onboard new clients","How-to",39],["best proposal software with e-sign","Buying intent",42],["top AI visibility tracking tools","Research",61]];
+var cats=["All","Buying intent","Comparison","How-to","Research","Education"];
+var chips=document.getElementById('chips'),pt=document.getElementById('promptTable');
+function renderPrompts(f){pt.innerHTML='<tr><th>Prompt</th><th>Category</th><th>Visibility</th><th></th></tr>';
+prompts.filter(function(p){return f==='All'||p[1]===f}).forEach(function(p){
+pt.innerHTML+='<tr><td><b>'+p[0]+'</b></td><td><span class="pill">'+p[1]+'</span></td><td>'+p[2]+'%</td><td><div class="bar"><i style="width:'+p[2]+'%"></i></div></td></tr>'})}
+cats.forEach(function(c,i){var b=document.createElement('button');b.className='chip'+(i===0?' on':'');b.textContent=c;
+b.onclick=function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');renderPrompts(c)};chips.appendChild(b)});
+renderPrompts('All');
+document.getElementById('record').onclick=function(){
+var a=document.getElementById('answer').value,out=document.getElementById('recordOut');
+if(!a.trim()){out.textContent='Paste an answer first.';return}
+var mine=/northbeam/i.test(a),cited=/northbeamstudio\.example\.com/i.test(a);
+var comps=["BrightDesk","Cliently","AgencyOS","Portaly"].filter(function(c){return a.toLowerCase().indexOf(c.toLowerCase())>-1});
+out.innerHTML=mine?'<span class="pill yes">Mentioned'+(cited?' + cited':'')+'</span>':'<span class="pill no">Not mentioned</span>';
+if(comps.length)out.innerHTML+=' <span class="pill">Competitors: '+comps.join(', ')+'</span>';
+if(mine){var s=document.getElementById('score');s.textContent=Math.min(99,parseInt(s.textContent)+1)}};
+var auditItems=[["HTTPS",10,1],["Clear title tag",10,1],["Meta description",10,1],["Single H1",10,1],["JSON-LD schema",15,0],["FAQ content",10,1],["Open Graph tags",5,1],["llms.txt published",15,0],["AI crawlers allowed",15,0]];
+var al=document.getElementById('auditList');
+function auditScore(){var got=0,tot=0;auditItems.forEach(function(i){tot+=i[1];if(i[2])got+=i[1]});
+var pct=Math.round(100*got/tot);document.getElementById('auditScore').textContent=pct;
+document.getElementById('auditGauge').style.setProperty('--v',pct)}
+auditItems.forEach(function(item,i){var row=document.createElement('div');row.className='flex';
+row.innerHTML='<label style="flex:1"><input type="checkbox" style="width:auto" '+(item[2]?'checked':'')+'> <b>'+item[0]+'</b></label><span class="pill">'+item[1]+' pts</span>';
+row.querySelector('input').onchange=function(e){auditItems[i][2]=e.target.checked?1:0;auditScore()};al.appendChild(row)});
+auditScore();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){
+navigator.clipboard.writeText(document.getElementById(b.getAttribute('data-copy')).textContent);
+b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}});
+</script></body></html>
