@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlockRealm — Minecraft Server List PHP Script by Karim Ali</title>
+<meta name="description" content="BlockRealm is a Minecraft server list PHP script with real server ping, voting, leaderboard, sponsored and featured listings, moderation, admin panel, SEO and PWA support. PHP 8, no database.">
+<meta property="og:title" content="BlockRealm — Minecraft Server List PHP Script">
+<meta property="og:description" content="Real ping, voting, leaderboard, sponsored listings and a full admin panel. PHP 8, no database. $25 on Codester.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://agencyclientos.dpdns.org/blockrealm-demo/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b120c;color:#e8f3e9;line-height:1.55}
+a{color:#8ee06a;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(9,18,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid #223b26;z-index:5}
+.nav{display:flex;align-items:center;gap:22px;padding:14px 0;flex-wrap:wrap}.logo{font-size:24px;font-weight:900;color:#fff}.logo span{color:#79d94f}.nav nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}.nav nav a{color:#cfe5d1;font-weight:600}
+.btn{display:inline-block;background:#57b62e;color:#071306!important;font-weight:800;padding:11px 18px;border-radius:10px;border:0;cursor:pointer}.btn:hover{background:#79d94f;text-decoration:none}.btn.ghost{background:transparent;color:#b9e7a6!important;border:1px solid #3c633f}
+.hero{padding:72px 0 46px;background:radial-gradient(800px 380px at 20% 0%,rgba(101,197,58,.28),transparent),radial-gradient(700px 360px at 90% 10%,rgba(245,197,66,.16),transparent)}
+.eyebrow{color:#9be15d;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:12px 0}h1 span{color:#79d94f}h2{font-size:34px;margin:0 0 10px}h3{margin:0 0 8px}.lead{font-size:20px;color:#c8dcc9;max-width:780px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0}.stat,.card{background:#122016;border:1px solid #26452c;border-radius:16px;padding:20px}.stat b{font-size:30px;display:block;color:#fff}.stat span{color:#a9c4ab}
+section{padding:46px 0}.muted{color:#aac3ac}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}input,select,textarea{background:#0e1a10;color:#eef8ee;border:1px solid #35573b;border-radius:10px;padding:11px 13px;font:inherit}.toolbar input{flex:1;min-width:220px}
+.chip{background:#16281a;color:#d7ecd8;border:1px solid #35573b;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700}.chip.on{background:#57b62e;color:#071306}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.server{display:flex;flex-direction:column;gap:8px}.server .top{display:flex;justify-content:space-between;gap:10px;align-items:start}.badge{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:#f5c542;color:#2a1d00;border-radius:999px;padding:3px 8px;white-space:nowrap}.badge.feat{background:#57b62e;color:#071306}.meta{color:#aac3ac;font-size:14px}.ip{font-family:ui-monospace,Consolas,monospace;background:#0a140b;border:1px dashed #3c633f;padding:9px 11px;border-radius:9px;word-break:break-all}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.small{padding:8px 12px;font-size:14px}.online{color:#79d94f;font-weight:800}
+table{width:100%;border-collapse:collapse;background:#122016;border:1px solid #26452c;border-radius:14px;overflow:hidden}th,td{padding:13px 15px;text-align:left;border-bottom:1px solid #223b26}th{color:#9be15d}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.icon{font-size:28px}.price{font-size:52px;font-weight:900;color:#fff}ul{padding-left:20px}footer{border-top:1px solid #223b26;padding:34px 0;color:#aac3ac}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#79d94f;color:#071306;font-weight:800;padding:12px 18px;border-radius:999px;display:none;z-index:9}
+form{display:grid;gap:12px}label{font-weight:700}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.grid,.feats{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid,.feats,.two{grid-template-columns:1fr}.nav nav{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="./">⛏️ Block<span>Realm</span></a><nav><a href="#servers">Servers</a><a href="#leaderboard">Leaderboard</a><a href="#features">Features</a><a href="#admin">Admin</a><a href="#submit">Submit server</a><a href="#buy">Buy — $25</a></nav></div></header>
+<div class="hero"><div class="wrap">
+<div class="eyebrow">Minecraft Server List PHP Script · by Karim Ali</div>
+<h1>Launch your own <span>Minecraft server list</span> in minutes.</h1>
+<p class="lead">BlockRealm gives players live server status, one-click IP copy and voting — and gives you sponsored placements, moderation and a complete admin panel. Pure PHP 8, no database to install or maintain.</p>
+<p><a class="btn" href="#servers">Browse the live demo</a> <a class="btn ghost" href="https://www.codester.com/kareemaly/">Buy on Codester — $25</a></p>
+<div class="stats"><div class="stat"><b>18</b><span>sample servers included</span></div><div class="stat"><b>8</b><span>game modes</span></div><div class="stat"><b>PHP 8</b><span>no database required</span></div><div class="stat"><b>$25</b><span>one-time Codester price</span></div></div>
+<p class="muted">This page is a static preview with sample listings. The downloadable PHP script performs real server ping checks and stores votes, listings and settings on your own hosting.</p>
+</div></div>
+<section id="servers"><div class="wrap">
+<h2>Server list</h2><p class="muted">Search, filter by game mode, sort by votes, players or ping, copy an IP, and try voting — the leaderboard updates instantly.</p>
+<div class="toolbar"><input id="q" type="search" placeholder="Search servers, modes or versions…" aria-label="Search servers"><select id="sort" aria-label="Sort servers"><option value="votes">Sort: most votes</option><option value="players">Sort: most players</option><option value="ping">Sort: lowest ping</option><option value="name">Sort: name</option></select></div>
+<div class="toolbar" id="modes"></div>
+<div class="grid" id="list"></div><p class="muted" id="count"></p>
+</div></section>
+<section id="leaderboard"><div class="wrap"><h2>🏆 Voting leaderboard</h2><p class="muted">Top servers by votes. In the full script, votes are recorded per player with cooldown protection.</p><table><thead><tr><th>#</th><th>Server</th><th>Mode</th><th>Players</th><th>Votes</th></tr></thead><tbody id="board"></tbody></table></div></section>
+<section id="features"><div class="wrap"><h2>Everything a server list needs</h2><p class="muted">Built for server owners, Minecraft communities and niche directory sites.</p><div class="feats">
+<div class="card"><div class="icon">📡</div><h3>Real server ping</h3><p class="muted">Live online status, player counts, version and latency checked directly from the server.</p></div>
+<div class="card"><div class="icon">🗳️</div><h3>Voting &amp; leaderboard</h3><p class="muted">Players vote for their favourite servers and rankings update on the leaderboard.</p></div>
+<div class="card"><div class="icon">⭐</div><h3>Sponsored &amp; featured</h3><p class="muted">Sell premium placements: sponsored slots and featured badges that stand out in the list.</p></div>
+<div class="card"><div class="icon">🛡️</div><h3>Moderation queue</h3><p class="muted">Review, approve, edit or reject submitted servers before they go public.</p></div>
+<div class="card"><div class="icon">🎛️</div><h3>Admin panel</h3><p class="muted">Manage listings, votes, categories, sponsored slots and site settings from one dashboard.</p></div>
+<div class="card"><div class="icon">🔎</div><h3>SEO + PWA ready</h3><p class="muted">Clean URLs, meta tags and installable PWA support so players can add your list to their home screen.</p></div>
+<div class="card"><div class="icon">🐘</div><h3>PHP 8, no database</h3><p class="muted">Upload to any PHP 8 hosting and go — flat-file storage means no MySQL setup, ever.</p></div>
+<div class="card"><div class="icon">🎮</div><h3>8 game modes</h3><p class="muted">Survival, SkyBlock, BedWars, Towny, Creative, Minigames, Lifesteal and Factions out of the box.</p></div>
+<div class="card"><div class="icon">📱</div><h3>Responsive design</h3><p class="muted">Fast, mobile-first pages with one-tap IP copy for players on any device.</p></div>
+</div></div></section>
+<section id="admin"><div class="wrap"><h2>Admin &amp; moderation preview</h2><p class="muted">A look at the workflow included in the full script.</p><table><thead><tr><th>Queue</th><th>What you can do</th><th>Status</th></tr></thead><tbody>
+<tr><td>New submissions</td><td>Approve, edit details, or reject with one click</td><td>🟡 Pending review</td></tr>
+<tr><td>Sponsored slots</td><td>Assign premium placement and expiry dates</td><td>⭐ Active</td></tr>
+<tr><td>Featured servers</td><td>Pin hand-picked servers with a featured badge</td><td>🟢 Live</td></tr>
+<tr><td>Vote integrity</td><td>Cooldowns and duplicate-vote protection</td><td>🛡️ Protected</td></tr>
+<tr><td>Site settings</td><td>Title, categories, SEO text and PWA options</td><td>⚙️ Configurable</td></tr>
+</tbody></table></div></section>
+<section id="submit"><div class="wrap two"><div><h2>Submit your server</h2><p class="muted">Server owners can submit their listing for moderation. Try the demo form — in the full script the submission lands in your admin queue.</p><ul><li>Free standard listings</li><li>Optional sponsored and featured upgrades</li><li>Live status checked automatically</li></ul></div>
+<form id="submitForm" class="card"><label>Server name<input required name="name" placeholder="e.g. EmberCraft"></label><label>Server IP<input required name="ip" placeholder="play.yourserver.example"></label><label>Game mode<select name="mode"><option>Survival</option><option>SkyBlock</option><option>BedWars</option><option>Towny</option><option>Creative</option><option>Minigames</option><option>Lifesteal</option><option>Factions</option></select></label><label>Description<textarea name="desc" rows="3" placeholder="What makes your server special?"></textarea></label><button class="btn" type="submit">Submit for review</button><p class="muted" id="submitMsg"></p></form></div></section>
+<section id="buy"><div class="wrap two"><div class="card"><h2>BlockRealm PHP Script</h2><div class="price">$25</div><p class="muted">One-time purchase on Codester by Karim Ali (kareemaly).</p><ul><li>Complete PHP 8 source code</li><li>18 sample servers, 8 game modes</li><li>Real ping, voting and leaderboard</li><li>Sponsored, featured and moderation</li><li>Admin panel, SEO and PWA</li><li>No database required</li></ul><p><a class="btn" href="https://www.codester.com/kareemaly/">Get BlockRealm on Codester</a></p></div>
+<div><h2>Install in minutes</h2><ol><li>Upload the files to any PHP 8 hosting.</li><li>Open your site — sample servers are ready to explore.</li><li>Sign in to the admin panel and make it yours.</li><li>Approve submissions and sell sponsored slots.</li></ol><h3>Requirements</h3><p class="muted">PHP 8.0 or newer and a writable folder. No MySQL, no Composer, no build step.</p><h3>Questions?</h3><p class="muted">Message the author on <a href="https://www.codester.com/kareemaly/">Codester</a> or email <a href="mailto:mikellaly1520@gmail.com">mikellaly1520@gmail.com</a>.</p></div></div></section>
+<footer><div class="wrap"><p><strong>BlockRealm</strong> by Karim Ali · <a href="https://www.codester.com/kareemaly/">Codester profile</a> · <a href="https://agencyclientos.dpdns.org/portfolio/">Portfolio</a> · <a href="https://agencyclientos.dpdns.org/toolnova-demo/">ToolNova demo</a> · <a href="https://agencyclientos.dpdns.org/">Agency Client OS</a></p><p>Sample listings on this demo page are illustrative. BlockRealm is not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</p></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+var S=[
+["EmberCraft","Survival","1.21",842,1200,38,5210,"Sponsored","play.embercraft.example","Friendly SMP with land claims, economy and weekly events."],
+["SkyForge Realms","SkyBlock","1.21",631,1000,44,4630,"Featured","play.skyforge.example","Custom islands, minions, dungeons and seasonal leaderboards."],
+["Bedrock Battles","BedWars","1.20",518,800,29,3985,"","play.bedrockbattles.example","Fast BedWars arenas, ranked seasons and party play."],
+["Oakvale Towny","Towny","1.21",287,500,52,2410,"","play.oakvale.example","Build towns, run shops and join a player-led nation."],
+["PixelCanvas","Creative","1.21",194,400,41,1765,"Featured","play.pixelcanvas.example","Huge plots, WorldEdit for everyone and build contests."],
+["PartyRealm","Minigames","1.20",456,900,33,3120,"","play.partyrealm.example","Spleef, parkour, hide and seek and 20+ party games."],
+["HeartSteal SMP","Lifesteal","1.21",389,600,36,2890,"Sponsored","play.heartsteal.example","Steal hearts, form alliances and survive the season."],
+["Ironhold Factions","Factions","1.20",264,500,58,1980,"","play.ironhold.example","Classic factions with cannons, raids and KoTH events."],
+["Verdant Valley","Survival","1.21",721,1000,47,4305,"","play.verdantvalley.example","Vanilla-plus survival with quests and a player market."],
+["CloudNine Sky","SkyBlock","1.20",402,700,49,2655,"","play.cloudnine.example","Co-op islands, fishing tournaments and custom enchants."],
+["Crystal Wars","BedWars","1.21",337,600,31,2240,"","play.crystalwars.example","Solo, doubles and 4v4 BedWars with cosmetic rewards."],
+["Harborlight","Towny","1.20",158,350,63,1180,"","play.harborlight.example","A cozy coastal Towny world with jobs and railways."],
+["BuildLab","Creative","1.21",231,500,39,1545,"","play.buildlab.example","Redstone lab, voxel tools and architecture showcases."],
+["ArcadeDepot","Minigames","1.21",298,650,35,2015,"Featured","play.arcadedepot.example","Murder mystery, TNT run and rotating arcade modes."],
+["LastHeart","Lifesteal","1.20",176,400,54,1095,"","play.lastheart.example","Hardcore lifesteal with revival rituals and bounties."],
+["EmberFactions","Factions","1.21",219,450,61,1370,"","play.emberfactions.example","Gen buckets, custom TNT and weekly faction top prizes."],
+["NorthPeak SMP","Survival","1.20",503,850,42,3410,"","play.northpeak.example","Mountain survival, dungeons and a friendly Discord."],
+["Aurora SkyBlock","SkyBlock","1.21",364,750,46,2385,"","play.aurora.example","Aurora-themed islands, pets and boss events."]];
+var mode="All",voted={};
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2200)}
+function modes(){var m=["All","Survival","SkyBlock","BedWars","Towny","Creative","Minigames","Lifesteal","Factions"];document.getElementById("modes").innerHTML=m.map(function(x){return '<button class="chip'+(x===mode?' on':'')+'" onclick="setMode(\''+x+'\')">'+x+'</button>'}).join("")}
+function setMode(m){mode=m;modes();render()}
+function render(){
+ var q=document.getElementById("q").value.toLowerCase(),sort=document.getElementById("sort").value;
+ var rows=S.filter(function(s){return (mode==="All"||s[1]===mode)&&(s[0]+" "+s[1]+" "+s[2]+" "+s[9]).toLowerCase().indexOf(q)>-1});
+ rows.sort(function(a,b){if(sort==="players")return b[3]-a[3];if(sort==="ping")return a[5]-b[5];if(sort==="name")return a[0].localeCompare(b[0]);return b[6]-a[6]});
+ document.getElementById("list").innerHTML=rows.map(function(s){var i=S.indexOf(s);return '<article class="card server"><div class="top"><h3>'+s[0]+'</h3>'+(s[7]?'<span class="badge'+(s[7]==="Featured"?' feat':'')+'">'+s[7]+'</span>':'')+'</div><div class="meta">'+s[1]+' · Minecraft '+s[2]+'</div><p class="muted">'+s[9]+'</p><div class="meta"><span class="online">● Online</span> '+s[3]+'/'+s[4]+' players · '+s[5]+' ms ping · 🗳️ '+s[6].toLocaleString()+' votes</div><div class="ip">'+s[8]+'</div><div class="row"><button class="btn small" onclick="copyIP('+i+')">Copy IP</button><button class="btn ghost small" onclick="vote('+i+')">'+(voted[i]?'✓ Voted':'Vote')+'</button></div></article>'}).join("")||'<p class="muted">No servers match your search.</p>';
+ document.getElementById("count").textContent="Showing "+rows.length+" of "+S.length+" sample servers.";
+ var top=S.slice().sort(function(a,b){return b[6]-a[6]}).slice(0,5);
+ document.getElementById("board").innerHTML=top.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td><strong>'+s[0]+'</strong></td><td>'+s[1]+'</td><td>'+s[3]+'/'+s[4]+'</td><td>'+s[6].toLocaleString()+'</td></tr>'}).join("");
+}
+function copyIP(i){var ip=S[i][8];if(navigator.clipboard){navigator.clipboard.writeText(ip)}toast("Copied "+ip)}
+function vote(i){if(voted[i]){toast("You already voted for "+S[i][0]+" in this demo");return}voted[i]=1;S[i][6]++;render();toast("Vote counted for "+S[i][0])}
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+document.getElementById("submitForm").addEventListener("submit",function(e){e.preventDefault();document.getElementById("submitMsg").textContent="✅ Demo submission received — in the full script it would now wait in the moderation queue.";toast("Server submitted for review")});
+modes();render();
+</script>
+</body>
+</html>
