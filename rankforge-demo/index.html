@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RankForge — Etsy &amp; KDP Keyword Research</title>
+<meta name="description" content="Find keyword ideas, score listing SEO, track competitors and calculate real profit for Etsy shops and Amazon KDP books.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark"><i></i><i></i><i></i></div>
+      <div><b>RankForge</b><span>Etsy · KDP SEO</span></div>
+    </div>
+    <p class="tagline">Keyword research, listing scoring, competitor tracking and profit math for Etsy sellers and KDP authors.</p>
+    <nav class="nav" id="nav">
+      <button data-view="dashboard" class="active"><span class="ic">▦</span> Dashboard</button>
+      <button data-view="keywords"><span class="ic">⌕</span> Keyword Ideas</button>
+      <button data-view="analyzer"><span class="ic">◎</span> Listing Analyzer</button>
+      <button data-view="competitors"><span class="ic">⚔</span> Competitor Tracker</button>
+      <button data-view="profit"><span class="ic">$</span> Profit Calculator</button>
+      <button data-view="lists"><span class="ic">☰</span> Saved Lists</button>
+      <button data-view="settings"><span class="ic">⚙</span> Settings</button>
+    </nav>
+    <div class="side-foot"><b>Honest estimates.</b> Scores are modelled from keyword patterns you enter — not official Etsy or Amazon data, and nothing is scraped.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub">Your research workspace at a glance — saved keywords, tracked competitors and recent activity.</p>
+      </div>
+      <span class="badge"><span class="dot"></span> <span id="storeBadge">Workspace ready</span></span>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="grid g4 mb" id="statCards"></div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Opportunity by saved list</h3>
+          <p class="sub">Average opportunity score of the keywords in each saved list.</p>
+          <canvas class="chart" id="dashChart" width="640" height="210"></canvas>
+        </div>
+        <div class="card">
+          <h3>Top opportunities right now</h3>
+          <p class="sub">Highest-scoring keywords across all your saved lists.</p>
+          <div id="topKeywords"></div>
+        </div>
+      </div>
+      <div class="grid g3 mt">
+        <div class="card"><h3>⌕ Find keyword ideas</h3><p class="sub">Type a seed phrase and generate scored long-tail ideas for Etsy or KDP.</p><button class="btn" onclick="go('keywords')">Research keywords</button></div>
+        <div class="card"><h3>◎ Score a listing</h3><p class="sub">Paste a title, tags and description to get an SEO score with fixes.</p><button class="btn teal" onclick="go('analyzer')">Analyze listing</button></div>
+        <div class="card"><h3>$ Check real profit</h3><p class="sub">Etsy fees and KDP royalties worked out line by line before you price.</p><button class="btn ghost" onclick="go('profit')">Open calculator</button></div>
+      </div>
+      <div class="card mt">
+        <h3>Recent activity</h3>
+        <p class="sub">Research, analyses and saves in this workspace.</p>
+        <div id="activityFeed"></div>
+      </div>
+    </section>
+
+    <!-- KEYWORDS -->
+    <section class="view" id="view-keywords">
+      <div class="card mb">
+        <h3>Keyword idea generator</h3>
+        <p class="sub">Enter a seed phrase. RankForge expands it with buyer-intent modifiers for your marketplace and scores every idea for demand, competition and opportunity.</p>
+        <div class="row">
+          <div style="flex:2"><label>Seed keyword</label><input id="seedInput" value="soy candle" placeholder="e.g. soy candle, coloring book, wedding planner"></div>
+          <div><label>Marketplace</label>
+            <div class="seg" id="platformSeg">
+              <button data-p="etsy" class="active">Etsy</button>
+              <button data-p="kdp">Amazon KDP</button>
+            </div>
+          </div>
+          <div><label>Niche angle</label>
+            <select id="angleSelect">
+              <option value="general">General buyers</option>
+              <option value="gift">Gift buyers</option>
+              <option value="seasonal">Seasonal / holiday</option>
+              <option value="audience">Specific audience</option>
+              <option value="style">Style &amp; aesthetic</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex mt">
+          <button class="btn" onclick="runResearch()">⌕ Generate keyword ideas</button>
+          <button class="btn ghost" onclick="exportResultsCsv()">Export results CSV</button>
+          <span class="muted" id="researchMeta"></span>
+        </div>
+      </div>
+      <div class="notice mb">Scores are <b>estimates</b> modelled from phrase length, buyer intent and modifier strength — a prioritisation aid for your own research, not official Etsy or Amazon search data. RankForge does not scrape either marketplace.</div>
+      <div class="card">
+        <div class="flex between mb">
+          <h3 style="margin:0">Keyword ideas</h3>
+          <div class="flex">
+            <select id="sortSelect" style="width:auto" onchange="renderResults()">
+              <option value="opp">Sort: Opportunity</option>
+              <option value="vol">Sort: Est. demand</option>
+              <option value="comp">Sort: Lowest competition</option>
+              <option value="trend">Sort: Trend</option>
+            </select>
+            <select id="saveListSelect" style="width:auto"></select>
+            <button class="btn teal small" onclick="saveChecked()">Save selected</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th></th><th>Keyword</th><th>Est. monthly demand</th><th>Competition</th><th>Trend</th><th>Opportunity</th><th></th></tr></thead>
+          <tbody id="resultsBody"><tr><td colspan="7"><div class="empty">Run a search above to generate scored keyword ideas.</div></td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ANALYZER -->
+    <section class="view" id="view-analyzer">
+      <div class="grid g2">
+        <div class="card">
+          <h3>Listing details</h3>
+          <p class="sub">Paste your draft listing. Checks follow each marketplace's published listing rules.</p>
+          <label>Marketplace</label>
+          <div class="seg mb" id="analyzerSeg">
+            <button data-p="etsy" class="active">Etsy listing</button>
+            <button data-p="kdp">KDP book</button>
+          </div>
+          <label>Main keyword you want to rank for</label>
+          <input id="anKeyword" value="soy candle gift" class="mb">
+          <label>Title</label>
+          <textarea id="anTitle">Soy Candle Gift for Her, Hand Poured Lavender Candle, Birthday Gift for Mom, Relaxing Aromatherapy Candle in Amber Jar</textarea>
+          <p class="muted" id="titleCount" style="margin:6px 0 12px"></p>
+          <label id="tagsLabel">Tags (one per line or comma separated — Etsy allows 13)</label>
+          <textarea id="anTags">soy candle gift, lavender candle, birthday gift for mom, aromatherapy candle, hand poured candle, candle gift for her, relaxing candle, amber jar candle, self care gift, housewarming gift, candle lover gift, natural soy candle, spa gift basket</textarea>
+          <p class="muted" id="tagCount" style="margin:6px 0 12px"></p>
+          <label>Description</label>
+          <textarea id="anDesc" style="min-height:110px">Looking for a thoughtful soy candle gift? This hand poured lavender candle is made in small batches with natural soy wax and a crackling wooden wick. Perfect as a birthday gift for mom, a self care treat, or a housewarming present. Burns cleanly for up to 45 hours in a reusable amber glass jar.</textarea>
+          <button class="btn mt" onclick="runAnalyzer()">◎ Score this listing</button>
+        </div>
+        <div>
+          <div class="card mb" style="text-align:center">
+            <div class="score-ring" id="scoreRing" style="--p:0"><b id="scoreNum">–</b><span>SEO SCORE</span></div>
+            <p class="sub mt" id="scoreVerdict" style="margin-bottom:0">Run the analyzer to score this listing.</p>
+          </div>
+          <div class="card">
+            <h3>Checks &amp; fixes</h3>
+            <p class="sub">Each check explains what to change and why it matters.</p>
+            <div id="checksList"><div class="empty">No analysis yet.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETITORS -->
+    <section class="view" id="view-competitors">
+      <div class="grid g4 mb" id="compStats"></div>
+      <div class="card mb">
+        <h3>Add a competitor</h3>
+        <p class="sub">Record listings or books you compete with — from your own browsing. RankForge never scrapes marketplaces; you enter what you see.</p>
+        <div class="row">
+          <div style="flex:2"><label>Listing / book title</label><input id="compTitle" placeholder="e.g. Lavender Soy Candle — Bestseller"></div>
+          <div><label>Seller / author</label><input id="compSeller" placeholder="Shop or pen name"></div>
+          <div><label>Marketplace</label><select id="compPlatform"><option value="etsy">Etsy</option><option value="kdp">Amazon KDP</option></select></div>
+        </div>
+        <div class="row mt">
+          <div><label>Price ($)</label><input id="compPrice" type="number" step="0.01" min="0" value="24.99"></div>
+          <div><label>Reviews</label><input id="compReviews" type="number" min="0" value="1200"></div>
+          <div><label>Rating (0–5)</label><input id="compRating" type="number" step="0.1" min="0" max="5" value="4.8"></div>
+          <div><label>Est. sales / month</label><input id="compSales" type="number" min="0" value="340"></div>
+          <div><label>Main keyword</label><input id="compKeyword" placeholder="soy candle gift"></div>
+        </div>
+        <button class="btn mt" onclick="addCompetitor()">+ Track competitor</button>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Price vs. estimated monthly sales</h3>
+          <p class="sub">Each bar is one tracked competitor.</p>
+          <canvas class="chart" id="compChart" width="640" height="210"></canvas>
+        </div>
+        <div class="card">
+          <h3>What the leaders do</h3>
+          <p class="sub">Patterns across your tracked competitors.</p>
+          <div id="compInsights"></div>
+        </div>
+      </div>
+      <div class="card mt">
+        <h3>Tracked competitors</h3>
+        <p class="sub">Threat score combines reviews, rating and estimated sales velocity.</p>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Listing</th><th>Market</th><th>Price</th><th>Reviews</th><th>Rating</th><th>Est. sales/mo</th><th>Est. revenue/mo</th><th>Threat</th><th></th></tr></thead>
+          <tbody id="compBody"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- PROFIT -->
+    <section class="view" id="view-profit">
+      <div class="seg mb" id="profitSeg" style="max-width:420px">
+        <button data-p="etsy" class="active">Etsy profit</button>
+        <button data-p="kdp">KDP royalty</button>
+      </div>
+      <div class="grid g2">
+        <div class="card" id="etsyCalc">
+          <h3>Etsy order profit</h3>
+          <p class="sub">Uses Etsy's published fee structure: $0.20 listing, 6.5% transaction, 3% + $0.25 payment processing (US). Adjust the rates if your country differs.</p>
+          <div class="row">
+            <div><label>Item price ($)</label><input id="ePrice" type="number" step="0.01" value="24.99" oninput="calcProfit()"></div>
+            <div><label>Shipping charged ($)</label><input id="eShipCharged" type="number" step="0.01" value="4.95" oninput="calcProfit()"></div>
+          </div>
+          <div class="row mt">
+            <div><label>Product cost ($)</label><input id="eCost" type="number" step="0.01" value="6.50" oninput="calcProfit()"></div>
+            <div><label>Your shipping cost ($)</label><input id="eShipCost" type="number" step="0.01" value="4.20" oninput="calcProfit()"></div>
+          </div>
+          <div class="row mt">
+            <div><label>Discount %</label><input id="eDiscount" type="number" step="1" value="0" oninput="calcProfit()"></div>
+            <div><label>Offsite Ads fee % (0 / 12 / 15)</label><input id="eAds" type="number" step="1" value="0" oninput="calcProfit()"></div>
+          </div>
+          <div class="row mt">
+            <div><label>Orders per month</label><input id="eOrders" type="number" step="1" value="120" oninput="calcProfit()"></div>
+            <div><label>Quantity per order</label><input id="eQty" type="number" step="1" value="1" oninput="calcProfit()"></div>
+          </div>
+        </div>
+        <div class="card" id="kdpCalc" style="display:none">
+          <h3>KDP royalty</h3>
+          <p class="sub">Kindle eBook 70% / 35% royalty options and paperback 60% of list price minus printing cost, per Amazon's published terms.</p>
+          <div class="row">
+            <div><label>Format</label><select id="kFormat" onchange="calcProfit()"><option value="ebook70">Kindle eBook — 70%</option><option value="ebook35">Kindle eBook — 35%</option><option value="paperback">Paperback — 60%</option></select></div>
+            <div><label>List price ($)</label><input id="kPrice" type="number" step="0.01" value="9.99" oninput="calcProfit()"></div>
+          </div>
+          <div class="row mt">
+            <div><label>File size (MB, eBook delivery)</label><input id="kSize" type="number" step="0.1" value="4.5" oninput="calcProfit()"></div>
+            <div><label>Printing cost ($, paperback)</label><input id="kPrint" type="number" step="0.01" value="3.85" oninput="calcProfit()"></div>
+          </div>
+          <div class="row mt">
+            <div><label>Copies per month</label><input id="kCopies" type="number" step="1" value="180" oninput="calcProfit()"></div>
+            <div><label>KENP pages read / month</label><input id="kKenp" type="number" step="100" value="25000" oninput="calcProfit()"></div>
+          </div>
+          <div class="row mt">
+            <div><label>KENP rate ($/page, estimate)</label><input id="kKenpRate" type="number" step="0.0001" value="0.0045" oninput="calcProfit()"></div>
+            <div><label>Ad spend / month ($)</label><input id="kAds" type="number" step="1" value="60" oninput="calcProfit()"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Breakdown</h3>
+          <p class="sub" id="profitSub">Per-order economics, fees included.</p>
+          <div id="profitLines"></div>
+          <div class="grid g2 mt" id="profitSummary"></div>
+        </div>
+      </div>
+      <div class="notice mt">Fee and royalty rates change over time and vary by country and category. Always confirm current rates in your Etsy shop settings or KDP dashboard before pricing.</div>
+    </section>
+
+    <!-- LISTS -->
+    <section class="view" id="view-lists">
+      <div class="card mb">
+        <h3>Create a saved list</h3>
+        <p class="sub">Group keywords by product, book or niche. Export any list as CSV for your listing workflow.</p>
+        <div class="row">
+          <div style="flex:2"><label>List name</label><input id="newListName" placeholder="e.g. Fall candle collection"></div>
+          <div><label>Marketplace</label><select id="newListPlatform"><option value="etsy">Etsy</option><option value="kdp">Amazon KDP</option></select></div>
+          <div style="flex:0 0 auto;align-self:flex-end"><button class="btn" onclick="createList()">+ Create list</button></div>
+        </div>
+      </div>
+      <div id="listsWrap"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="grid g2">
+        <div class="card">
+          <h3>Workspace settings</h3>
+          <p class="sub">Branding and defaults for this installation.</p>
+          <label>Workspace name</label><input id="setName" class="mb">
+          <label>Default marketplace</label>
+          <select id="setPlatform" class="mb"><option value="etsy">Etsy</option><option value="kdp">Amazon KDP</option></select>
+          <label>Currency symbol</label><input id="setCurrency" class="mb" maxlength="3">
+          <button class="btn" onclick="saveSettings()">Save settings</button>
+        </div>
+        <div class="card">
+          <h3>Data</h3>
+          <p class="sub">Everything lives in one JSON file on your server (<code>data/store.json</code>). Back up that file and you have backed up the workspace.</p>
+          <div class="flex">
+            <button class="btn ghost" onclick="exportWorkspace()">Export workspace JSON</button>
+            <button class="btn ghost" onclick="resetDemo()">Reset demo data</button>
+          </div>
+          <div class="notice mt">RankForge estimates are modelled from the phrases you enter. They are not official Etsy or Amazon data, no marketplace is scraped, and no ranking or sales outcome is guaranteed.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
