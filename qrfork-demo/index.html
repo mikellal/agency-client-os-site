@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QRFork — QR Restaurant Ordering &amp; WhatsApp POS | Live Demo</title>
+<meta name="description" content="QRFork: table QR menus, WhatsApp ordering, kitchen display and POS for restaurants. PHP 8, no database. By Karim Ali.">
+<style>
+:root{--bg:#14100c;--panel:#1f1913;--panel2:#2a2118;--ink:#fff7ea;--muted:#c9b8a3;--brand:#f5a623;--brand2:#e4572e;--wa:#25d366;--line:#3a2d20}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#4a2c10 0,transparent 60%),var(--bg);color:var(--ink)}
+a{color:var(--brand);text-decoration:none}.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:rgba(20,16,12,.92);border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
+.brand{display:flex;gap:12px;align-items:center;color:var(--ink)}.brand small{display:block;color:var(--muted)}
+.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-weight:900;color:#1a1206;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#1a1206;border:0;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer;font:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.wa{background:var(--wa);color:#06280f}
+.btn.small{padding:7px 12px;font-size:14px}.btn.big{width:100%;margin-top:10px;padding:14px}
+.hero{padding:54px 0 8px;display:grid;grid-template-columns:1.5fr .8fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:.15em 0}.hero p{color:var(--muted);font-size:18px}
+.eyebrow{color:var(--brand);font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:13px}
+.qrcard{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:26px;text-align:center;display:grid;gap:8px;justify-items:center}
+.qrcard span{color:var(--muted)}.qrfake{width:150px;height:150px;border-radius:14px;background:repeating-conic-gradient(#fff7ea 0 25%,#14100c 0 50%) 0 0/26px 26px;border:10px solid #fff7ea}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 18px}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;font:inherit;font-weight:700}
+.tab.on{background:var(--brand);color:#1a1206;border-color:var(--brand)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:600}
+.chip.on{background:var(--brand);color:#1a1206}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.dish{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.dishart{height:120px;display:grid;place-items:center;position:relative;background:linear-gradient(140deg,hsl(var(--h) 75% 42%),hsl(calc(var(--h) + 40) 80% 26%))}
+.dishart span{font-size:52px;font-weight:900;color:rgba(255,255,255,.92)}
+.dishart em{position:absolute;top:10px;left:10px;background:#14100c;color:var(--brand);font-style:normal;font-weight:800;font-size:12px;padding:5px 9px;border-radius:999px}
+.dishbody{padding:16px}.dishbody h3{margin:0 0 6px}.dishbody p{color:var(--muted);margin:0 0 12px;min-height:42px}
+.orow{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{font-size:20px}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.cartline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;gap:8px;align-items:center}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;font-weight:900}
+.totals{margin:14px 0;display:grid;gap:6px}.totals div{display:flex;justify-content:space-between;color:var(--muted)}
+.totals .grand{color:var(--ink);font-size:19px;font-weight:900;border-top:1px solid var(--line);padding-top:8px}
+input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;margin-top:6px}
+label{display:block;margin:11px 0;font-weight:600}
+.kds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.order{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.order ul{list-style:none;padding:0;margin:10px 0;display:grid;gap:5px}.order li{display:flex;justify-content:space-between}
+.badge{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--panel2);color:var(--brand)}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.table{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:16px;font:inherit;display:grid;gap:4px;text-align:center}
+.table strong{font-size:26px}.table span{color:var(--muted);font-size:13px}.table.busy{border-color:var(--brand);background:#33240f}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:6px}
+.kpi span{color:var(--muted)}.kpi strong{font-size:28px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.feat p{color:var(--muted)}
+.pricebox{text-align:center}.pricebox .amount{font-size:54px;font-weight:900}
+.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--muted)}
+.flash{background:#12351f;color:#8ff0b3;padding:13px 18px;border-radius:12px;font-weight:700;margin:14px 0}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero,.layout,.kds{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><a class="brand" href="#"><span class="logo">QF</span><span><strong>QRFork</strong><small>QR ordering · WhatsApp · POS</small></span></a>
+<nav><a class="btn small" href="https://www.codester.com/kareemaly/">Get QRFork — $39</a></nav></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow">Live demo · PHP 8 · No database</p>
+<h1>Guests scan. Kitchen cooks. You get paid.</h1>
+<p>Table QR menus with instant ordering, WhatsApp order links, a kitchen display, waiter calls, reservations and a cashier POS — in one self-hosted PHP script. Try the working demo below: add dishes, place the order, then bump it in the kitchen.</p>
+<p><a class="btn" href="#demo">Try the demo</a> <a class="btn ghost" href="#features">Features</a></p></div>
+<div class="qrcard"><div class="qrfake" aria-hidden="true"></div><strong>Table 5</strong><span>Scan · Order · Relax — no app to install</span></div></section>
+
+<div class="tabs" id="demo">
+<button class="tab on" data-tab="menu">Guest menu</button>
+<button class="tab" data-tab="kds">Kitchen display</button>
+<button class="tab" data-tab="pos">POS &amp; tables</button>
+<button class="tab" data-tab="admin">Admin &amp; reports</button>
+</div>
+<div id="flash"></div>
+
+<section id="tab-menu"><div class="layout"><div>
+<div class="chips" id="chips"></div><div class="grid" id="items"></div></div>
+<aside class="card"><h2>Your order · Table 5</h2><div id="cartlines"></div>
+<label>Name<input id="cname" value="Guest"></label>
+<label>Coupon<input id="coupon" placeholder="Try WELCOME10"></label>
+<div class="totals" id="totals"></div>
+<button class="btn big" id="place">Place order</button>
+<button class="btn big wa" id="waorder">Order on WhatsApp</button>
+<p class="muted">Tax 14% + service 10% included in the demo totals, exactly like the installed script.</p>
+</aside></div></section>
+
+<section id="tab-kds" hidden><div class="kds" id="kdscols"></div></section>
+
+<section id="tab-pos" hidden><h2>Tables</h2><div class="tables" id="tables"></div>
+<div class="card" style="margin-top:18px"><h2>Cashier POS</h2>
+<p class="muted">In the installed script the cashier taps items, picks a table, takes cash or card and settles the bill — the order lands in the kitchen and reports instantly. Card payments are recorded and taken on your existing terminal.</p></div></section>
+
+<section id="tab-admin" hidden><div class="kpis">
+<div class="kpi"><span>Orders today</span><strong id="k-orders">0</strong></div>
+<div class="kpi"><span>Revenue today</span><strong id="k-revenue">$0</strong></div>
+<div class="kpi"><span>Menu items</span><strong>18</strong></div>
+<div class="kpi"><span>Tables</span><strong>12</strong></div></div>
+<div class="card"><h2>Everything the owner controls</h2>
+<p class="muted">Menu &amp; categories (English + Arabic names), prices, availability, popular/veg/spicy badges, printable table QR tent cards, reservations with WhatsApp confirmation, coupons, tax &amp; service charge, opening hours, order reports with CSV export, and admin / cashier / kitchen staff logins.</p></div></section>
+
+<section id="features"><h2>Why restaurants pick QRFork</h2><div class="feats">
+<div class="feat"><h3>Table QR ordering</h3><p>Each table gets a printable QR tent card. Guests browse, order and call the waiter from their phone — no app, no account.</p></div>
+<div class="feat"><h3>WhatsApp built in</h3><p>One tap sends the full order to your WhatsApp number. Confirm reservations and update guests on WhatsApp too.</p></div>
+<div class="feat"><h3>Kitchen display</h3><p>New → Preparing → Ready columns with one-tap status bumps, auto-refresh and waiter-call alerts.</p></div>
+<div class="feat"><h3>Cashier POS</h3><p>Table map with open bills, quick-order tiles, cash/card settlement and printable receipts.</p></div>
+<div class="feat"><h3>English + Arabic RTL</h3><p>Every dish and category can carry an Arabic name; guests switch language with one tap.</p></div>
+<div class="feat"><h3>Own your data</h3><p>PHP 8 on any shared hosting, no database, protected JSON store, one-minute installer with a sample menu.</p></div>
+</div></section>
+
+<section class="card pricebox"><h2>QRFork — QR Restaurant Ordering &amp; WhatsApp POS</h2>
+<div class="amount">$39</div><p class="muted">One-time price on Codester · PHP 8 · No database · By Karim Ali</p>
+<p><a class="btn" href="https://www.codester.com/kareemaly/">Get it on Codester</a></p>
+<p class="muted">Requirements: PHP 8.0+ hosting with a writable data/ folder. QR tent-card images are generated via api.qrserver.com (the table URL is printed under each code as a fallback). Card payments are recorded in QRFork and taken on your existing terminal.</p></section>
+</main>
+<footer><strong>QRFork</strong> · QR restaurant ordering, WhatsApp &amp; POS · by Karim Ali</footer>
+<script>
+var MENU=[
+{id:'i1',name:'Hummus & Warm Pita',desc:'Silky hummus, olive oil, smoked paprika',cat:'Starters',price:6.50,hue:38,pop:1},
+{id:'i2',name:'Crispy Calamari',desc:'Lemon aioli, chilli honey',cat:'Starters',price:9.00,hue:24},
+{id:'i4',name:'Chicken Shawarma Plate',desc:'Garlic sauce, pickles, fries, flatbread',cat:'Mains',price:13.00,hue:32,pop:1},
+{id:'i5',name:'Beef Kofta & Rice',desc:'Charred kofta, spiced rice, tahini',cat:'Mains',price:15.50,hue:18,pop:1},
+{id:'i6',name:'Grilled Salmon',desc:'Herb butter, seasonal greens',cat:'Mains',price:19.00,hue:205},
+{id:'i8',name:'Mixed Grill for Two',desc:'Kebab, kofta, chicken, wings, breads',cat:'Grill',price:34.00,hue:12,pop:1},
+{id:'i10',name:'Margherita Pizza',desc:'San Marzano tomato, mozzarella, basil',cat:'Pizza & Pasta',price:11.00,hue:4,pop:1},
+{id:'i12',name:'Alfredo Pasta',desc:'Cream, parmesan, grilled chicken',cat:'Pizza & Pasta',price:13.50,hue:46},
+{id:'i13',name:'Basque Cheesecake',desc:'Caramelised top, berry coulis',cat:'Desserts',price:7.50,hue:36,pop:1},
+{id:'i14',name:'Kunafa & Pistachio',desc:'Warm cheese kunafa, syrup',cat:'Desserts',price:8.00,hue:28,pop:1},
+{id:'i15',name:'Fresh Mint Lemonade',desc:'Hand-pressed lemons, mint',cat:'Drinks',price:4.50,hue:95,pop:1},
+{id:'i16',name:'Iced Spanish Latte',desc:'Espresso, condensed milk',cat:'Drinks',price:5.50,hue:30}];
+var cart=[],orders=[
+{code:'QF-DEMO01',table:4,status:'preparing',items:[{name:'Chicken Shawarma Plate',qty:2,price:13},{name:'Fresh Mint Lemonade',qty:2,price:4.5}]},
+{code:'QF-DEMO02',table:7,status:'new',items:[{name:'Mixed Grill for Two',qty:1,price:34},{name:'Kunafa & Pistachio',qty:1,price:8}]}];
+function money(n){return '$'+n.toFixed(2)}
+function totals(lines,coupon){var sub=lines.reduce(function(s,l){return s+l.price*l.qty},0);
+var disc=coupon&&coupon.toUpperCase()==='WELCOME10'?sub*0.10:0;
+var tax=(sub-disc)*0.14,svc=(sub-disc)*0.10;
+return{sub:sub,disc:disc,tax:tax,svc:svc,total:sub-disc+tax+svc}}
+var cats=['All'].concat(MENU.map(function(m){return m.cat}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var active='All';
+function renderChips(){document.getElementById('chips').innerHTML=cats.map(function(c){
+return '<button class="chip'+(c===active?' on':'')+'" data-cat="'+c+'">'+c+'</button>'}).join('');
+document.querySelectorAll('#chips .chip').forEach(function(b){b.onclick=function(){active=b.dataset.cat;renderChips();renderMenu()}})}
+function renderMenu(){document.getElementById('items').innerHTML=MENU.filter(function(m){return active==='All'||m.cat===active}).map(function(m){
+return '<article class="dish"><div class="dishart" style="--h:'+m.hue+'"><span>'+m.name[0]+'</span>'+(m.pop?'<em>Popular</em>':'')+'</div>'+
+'<div class="dishbody"><h3>'+m.name+'</h3><p>'+m.desc+'</p><div class="orow"><strong class="price">'+money(m.price)+'</strong>'+
+'<button class="btn small" data-add="'+m.id+'">Add +</button></div></div></article>'}).join('');
+document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){add(b.dataset.add);b.textContent='Added ✓';
+setTimeout(function(){b.textContent='Add +'},900)}})}
+function add(id){var m=MENU.find(function(x){return x.id===id});var f=cart.find(function(l){return l.id===id});
+if(f)f.qty++;else cart.push({id:id,name:m.name,price:m.price,qty:1});renderCart()}
+function renderCart(){var box=document.getElementById('cartlines');
+box.innerHTML=cart.length?cart.map(function(l,i){return '<div class="cartline"><div><strong>'+l.name+'</strong><div class="muted">'+money(l.price)+' each</div></div>'+
+'<div class="qty"><button data-dec="'+i+'">−</button><b>'+l.qty+'</b><button data-inc="'+i+'">+</button></div></div>'}).join('')
+:'<p class="muted">Your cart is empty — add something tasty.</p>';
+box.querySelectorAll('[data-inc]').forEach(function(b){b.onclick=function(){cart[+b.dataset.inc].qty++;renderCart()}});
+box.querySelectorAll('[data-dec]').forEach(function(b){b.onclick=function(){var i=+b.dataset.dec;cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1);renderCart()}});
+var t=totals(cart,document.getElementById('coupon').value);
+document.getElementById('totals').innerHTML='<div><span>Subtotal</span><span>'+money(t.sub)+'</span></div>'+
+(t.disc?'<div><span>Coupon</span><span>−'+money(t.disc)+'</span></div>':'')+
+'<div><span>Tax 14%</span><span>'+money(t.tax)+'</span></div><div><span>Service 10%</span><span>'+money(t.svc)+'</span></div>'+
+'<div class="grand"><span>Total</span><span>'+money(t.total)+'</span></div>'}
+document.getElementById('coupon').addEventListener('input',renderCart);
+function flash(msg){document.getElementById('flash').innerHTML='<div class="flash">'+msg+'</div>'}
+document.getElementById('place').onclick=function(){if(!cart.length){flash('Add a dish first.');return}
+var code='QF-'+Math.random().toString(36).slice(2,8).toUpperCase();
+orders.unshift({code:code,table:5,status:'new',items:cart.slice()});cart=[];renderCart();renderKds();renderTables();renderKpis();
+flash('Order '+code+' sent to the kitchen — open the Kitchen display tab to bump it.');showTab('kds')};
+document.getElementById('waorder').onclick=function(){if(!cart.length){flash('Add a dish first.');return}
+var t=totals(cart,document.getElementById('coupon').value);
+var text='Hello, I would like to order:\n'+cart.map(function(l){return l.qty+' × '+l.name}).join('\n')+'\nTotal: '+money(t.total);
+flash('In the installed script this opens WhatsApp with your order pre-filled: '+text.replace(/\n/g,' · '))};
+function orderTotal(o){return totals(o.items,'').total}
+function renderKds(){var cols=[['new','New'],['preparing','Preparing'],['ready','Ready']];
+document.getElementById('kdscols').innerHTML=cols.map(function(c){
+var list=orders.filter(function(o){return o.status===c[0]});
+return '<section><h2>'+c[1]+' ('+list.length+')</h2>'+(list.map(function(o){
+var next=c[0]==='new'?'preparing':(c[0]==='preparing'?'ready':'served');
+var label=c[0]==='new'?'Start':(c[0]==='preparing'?'Ready':'Served');
+return '<article class="order"><div class="orow"><strong>'+o.code+'</strong><span class="badge">'+c[1]+'</span></div>'+
+'<p class="muted">Table '+o.table+'</p><ul>'+o.items.map(function(i){return '<li><span>'+i.qty+' × '+i.name+'</span><span>'+money(i.price*i.qty)+'</span></li>'}).join('')+'</ul>'+
+'<div class="orow"><strong>'+money(orderTotal(o))+'</strong><button class="btn small" data-bump="'+o.code+'" data-next="'+next+'">'+label+'</button></div></article>'}).join('')||'<p class="muted">Nothing here.</p>')+'</section>'}).join('');
+document.querySelectorAll('[data-bump]').forEach(function(b){b.onclick=function(){
+var o=orders.find(function(x){return x.code===b.dataset.bump});o.status=b.dataset.next;renderKds();renderTables();renderKpis()}})}
+function renderTables(){var html='';for(var t=1;t<=12;t++){
+var open=orders.filter(function(o){return o.table===t&&['new','preparing','ready'].indexOf(o.status)!==-1});
+var sum=open.reduce(function(s,o){return s+orderTotal(o)},0);
+html+='<div class="table'+(open.length?' busy':'')+'"><strong>'+t+'</strong><span>'+(open.length?open.length+' order(s) · '+money(sum):'Free')+'</span></div>'}
+document.getElementById('tables').innerHTML=html}
+function renderKpis(){document.getElementById('k-orders').textContent=orders.length+2;
+var rev=orders.reduce(function(s,o){return s+orderTotal(o)},0)+86.80;
+document.getElementById('k-revenue').textContent=money(rev)}
+function showTab(name){document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.tab===name)});
+['menu','kds','pos','admin'].forEach(function(n){document.getElementById('tab-'+n).hidden=n!==name})}
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){showTab(t.dataset.tab)}});
+renderChips();renderMenu();renderCart();renderKds();renderTables();renderKpis();
+</script></body></html>
