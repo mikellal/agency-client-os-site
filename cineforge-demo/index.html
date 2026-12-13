@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineForge — Movie &amp; TV Portal (PHP) | Live Demo</title>
+<meta name="description" content="CineForge is a PHP 8 movie and TV catalogue portal with 48 seeded titles, 12 genres, a mood picker, search, filters, watchlists, reviews, title requests, an admin panel and TMDB import. No database required.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0b12;color:#f4f1ea}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(11,11,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid #26263a;z-index:5}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}.logo{font-size:24px;font-weight:900;letter-spacing:-.5px}.logo span{color:#f5c518}
+.nav nav a{margin-left:22px;color:#cfc9bd;font-size:15px}.btn{display:inline-block;background:#e50914;color:#fff;padding:13px 22px;border-radius:10px;font-weight:800;border:0;cursor:pointer;font-size:15px}
+.btn.gold{background:#f5c518;color:#17130a}.btn.ghost{background:transparent;border:1px solid #4a4a63;color:#fff}
+.hero{padding:72px 0 46px;background:radial-gradient(900px 420px at 80% -10%,#5b1020,transparent),radial-gradient(700px 380px at 0 0,#2b2103,transparent)}
+.eyebrow{color:#f5c518;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.03;margin:14px 0 16px;max-width:820px}h1 em{color:#f5c518;font-style:normal}
+.lead{font-size:19px;line-height:1.65;color:#d8d2c4;max-width:760px}.stats{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+.stat{background:#151522;border:1px solid #2b2b42;border-radius:14px;padding:16px 20px;min-width:150px}.stat b{font-size:26px;display:block;color:#fff}.stat span{color:#aaa294;font-size:13px}
+.note{background:#1c1607;border:1px solid #6b5510;color:#ffe9a8;border-radius:12px;padding:14px 18px;max-width:820px;line-height:1.55}
+section{padding:52px 0}h2{font-size:34px;margin:0 0 10px}.sub{color:#bdb5a4;line-height:1.65;max-width:760px}
+.moods{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.chip{background:#171726;border:1px solid #34344e;color:#eee;padding:11px 17px;border-radius:999px;cursor:pointer;font-weight:700}
+.chip.on{background:#f5c518;color:#17130a;border-color:#f5c518}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 8px}input,select,textarea{background:#12121e;border:1px solid #34344e;color:#fff;border-radius:10px;padding:13px 15px;font-size:15px}
+.controls input{flex:1;min-width:230px}#count{color:#aaa294;margin:10px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+.card{background:#141422;border:1px solid #292942;border-radius:16px;overflow:hidden}.poster{height:150px;display:flex;align-items:flex-end;padding:16px;font-size:30px;font-weight:900;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.card .body{padding:15px}.card h3{margin:0 0 7px;font-size:17px}.meta{color:#aaa294;font-size:13px;line-height:1.55}.rate{color:#f5c518;font-weight:800}
+.card .row{display:flex;gap:8px;margin-top:13px}.small{flex:1;padding:9px 6px;border-radius:8px;border:1px solid #3a3a56;background:#1b1b2c;color:#fff;cursor:pointer;font-weight:700;font-size:13px}
+.small.on{background:#e50914;border-color:#e50914}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px;margin-top:26px}
+.feat{background:#141422;border:1px solid #292942;border-radius:16px;padding:24px}.feat .ic{font-size:30px}.feat h3{margin:12px 0 8px}.feat p{color:#bdb5a4;line-height:1.6;margin:0}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}.panel{background:#141422;border:1px solid #292942;border-radius:16px;padding:26px}
+.panel li{margin:9px 0;color:#d8d2c4;line-height:1.55}.price{font-size:52px;font-weight:900}.price small{font-size:16px;color:#aaa294;font-weight:600}
+form{display:grid;gap:12px}details{background:#141422;border:1px solid #292942;border-radius:12px;padding:17px 20px;margin:11px 0}summary{cursor:pointer;font-weight:800}details p{color:#bdb5a4;line-height:1.65}
+footer{border-top:1px solid #26263a;padding:34px 0;color:#99917f;line-height:1.65}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:#f5c518;color:#17130a;font-weight:800;padding:14px 22px;border-radius:12px;transition:.3s;z-index:9;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%)}
+@media(max-width:640px){.nav nav a{display:none}.nav nav a:last-child{display:inline-block;margin:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">🎬 Cine<span>Forge</span></a><nav><a href="#catalogue">Catalogue</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#pricing">Get CineForge — $29</a></nav></div></header>
+<div class="hero"><div class="wrap">
+<div class="eyebrow">PHP 8 script · No database · Live demo</div>
+<h1>Launch your own <em>movie &amp; TV discovery portal</em> tonight.</h1>
+<p class="lead">CineForge ships with 48 seeded titles across 12 genres, a mood picker that answers “what should we watch?”, instant search and filters, personal watchlists, member reviews, title requests, a full admin panel and one-click TMDB import — monetised with Stripe and PayPal memberships.</p>
+<div class="stats"><div class="stat"><b>48</b><span>seeded titles included</span></div><div class="stat"><b>12</b><span>genres out of the box</span></div><div class="stat"><b>PHP 8</b><span>no database required</span></div><div class="stat"><b>$29</b><span>one-time script price</span></div></div>
+<p><a class="btn" href="#catalogue">▶ Try the live catalogue</a> <a class="btn ghost" href="#features">See every feature</a></p>
+<p class="note"><strong>Honest scope:</strong> CineForge is a catalogue and discovery portal — titles, ratings, reviews, watchlists and requests. It does not host or stream video files, so you can run a legal, lightweight movie site on ordinary shared hosting.</p>
+</div></div>
+<section id="catalogue"><div class="wrap">
+<h2>🎭 What are you in the mood for?</h2><p class="sub">The mood picker is the front door of your portal. Pick a mood, search, or filter by genre and type — this demo catalogue below is fully interactive, with sample titles standing in for your seeded library.</p>
+<div class="moods" id="moods"></div>
+<div class="controls"><input id="q" type="search" placeholder="Search titles… e.g. Harbor"><select id="genre"><option value="">All 12 genres</option></select><select id="type"><option value="">Movies &amp; TV</option><option>Movie</option><option>TV Series</option></select><select id="sort"><option value="pop">Sort: Popular</option><option value="rate">Sort: Top rated</option><option value="new">Sort: Newest</option><option value="az">Sort: A–Z</option></select></div>
+<p id="count"></p><div class="grid" id="grid"></div>
+</div></section>
+<section id="features" style="background:#0e0e18"><div class="wrap">
+<h2>Everything a movie portal needs</h2><p class="sub">Built for site owners, not developers: upload the files, run the installer, import titles and open the doors.</p>
+<div class="feats">
+<div class="feat"><div class="ic">🎭</div><h3>Mood picker</h3><p>“Feel-good”, “edge of my seat”, “date night” — visitors pick a mood and get matching titles instantly. The feature that makes your portal feel alive.</p></div>
+<div class="feat"><div class="ic">🔎</div><h3>Search &amp; filters</h3><p>Instant title search plus genre, movie/TV and rating filters, with popular, top-rated, newest and A–Z sorting.</p></div>
+<div class="feat"><div class="ic">♥</div><h3>Watchlists</h3><p>Members save titles to a personal watchlist and tick them off as watched — a reason to register and come back.</p></div>
+<div class="feat"><div class="ic">⭐</div><h3>Reviews &amp; ratings</h3><p>Star ratings and written reviews on every title page build community content and long-tail SEO for you.</p></div>
+<div class="feat"><div class="ic">📩</div><h3>Title requests</h3><p>Visitors request missing movies and shows; requests land in your admin queue so your catalogue grows where demand is.</p></div>
+<div class="feat"><div class="ic">🛠️</div><h3>Admin panel</h3><p>Manage titles, genres, members, reviews and requests from a clean dashboard — no code, no database tools.</p></div>
+<div class="feat"><div class="ic">🎞️</div><h3>TMDB import</h3><p>Pull posters, overviews, cast, years and ratings straight from TMDB with your own free API key, then publish in one click.</p></div>
+<div class="feat"><div class="ic">💳</div><h3>Stripe &amp; PayPal</h3><p>Charge for premium memberships with Stripe or PayPal checkout, so the portal can pay for its own hosting.</p></div>
+<div class="feat"><div class="ic">🚀</div><h3>SEO + PWA</h3><p>Search-friendly title and genre pages, meta tags and sitemap, plus an installable PWA so fans keep your portal on their home screen.</p></div>
+</div></div></section>
+<section><div class="wrap split">
+<div class="panel"><h2>📩 Request a title</h2><p class="sub">Try the request flow your visitors will use. In the full script this lands in the admin queue.</p><form id="req"><input required placeholder="Title you want added" id="reqTitle"><select id="reqType"><option>Movie</option><option>TV Series</option></select><textarea rows="3" placeholder="Why should we add it? (optional)"></textarea><button class="btn gold" type="submit">Send request</button></form></div>
+<div class="panel"><h2>⚙️ Requirements</h2><ul><li>PHP 8.0 or newer on any standard shared host</li><li>No database — flat-file storage, nothing to configure</li><li>Your own free TMDB API key for imports (optional)</li><li>Stripe and/or PayPal account for memberships (optional)</li><li>Upload, run the installer, import titles, launch</li></ul><p class="sub">Because there is no video hosting, pages stay fast and hosting stays cheap.</p></div>
+</div></section>
+<section id="pricing" style="background:#0e0e18"><div class="wrap split">
+<div><h2>One price. Your portal.</h2><p class="sub">CineForge is a one-time purchase: the full PHP script with the 48-title seed catalogue, admin panel, TMDB import, memberships, SEO and PWA. Rebrand it, restyle it and grow the catalogue your way.</p></div>
+<div class="panel"><div class="price">$29 <small>one-time</small></div><ul><li>Full PHP 8 source, no database</li><li>48 seeded titles · 12 genres</li><li>Mood picker, watchlists, reviews, requests</li><li>Admin panel + TMDB import</li><li>Stripe &amp; PayPal memberships</li><li>SEO pages + installable PWA</li></ul></div>
+</div></section>
+<section id="faq"><div class="wrap"><h2>Questions, answered honestly</h2>
+<details><summary>Does CineForge stream movies?</summary><p>No. CineForge is a catalogue and discovery portal: browsing, mood-based picks, ratings, reviews, watchlists and requests. It does not host or stream video, which keeps your site legal and your hosting bill small.</p></details>
+<details><summary>Do I need a database or a special server?</summary><p>No database at all. CineForge runs on PHP 8 with flat-file storage, so ordinary shared hosting is enough.</p></details>
+<details><summary>Where do posters and title data come from?</summary><p>The script seeds 48 titles across 12 genres so your portal looks complete on day one, and the built-in TMDB import adds more titles with posters and metadata using your own free TMDB API key.</p></details>
+<details><summary>How do I make money with it?</summary><p>Premium memberships through Stripe and PayPal are built in. You can also add your own affiliate links on title pages — where to watch, rent or buy — from the admin panel.</p></details>
+<details><summary>Is this page the real product?</summary><p>This is an interactive preview with sample titles so you can try the mood picker, search, filters, watchlist and request flow. The purchased script is the full PHP application with member accounts, the admin panel, TMDB import and payments.</p></details>
+</div></section>
+<footer><div class="wrap">🎬 <strong>CineForge</strong> — Movie &amp; TV Portal (PHP) · Demo preview with sample catalogue data · Catalogue &amp; discovery only; no video is hosted or streamed here.<br>Built by Karim Ali.</div></footer>
+<div id="toast"></div>
+<script>
+var DATA={"Action":["Steel Horizon","Night Pursuit","Crimson Protocol","The Last Convoy"],"Comedy":["Office Outlaws","My Neighbour the Chef","The Wedding Crash Plan","Grandma Goes Viral"],"Drama":["The Quiet Season","Letters from Lisbon","A House Divided","The Last Lighthouse"],"Horror":["Hollow Creek","The Ninth Door","Static","Widow Peak"],"Sci-Fi":["Orbital Decay","The Terraformers","Signal Lost","Children of Europa"],"Romance":["Autumn in Verona","Two Tickets to Paris","The Bookshop Kiss","The Summer We Met"],"Thriller":["The Glass Alibi","Zero Hour","Dead Drop","The Vanishing Line"],"Animation":["Pip and the Moon Fox","Clockwork Kingdom","The Tiny Dragon","Starlight Bakery"],"Crime":["Harbor Kings","The Forger","Blue Siren","Empire of Dust"],"Documentary":["Deep Blue Frontier","The Last Glaciers","Voices of the Desert","Inside the Volcano"],"Fantasy":["Throne of Embers","The Rune Keeper","Kingdom of Thorns","Dragonfall Academy"],"Mystery":["The Locked Observatory","Murder at Blackwood","The Missing Reel","Cold Case Harbor"]};
+var MOODS={"😊 Feel-good":["Comedy","Romance","Animation"],"😱 Edge of my seat":["Thriller","Horror","Crime"],"😢 Cry it out":["Drama","Romance","Documentary"],"🤯 Mind-bending":["Sci-Fi","Mystery","Fantasy"],"👨‍👩‍👧 Family night":["Animation","Comedy","Fantasy"],"💘 Date night":["Romance","Comedy","Drama"],"🔥 Pure adrenaline":["Action","Thriller","Crime"]};
+var HUES={Action:8,Comedy:42,Drama:210,Horror:270,"Sci-Fi":190,Romance:335,Thriller:0,Animation:150,Crime:230,Documentary:170,Fantasy:285,Mystery:250};
+var titles=[],i=0;Object.keys(DATA).forEach(function(g){DATA[g].forEach(function(t){i++;titles.push({t:t,g:g,type:i%3==0?"TV Series":"Movie",y:2018+(i*7)%9,r:(7.1+((i*13)%24)/10).toFixed(1),v:(i*37)%900+80});});});
+var mood="",watch={};
+var grid=document.getElementById("grid"),count=document.getElementById("count"),toast=document.getElementById("toast");
+function say(m){toast.textContent=m;toast.className="show";setTimeout(function(){toast.className="";},2600);}
+var moodsEl=document.getElementById("moods");
+Object.keys(MOODS).forEach(function(m){var b=document.createElement("button");b.className="chip";b.textContent=m;b.onclick=function(){mood=(mood==m?"":m);Array.prototype.forEach.call(moodsEl.children,function(c){c.classList.toggle("on",c.textContent==mood);});render();};moodsEl.appendChild(b);});
+var genreEl=document.getElementById("genre");Object.keys(DATA).forEach(function(g){var o=document.createElement("option");o.textContent=g;genreEl.appendChild(o);});
+function render(){
+var q=document.getElementById("q").value.toLowerCase(),g=genreEl.value,ty=document.getElementById("type").value,s=document.getElementById("sort").value;
+var list=titles.filter(function(x){return(!q||x.t.toLowerCase().indexOf(q)>-1)&&(!g||x.g==g)&&(!ty||x.type==ty)&&(!mood||MOODS[mood].indexOf(x.g)>-1);});
+if(s=="rate")list.sort(function(a,b){return b.r-a.r;});else if(s=="new")list.sort(function(a,b){return b.y-a.y;});else if(s=="az")list.sort(function(a,b){return a.t<b.t?-1:1;});else list.sort(function(a,b){return b.v-a.v;});
+count.textContent=list.length+" of 48 titles"+(mood?" for mood: "+mood:"")+" · ♥ "+Object.keys(watch).length+" on your watchlist";
+grid.innerHTML=list.map(function(x){var h=HUES[x.g];return '<article class="card"><div class="poster" style="background:linear-gradient(150deg,hsl('+h+',72%,42%),hsl('+((h+50)%360)+',78%,16%))">'+x.t+'</div><div class="body"><h3>'+x.t+'</h3><div class="meta">'+x.g+' · '+x.type+' · '+x.y+'<br><span class="rate">★ '+x.r+'</span> · '+x.v+' member reviews</div><div class="row"><button class="small'+(watch[x.t]?' on':'')+'" data-w="'+x.t+'">'+(watch[x.t]?'♥ Saved':'♡ Watchlist')+'</button><button class="small" data-r="'+x.t+'">★ Review</button></div></div></article>';}).join("")||'<p class="sub">No titles match — try clearing the mood or search. In your portal, visitors can request it below.</p>';
+Array.prototype.forEach.call(grid.querySelectorAll("[data-w]"),function(b){b.onclick=function(){var t=b.getAttribute("data-w");if(watch[t]){delete watch[t];say("Removed "+t+" from your watchlist");}else{watch[t]=1;say("♥ "+t+" added to your watchlist");}render();};});
+Array.prototype.forEach.call(grid.querySelectorAll("[data-r]"),function(b){b.onclick=function(){say("★ Thanks! In the full script your review of "+b.getAttribute("data-r")+" is saved to its title page.");};});
+}
+["q","genre","type","sort"].forEach(function(id){document.getElementById(id).addEventListener("input",render);document.getElementById(id).addEventListener("change",render);});
+document.getElementById("req").addEventListener("submit",function(e){e.preventDefault();say("📩 Request received: "+document.getElementById("reqTitle").value+" — it would now sit in your admin queue.");e.target.reset();});
+render();
+</script>
+</body>
+</html>
