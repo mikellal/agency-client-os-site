@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VoiceForge — AI Voice Receptionist Demo</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#07111f;color:#e8eef7}
+a{color:#5eead4;text-decoration:none}.layout{display:flex;min-height:100vh}
+.side{width:250px;flex:0 0 250px;background:linear-gradient(180deg,#0b1b31,#081426);padding:24px 18px;border-right:1px solid #1c3352;position:sticky;top:0;height:100vh}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.5px}.logo span{color:#2dd4bf}.tag{color:#93a7c0;font-size:13px;margin:6px 0 24px;line-height:1.5}
+.nav a{display:block;padding:11px 13px;border-radius:11px;color:#c7d5e8;margin:4px 0;font-weight:600}.nav a:hover,.nav a.on{background:#123153;color:#fff}
+.main{flex:1;padding:28px;max-width:1280px;margin:0 auto;width:100%}
+h1{font-size:32px;margin:0 0 6px;letter-spacing:-.6px}h2{margin:0 0 14px;font-size:20px}h3{margin:0 0 8px}
+.sub{color:#9db1c9;margin:0 0 22px;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:18px}
+.card{background:linear-gradient(180deg,#0e2038,#0b1a2e);border:1px solid #1d3759;border-radius:18px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.stat{font-size:36px;font-weight:900}.lbl{color:#93a7c0;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#123b3a;color:#5eead4;font-size:12px;font-weight:700}
+.pill.warn{background:#3d2c10;color:#fbbf24}.pill.bad{background:#3d1620;color:#fda4af}.pill.info{background:#172f5c;color:#93c5fd}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #1b3252;vertical-align:top}th{color:#93a7c0;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid #27466d;background:#08182c;color:#e8eef7;margin:5px 0 13px;font:inherit}
+label{font-size:13px;color:#a9bdd4;font-weight:650}.btn{display:inline-block;background:linear-gradient(90deg,#14b8a6,#2563eb);color:#fff;border:0;padding:11px 18px;border-radius:11px;font-weight:800;cursor:pointer}
+.btn.ghost{background:#122a49;color:#dbeafe}.btn.danger{background:#7f1d2d}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.side{display:none}.row,.row3{grid-template-columns:1fr}.main{padding:18px}}
+.notice{background:#2b2108;border:1px solid #715c16;color:#fde68a;padding:14px 16px;border-radius:14px;margin-bottom:18px;line-height:1.6}
+.ok{background:#07332e;border-color:#115e59;color:#99f6e4}.muted{color:#93a7c0;line-height:1.6}.small{font-size:13px}
+.wave{display:flex;gap:4px;align-items:center;height:44px}.wave i{display:block;width:6px;border-radius:99px;background:linear-gradient(#2dd4bf,#3b82f6)}
+.transcript{background:#08182c;border:1px solid #1d3759;border-radius:14px;padding:16px;line-height:1.7;white-space:pre-wrap}
+.chatlog{display:flex;flex-direction:column;gap:10px;margin:14px 0}.bubble{max-width:82%;padding:12px 15px;border-radius:16px;line-height:1.55}.bubble.caller{align-self:flex-end;background:#1d4ed8}.bubble.agent{align-self:flex-start;background:#123153}
+.hero{background:radial-gradient(700px 320px at 15% 0%,rgba(45,212,191,.35),transparent),radial-gradient(700px 320px at 90% 0%,rgba(59,130,246,.35),transparent),#0b1d35;border:1px solid #21466f;border-radius:24px;padding:30px;margin-bottom:20px}
+code{background:#08182c;padding:2px 7px;border-radius:7px;color:#5eead4;word-break:break-all}
+</style></head><body>
+<div class="layout">
+<aside class="side"><div class="logo">Voice<span>Forge</span></div>
+<p class="tag">Bright Dental Studio<br>Receptionist: Nova · Open now</p>
+<nav class="nav" id="nav"></nav>
+<p class="muted small" style="margin-top:22px"><span class="pill">$28 on Codester</span></p>
+<p class="muted small">Interactive demo with sample data. The installed package adds the real telephony webhook, credential settings storage and call logging.</p>
+</aside>
+<main class="main">
+<div class="notice"><strong>Demo mode — sample data only.</strong> This page mirrors the installed VoiceForge screens exactly, but no real phone call is placed or received here. Live calls in the package require your own Twilio (or compatible telephony) account + phone number and your own AI provider API key.</div>
+<div id="view"></div>
+</main></div>
+<script>
+var state={
+ calls:[
+  {caller:"Maya Chen",from:"+1 555 014 2201",to:"+1 555 010 9000",status:"completed",outcome:"appointment booked",duration:184,when:"Today 09:12",summary:"Caller booked a cleaning for Thursday morning and asked about parking. Parking information was provided.",transcript:"Caller: Hi, I would like to book a cleaning this week.\nNova: Of course. Thursday at 10:30 is available. Would that work?\nCaller: Yes, please. Is parking available?\nNova: Yes, free parking is available behind the building."},
+  {caller:"Omar Haddad",from:"+1 555 014 2202",to:"+1 555 010 9000",status:"completed",outcome:"question answered",duration:96,when:"Today 10:03",summary:"Caller asked about opening hours and insurance. Hours and accepted-plan guidance were provided.",transcript:"Caller: What time do you close today?\nNova: We close at 6 PM today."},
+  {caller:"Sofia Reyes",from:"+1 555 014 2203",to:"+1 555 010 9000",status:"completed",outcome:"escalated",duration:231,when:"Today 11:20",summary:"Caller reported severe tooth pain and was escalated to the front desk according to the urgent-care rule.",transcript:"Caller: I have severe pain and need to speak to someone.\nNova: I will connect you with our team right away."},
+  {caller:"Liam Walker",from:"+1 555 014 2204",to:"+1 555 010 9000",status:"missed",outcome:"callback needed",duration:0,when:"Today 12:44",summary:"Missed call. Callback task created for the front desk.",transcript:""}
+ ],
+ appointments:[
+  {name:"Maya Chen",phone:"+1 555 014 2201",service:"Dental cleaning",when:"In 2 days · 10:30",status:"confirmed",source:"voice",notes:"Booked by phone. Asked about parking."},
+  {name:"Noah Brooks",phone:"+1 555 014 2205",service:"Consultation",when:"In 3 days · 14:00",status:"pending",source:"voice",notes:"Prefers afternoon."},
+  {name:"Ava Singh",phone:"+1 555 014 2206",service:"Whitening",when:"In 5 days · 11:15",status:"confirmed",source:"manual",notes:""}
+ ],
+ knowledge:[
+  {title:"Opening hours",keywords:"hours open close when",answer:"We are open Monday to Friday from 9 AM, Saturday 10 AM to 2 PM, and closed on Sunday."},
+  {title:"Parking",keywords:"parking park car",answer:"Free parking is available behind the building, with accessible spaces near the entrance."},
+  {title:"Insurance",keywords:"insurance plan cover coverage",answer:"We work with most major dental plans. Bring your insurance card and our team will verify coverage before treatment."},
+  {title:"Pricing guidance",keywords:"price cost how much cleaning",answer:"A standard cleaning starts at $95. Exact pricing depends on your treatment plan, which the dentist confirms at your visit."},
+  {title:"Location",keywords:"where location address directions",answer:"We are at 214 Maple Street, two blocks from Central Station."},
+  {title:"Cancellations",keywords:"cancel reschedule change appointment",answer:"You can reschedule up to 24 hours before your appointment at no charge."}
+ ],
+ hours:[["Monday","09:00","18:00",false],["Tuesday","09:00","18:00",false],["Wednesday","09:00","18:00",false],["Thursday","09:00","18:00",false],["Friday","09:00","17:00",false],["Saturday","10:00","14:00",false],["Sunday","09:00","17:00",true]],
+ escalations:[
+  {trigger:"human, person, agent, representative",action:"transfer",destination:"+1 555 010 9010",note:"Caller explicitly asks for a person."},
+  {trigger:"severe pain, emergency, bleeding, swelling",action:"transfer",destination:"+1 555 010 9010",note:"Urgent symptoms go straight to the front desk."},
+  {trigger:"complaint, refund, manager",action:"message",destination:"front-desk@example.com",note:"Take a detailed message for the manager."}
+ ],
+ sim:[]
+};
+var pages={dashboard:"Dashboard",calls:"Call Log",appointments:"Appointments",knowledge:"Knowledge Base",hours:"Business Hours",escalation:"Escalation",simulator:"Call Simulator",settings:"Settings & Connections"};
+var page="dashboard";
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pill(v){var c="pill";if(["missed","cancelled"].indexOf(v)>-1)c+=" bad";else if(["pending","callback needed","fallback"].indexOf(v)>-1)c+=" warn";else if(["escalated","in-progress"].indexOf(v)>-1)c+=" info";return '<span class="'+c+'">'+esc(v)+'</span>';}
+function nav(){document.getElementById("nav").innerHTML=Object.keys(pages).map(function(k){return '<a href="#" data-p="'+k+'" class="'+(page===k?"on":"")+'">'+pages[k]+"</a>";}).join("");
+ document.querySelectorAll("#nav a").forEach(function(a){a.onclick=function(e){e.preventDefault();page=a.dataset.p;render();};});}
+function toast(msg){var v=document.getElementById("view");v.insertAdjacentHTML("afterbegin",'<div class="notice ok">'+esc(msg)+"</div>");}
+function answer(text){
+ var t=text.toLowerCase();
+ for(var i=0;i<state.escalations.length;i++){var r=state.escalations[i];var trigs=r.trigger.split(",");
+  for(var j=0;j<trigs.length;j++){if(t.indexOf(trigs[j].trim())>-1){
+   return r.action==="transfer"?["Of course. I will connect you with our team now. Please hold for a moment.","escalated"]:["I have noted that for our team and they will follow up with you. Is there anything else I can help with?","message taken"];}}}
+ if(/\b(book|appointment|schedule|reserve)\b/.test(t))return["I can help with that. Please tell me your name, the service you need, and your preferred day and time, and I will pass the booking request to our team to confirm.","appointment requested"];
+ if(/\b(bye|goodbye)\b/.test(t))return["Thank you for calling. Have a great day. Goodbye.","completed"];
+ var best=null,score=0;
+ state.knowledge.forEach(function(k){var s=0;k.keywords.split(/[\s,]+/).forEach(function(w){if(w&&t.indexOf(w)>-1)s++;});if(s>score){score=s;best=k;}});
+ if(best)return[best.answer,"question answered"];
+ return["I want to make sure you get the right answer, so I can connect you with our team or take a message.","fallback"];
+}
+function render(){nav();var v=document.getElementById("view");var h="";
+ if(page==="dashboard"){
+  var mins=Math.round(state.calls.reduce(function(a,c){return a+c.duration;},0)/60);
+  h='<div class="hero"><h1>Every call answered. Every booking captured.</h1><p class="sub" style="margin:0">Nova greets callers, answers from your knowledge base, captures appointment requests, escalates urgent calls and logs a summary + transcript for your team.</p><div class="wave">'+[14,26,40,22,36,18,42,28,16,34,24,38,20,30].map(function(x){return '<i style="height:'+x+'px"></i>';}).join("")+"</div></div>"
+  +'<div class="grid">'
+  +'<div class="card"><div class="lbl">Calls logged</div><div class="stat">'+state.calls.length+'</div><p class="muted small">All inbound calls handled or recorded.</p></div>'
+  +'<div class="card"><div class="lbl">Appointment outcomes</div><div class="stat">1</div><p class="muted small">Calls that ended in a booking outcome.</p></div>'
+  +'<div class="card"><div class="lbl">Escalations</div><div class="stat">1</div><p class="muted small">Calls handed to a human by rule.</p></div>'
+  +'<div class="card"><div class="lbl">Talk minutes</div><div class="stat">'+mins+'</div><p class="muted small">Total logged call duration.</p></div></div>'
+  +'<div class="row"><section class="card"><h2>Recent calls</h2><table><tbody>'+state.calls.map(function(c){return "<tr><td><strong>"+esc(c.caller)+'</strong><br><span class="muted small">'+esc(c.from)+"</span></td><td>"+pill(c.outcome)+"</td><td>"+esc(c.when)+"</td></tr>";}).join("")+"</tbody></table></section>"
+  +'<section class="card"><h2>Upcoming appointments</h2><table><tbody>'+state.appointments.map(function(a){return "<tr><td><strong>"+esc(a.name)+"</strong></td><td>"+esc(a.service)+"</td><td>"+esc(a.when)+"</td></tr>";}).join("")+"</tbody></table></section></div>"
+  +'<section class="card"><h2>Connection status</h2><p>Telephony (Twilio): '+pill("pending")+' &nbsp; AI provider key: '+pill("pending")+'</p><p class="muted">In this demo nothing is connected. In the installed package you add your own Twilio number and AI provider key in Settings — no keys or numbers are bundled, and live calls cannot work without them.</p></section>';
+ }
+ if(page==="calls"){
+  h="<h1>Call Log</h1><p class='sub'>Summaries, transcripts, outcomes and recordings for every call. Search by caller, number or outcome.</p>"
+  +'<input id="q" type="search" placeholder="Search calls…"><div id="call-list"></div>';
+  v.innerHTML=h;
+  function draw(){var q=(document.getElementById("q").value||"").toLowerCase();
+   document.getElementById("call-list").innerHTML=state.calls.filter(function(c){return JSON.stringify(c).toLowerCase().indexOf(q)>-1;}).map(function(c){
+    return '<section class="card" style="margin-bottom:16px"><h2 style="margin-bottom:4px">'+esc(c.caller)+'</h2><span class="muted small">'+esc(c.from)+" → "+esc(c.to)+" · "+esc(c.when)+" · "+c.duration+"s</span><p>"+pill(c.status)+" "+pill(c.outcome)+"</p>"
+    +(c.summary?"<p><strong>Summary:</strong> "+esc(c.summary)+"</p>":"")
+    +(c.transcript?'<div class="transcript">'+esc(c.transcript)+"</div>":"")+"</section>";}).join("")||'<section class="card">No calls match your search.</section>';}
+  document.getElementById("q").oninput=draw;draw();return;
+ }
+ if(page==="appointments"){
+  h="<h1>Appointments</h1><p class='sub'>Bookings captured by phone plus manual entries. Confirm, cancel or add appointments for your team.</p>"
+  +'<section class="card" style="margin-bottom:18px"><h2>Add appointment</h2><div class="row3">'
+  +'<div><label>Customer name</label><input id="a-name"></div><div><label>Phone</label><input id="a-phone"></div><div><label>Service</label><input id="a-service" placeholder="Consultation"></div>'
+  +'<div><label>Date</label><input id="a-date" type="date"></div><div><label>Time</label><input id="a-time" type="time"></div>'
+  +'<div><label>Status</label><select id="a-status"><option>pending</option><option>confirmed</option><option>cancelled</option></select></div></div>'
+  +'<button class="btn" id="a-add">Save appointment</button></section>'
+  +'<section class="card"><table><thead><tr><th>Customer</th><th>Service</th><th>When</th><th>Status</th><th>Source</th><th></th></tr></thead><tbody>'
+  +state.appointments.map(function(a,i){return "<tr><td><strong>"+esc(a.name)+'</strong><br><span class="muted small">'+esc(a.phone)+(a.notes?" · "+esc(a.notes):"")+"</span></td><td>"+esc(a.service)+"</td><td>"+esc(a.when)+"</td><td>"+pill(a.status)+"</td><td>"+esc(a.source)+'</td><td><button class="btn ghost" data-confirm-i="'+i+'">Confirm</button> <button class="btn danger" data-del-i="'+i+'">Delete</button></td></tr>';}).join("")
+  +"</tbody></table></section>";
+  v.innerHTML=h;
+  document.getElementById("a-add").onclick=function(){var n=document.getElementById("a-name").value.trim();if(!n){alert("Enter a customer name.");return;}
+   state.appointments.push({name:n,phone:document.getElementById("a-phone").value,service:document.getElementById("a-service").value||"Consultation",when:(document.getElementById("a-date").value||"—")+" · "+(document.getElementById("a-time").value||""),status:document.getElementById("a-status").value,source:"manual",notes:""});render();toast("Appointment saved (demo).");};
+  v.querySelectorAll("[data-confirm-i]").forEach(function(b){b.onclick=function(){state.appointments[+b.dataset.confirmI].status="confirmed";render();};});
+  v.querySelectorAll("[data-del-i]").forEach(function(b){b.onclick=function(){state.appointments.splice(+b.dataset.delI,1);render();};});
+  return;
+ }
+ if(page==="knowledge"){
+  h="<h1>Knowledge Base</h1><p class='sub'>The facts your receptionist may use. Keep answers short and phone-friendly — they are spoken aloud and also ground AI replies.</p>"
+  +'<section class="card" style="margin-bottom:18px"><h2>Add knowledge entry</h2><div class="row"><div><label>Title</label><input id="k-title" placeholder="Refund policy"></div>'
+  +'<div><label>Keywords (comma or space separated)</label><input id="k-kw" placeholder="refund, money back"></div></div>'
+  +'<label>Spoken answer</label><textarea id="k-answer" rows="3"></textarea><button class="btn" id="k-add">Add entry</button></section>'
+  +'<div class="grid">'+state.knowledge.map(function(k,i){return '<section class="card"><h3>'+esc(k.title)+'</h3><p class="muted">'+esc(k.answer)+'</p><p><span class="pill info">'+esc(k.keywords)+'</span></p><button class="btn danger" data-kdel="'+i+'">Delete</button></section>';}).join("")+"</div>";
+  v.innerHTML=h;
+  document.getElementById("k-add").onclick=function(){var t=document.getElementById("k-title").value.trim();if(!t){alert("Enter a title.");return;}
+   state.knowledge.push({title:t,keywords:document.getElementById("k-kw").value,answer:document.getElementById("k-answer").value});render();toast("Knowledge entry added. Try it in the Call Simulator.");};
+  v.querySelectorAll("[data-kdel]").forEach(function(b){b.onclick=function(){state.knowledge.splice(+b.dataset.kdel,1);render();};});
+  return;
+ }
+ if(page==="hours"){
+  h="<h1>Business Hours</h1><p class='sub'>Outside these hours, callers hear your after-hours message instead of the normal greeting. Timezone: America/New_York.</p>"
+  +'<section class="card"><table><thead><tr><th>Day</th><th>Opens</th><th>Closes</th><th>Closed</th></tr></thead><tbody>'
+  +state.hours.map(function(d,i){return "<tr><td><strong>"+d[0]+'</strong></td><td><input type="time" value="'+d[1]+'" data-h="'+i+'-1"></td><td><input type="time" value="'+d[2]+'" data-h="'+i+'-2"></td><td><input type="checkbox" style="width:auto" data-h="'+i+'-3" '+(d[3]?"checked":"")+"></td></tr>";}).join("")
+  +'</tbody></table><label>After-hours message</label><textarea rows="3">We are currently closed. Please leave your name and number, or call back during opening hours.</textarea>'
+  +'<button class="btn" id="h-save">Save hours</button></section>';
+  v.innerHTML=h;
+  document.getElementById("h-save").onclick=function(){v.querySelectorAll("[data-h]").forEach(function(inp){var p=inp.dataset.h.split("-");state.hours[+p[0]][+p[1]]=inp.type==="checkbox"?inp.checked:inp.value;});toast("Business hours saved (demo).");};
+  return;
+ }
+ if(page==="escalation"){
+  h="<h1>Escalation Rules</h1><p class='sub'>When a caller says a trigger phrase, transfer them to a human number or take a message for your team.</p>"
+  +'<section class="card" style="margin-bottom:18px"><h2>Add rule</h2><div class="row3"><div><label>Trigger phrases (comma separated)</label><input id="e-trigger" placeholder="human, manager"></div>'
+  +'<div><label>Action</label><select id="e-action"><option value="transfer">Transfer call</option><option value="message">Take a message</option></select></div>'
+  +'<div><label>Destination (phone or email)</label><input id="e-dest"></div></div><label>Note for your team</label><input id="e-note"><button class="btn" id="e-add">Add rule</button></section>'
+  +'<section class="card"><table><thead><tr><th>Triggers</th><th>Action</th><th>Destination</th><th>Note</th><th></th></tr></thead><tbody>'
+  +state.escalations.map(function(r,i){return "<tr><td>"+esc(r.trigger)+"</td><td>"+pill(r.action)+"</td><td>"+esc(r.destination)+'</td><td class="muted">'+esc(r.note)+'</td><td><button class="btn danger" data-edel="'+i+'">Delete</button></td></tr>';}).join("")
+  +"</tbody></table></section>";
+  v.innerHTML=h;
+  document.getElementById("e-add").onclick=function(){var t=document.getElementById("e-trigger").value.trim();if(!t){alert("Enter trigger phrases.");return;}
+   state.escalations.push({trigger:t,action:document.getElementById("e-action").value,destination:document.getElementById("e-dest").value,note:document.getElementById("e-note").value});render();toast("Escalation rule added (demo).");};
+  v.querySelectorAll("[data-edel]").forEach(function(b){b.onclick=function(){state.escalations.splice(+b.dataset.edel,1);render();};});
+  return;
+ }
+ if(page==="simulator"){
+  h="<h1>Call Simulator</h1><p class='sub'>Type what a caller might say and see exactly how the receptionist logic responds, including knowledge answers, booking capture and escalation. This is a text simulation only: it does not place or receive a real phone call.</p>"
+  +'<section class="card"><div class="chatlog"><div class="bubble agent"><strong>Nova:</strong> Thanks for calling Bright Dental Studio. This is Nova. How can I help you today?</div>'
+  +state.sim.map(function(t){return '<div class="bubble caller">'+esc(t[0])+'</div><div class="bubble agent">'+esc(t[1])+'<br><span class="pill info">'+esc(t[2])+"</span></div>";}).join("")
+  +'</div><label>Caller says…</label><input id="s-msg" placeholder="What time do you close? / I want to book an appointment / I need a human">'
+  +'<button class="btn" id="s-send">Send to receptionist</button> <button class="btn ghost" id="s-reset">Reset simulation</button>'
+  +'<p class="muted small">Try: “Is parking available?”, “How much is a cleaning?”, “I have severe pain”, “Book an appointment”.</p></section>';
+  v.innerHTML=h;
+  function send(){var m=document.getElementById("s-msg").value.trim();if(!m)return;var r=answer(m);state.sim.push([m,r[0],r[1]]);render();
+   var inp=document.getElementById("s-msg");if(inp)inp.focus();}
+  document.getElementById("s-send").onclick=send;
+  document.getElementById("s-msg").onkeydown=function(e){if(e.key==="Enter")send();};
+  document.getElementById("s-reset").onclick=function(){state.sim=[];render();};
+  return;
+ }
+ if(page==="settings"){
+  h="<h1>Settings &amp; Connections</h1><p class='sub'>Your own accounts, your own keys. Nothing is bundled: live calls require your Twilio (or compatible telephony) number and your AI provider API key. In the installed package, credentials are stored only in <code>data/config.json</code> on your server. This demo stores nothing.</p>"
+  +'<div class="row"><section class="card"><h2>Receptionist profile</h2>'
+  +'<label>Business name</label><input value="Bright Dental Studio"><label>Receptionist name</label><input value="Nova">'
+  +'<label>Greeting</label><textarea rows="3">Thanks for calling Bright Dental Studio. This is Nova. How can I help you today?</textarea>'
+  +'<label>Voice (telephony TTS voice name)</label><input value="Polly.Joanna"><label>Language</label><input value="en-US">'
+  +'<label>Timezone</label><input value="America/New_York">'
+  +'<label>Fallback message</label><textarea rows="3">I want to make sure you get the right answer, so I can connect you with our team or take a message.</textarea>'
+  +'<button class="btn" data-save>Save profile</button></section>'
+  +'<section class="card"><h2>Connections (your accounts)</h2>'
+  +'<label>Twilio Account SID</label><input placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off">'
+  +'<label>Twilio Auth Token</label><input placeholder="Your auth token" autocomplete="off">'
+  +'<label>Your Twilio phone number</label><input placeholder="+1 555 010 9000">'
+  +'<label>AI provider name</label><input value="OpenAI-compatible">'
+  +'<label>AI endpoint (chat completions)</label><input value="https://api.openai.com/v1/chat/completions">'
+  +'<label>AI model</label><input value="gpt-4o-mini">'
+  +'<label>AI API key</label><input placeholder="Paste your own key" autocomplete="off">'
+  +'<button class="btn" data-save>Save connections</button>'
+  +'<h3 style="margin-top:22px">Webhook URLs for your telephony provider</h3>'
+  +'<p class="muted small">Voice webhook (incoming call):<br><code>https://your-domain.example/voiceforge/webhook.php?type=voice</code></p>'
+  +'<p class="muted small">Status callback:<br><code>https://your-domain.example/voiceforge/webhook.php?type=status</code></p>'
+  +'<p class="muted small">Recording / transcription callback:<br><code>https://your-domain.example/voiceforge/webhook.php?type=transcript</code></p>'
+  +'<p class="muted small">Point your purchased number at the voice webhook over HTTPS. Telephony and AI usage are billed by those providers to your accounts.</p>'
+  +"</section></div>";
+  v.innerHTML=h;
+  v.querySelectorAll("[data-save]").forEach(function(b){b.onclick=function(){toast("Saved in the installed package. This demo stores nothing and no keys were sent anywhere.");};});
+  return;
+ }
+ v.innerHTML=h;
+}
+render();
+</script>
+</body></html>
