@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoyaltyForge - Loyalty Wallet SaaS PHP | Live Demo</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f3f1fb;color:#17142b}
+a{color:var(--brand,#7c3aed);text-decoration:none}a:hover{text-decoration:underline}
+.muted{color:#6b6785}.small{font-size:.85rem}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#14102b;color:#cfc9ec;padding:22px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;color:#fff}.brand span{display:block;font-size:.78rem;color:#a79fd1}
+.logo-badge{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--brand,#7c3aed),#f59e0b);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.logo-badge.sm{width:42px;height:42px;border-radius:12px;font-size:1rem;flex:none}
+.sidebar nav{display:flex;flex-direction:column;gap:4px}
+.sidebar nav a{color:#cfc9ec;padding:10px 12px;border-radius:10px}
+.sidebar nav a:hover{background:#221b45;text-decoration:none}
+.sidebar nav a.active{background:var(--brand,#7c3aed);color:#fff}
+.logout{margin-top:auto;color:#a79fd1;padding:10px 12px}
+.main{flex:1;padding:26px;max-width:1280px;margin:0 auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar h1{margin:0 0 6px;font-size:1.7rem}
+.pill{display:inline-block;background:#e9e4ff;color:#4c1d95;border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600}
+.pill.green{background:#d9f6e5;color:#067647}
+.flash{padding:13px 16px;border-radius:12px;margin:14px 0;background:#d9f6e5;color:#065f46;font-weight:600}
+.flash.err{background:#ffe1e1;color:#9b1c1c}
+.grid{display:grid;gap:18px;margin:18px 0}
+.grid.stats{grid-template-columns:repeat(4,1fr)}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.three-forms{grid-template-columns:repeat(3,1fr)}
+.grid.cards-grid{grid-template-columns:repeat(3,1fr)}
+.grid.rewards-grid{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid #e6e1f7;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(60,30,140,.06)}
+.card h2{margin:0 0 12px;font-size:1.15rem}.card h3{margin:14px 0 8px}
+.stat span{color:#6b6785;font-size:.88rem}.stat strong{display:block;font-size:2rem;margin:6px 0 2px}.stat small{color:#6b6785}
+.form{display:flex;flex-direction:column;gap:12px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
+input,select,textarea{padding:11px 12px;border:1px solid #d8d2f0;border-radius:10px;font:inherit;background:#fbfaff;width:100%}
+input[type=color]{height:46px;padding:4px}
+.btn{display:inline-block;border:1px solid #d8d2f0;background:#fff;color:#2a2450;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;font:inherit}
+.btn:hover{text-decoration:none;border-color:var(--brand,#7c3aed)}
+.btn.primary{background:var(--brand,#7c3aed);border-color:var(--brand,#7c3aed);color:#fff}
+.btn.danger{background:#fff1f1;border-color:#ffc9c9;color:#b42318}
+.btn.wa{background:#25d366;border-color:#25d366;color:#07351a}
+.btn.sm{padding:6px 11px;font-size:.85rem}
+.btn.full{width:100%}
+.btn.light{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:#fff}
+.inline{display:inline}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eee9fb;vertical-align:top}
+th{color:#6b6785;font-size:.85rem}
+ul.plain{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+ul.activity{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+ul.activity li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee9fb}
+ul.activity span{display:block;color:#6b6785;font-size:.85rem}
+.biz{border-top:1px solid #eee9fb;padding:16px 0}
+.biz-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wallet-card{background:linear-gradient(135deg,#241254,var(--brand,#7c3aed) 55%,#b45309);color:#fff;border-radius:20px;padding:20px;box-shadow:0 14px 30px rgba(60,30,140,.25)}
+.wallet-card h3{margin:8px 0 14px;font-size:1.3rem}
+.wc-top{display:flex;justify-content:space-between;font-size:.85rem;opacity:.92}
+.wc-mid{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.wc-mid img{width:104px;height:104px;background:#fff;border-radius:12px;padding:6px}
+.wc-mid strong{display:block;font-size:1.5rem}.wc-mid span{display:block;opacity:.9;margin-bottom:8px}
+.stamps{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+.stamps i{width:24px;height:24px;border-radius:50%;border:2px dashed rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.75rem}
+.stamps i.on{background:#f59e0b;border:2px solid #f59e0b;color:#241254;font-weight:800}
+.chart{display:flex;align-items:flex-end;gap:12px;height:210px;padding-top:24px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:56px;background:linear-gradient(180deg,var(--brand,#7c3aed),#f59e0b);border-radius:10px 10px 4px 4px;position:relative;min-height:8px}
+.bar span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.75rem;font-weight:700;white-space:nowrap}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(900px 500px at 20% 0%,#ddd0ff,transparent),#f3f1fb}
+.login-card{background:#fff;border-radius:22px;padding:34px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(60,30,140,.15)}
+.login-card form{display:flex;flex-direction:column;gap:14px;margin:18px 0}
+.login-card label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+@media(max-width:1000px){.grid.stats,.grid.cards-grid,.grid.rewards-grid,.grid.three-forms{grid-template-columns:1fr 1fr}.grid.two{grid-template-columns:1fr}}
+@media(max-width:720px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;position:static}.sidebar nav{flex-direction:row;flex-wrap:wrap}.grid.stats,.grid.cards-grid,.grid.rewards-grid,.grid.three-forms{grid-template-columns:1fr}.main{padding:16px}}
+
+.demo-bar{background:#14102b;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.demo-bar b{font-size:1.05rem}.price-badge{background:#f59e0b;color:#241254;font-weight:800;border-radius:999px;padding:5px 14px}
+button.btn{font:inherit}.hidden{display:none}
+</style></head><body>
+<div class="demo-bar"><span><b>LoyaltyForge</b> &middot; Loyalty Wallet SaaS PHP &middot; interactive live demo - try earning, redeeming and sending</span><span class="price-badge">$28</span></div>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><span class="logo-badge sm">LF</span><div><strong id="appName">LoyaltyForge</strong><span>Loyalty Wallet SaaS</span></div></div>
+<nav id="nav"></nav>
+<div class="muted" style="color:#a79fd1;font-size:.85rem">Demo data lives in your browser tab. The PHP package stores data in data/store.json on your server.</div>
+</aside>
+<main class="main">
+<header class="topbar"><h1 id="pageTitle">Dashboard</h1><span class="pill" id="topPill"></span></header>
+<div id="flash"></div>
+<div id="view"></div>
+</main></div>
+<script>
+var S={app_name:'LoyaltyForge',currency:'$',points_per_unit:1,stamp_goal:8,cashback_percent:5,brand_color:'#7c3aed',admin_email:'admin@loyaltyforge.local'};
+var businesses=[{id:1,name:'Brew & Bean Coffee',category:'Coffee shop',phone:'+15550101001',email:'hello@brewandbean.example'},{id:2,name:'Glow Studio Salon',category:'Beauty salon',phone:'+15550101002',email:'book@glowstudio.example'}];
+var branches=[{id:1,business_id:1,name:'Downtown',city:'Central',phone:'+15550101011'},{id:2,business_id:1,name:'Riverside',city:'Riverside',phone:'+15550101012'},{id:3,business_id:2,name:'Main Studio',city:'Central',phone:'+15550101013'}];
+var staff=[{id:1,business_id:1,branch_id:1,name:'Maya Chen',role:'Manager',email:'maya@brewandbean.example',pin:'1001',status:'Active'},{id:2,business_id:1,branch_id:1,name:'Omar Reed',role:'Cashier',email:'omar@brewandbean.example',pin:'1002',status:'Active'},{id:3,business_id:2,branch_id:3,name:'Lena Park',role:'Cashier',email:'lena@glowstudio.example',pin:'1003',status:'Active'}];
+var customers=[
+{id:1,name:'Sarah Mitchell',phone:'15550102001',email:'sarah@example.com',code:'LF-1001',points:342,stamps:6,cashback:12.40,visits:18,total_spent:486},
+{id:2,name:'David Okafor',phone:'15550102002',email:'david@example.com',code:'LF-1002',points:128,stamps:3,cashback:4.15,visits:9,total_spent:214.50},
+{id:3,name:'Emma Wilson',phone:'15550102003',email:'emma@example.com',code:'LF-1003',points:815,stamps:8,cashback:31.90,visits:32,total_spent:1042.75},
+{id:4,name:'Liam Carter',phone:'15550102004',email:'liam@example.com',code:'LF-1004',points:57,stamps:2,cashback:1.80,visits:4,total_spent:96.20},
+{id:5,name:'Aisha Rahman',phone:'15550102005',email:'aisha@example.com',code:'LF-1005',points:460,stamps:5,cashback:18.25,visits:21,total_spent:623.40},
+{id:6,name:'Noah Brooks',phone:'15550102006',email:'noah@example.com',code:'LF-1006',points:203,stamps:7,cashback:7.60,visits:12,total_spent:318.90}];
+var rewards=[{id:1,title:'Free Coffee',type:'stamps',cost:8,description:'One free regular coffee, any branch.'},{id:2,title:'$5 Off Next Order',type:'points',cost:250,description:'Five off any order over $15.'},{id:3,title:'Free Dessert',type:'points',cost:400,description:'A free dessert with any main.'},{id:4,title:'Cashback Payout',type:'cashback',cost:10,description:'Use $10 of cashback balance at checkout.'},{id:5,title:'VIP Free Treatment',type:'points',cost:800,description:'One complimentary premium treatment.'}];
+var tx=[{customer_id:3,type:'earn',amount:42,points:42,note:'Purchase',days:6},{customer_id:1,type:'earn',amount:18.5,points:18,note:'Purchase',days:5},{customer_id:5,type:'earn',amount:36,points:36,note:'Purchase',days:4},{customer_id:2,type:'earn',amount:12.75,points:12,note:'Purchase',days:3},{customer_id:6,type:'earn',amount:24,points:24,note:'Purchase',days:2},{customer_id:1,type:'earn',amount:21,points:21,note:'Purchase',days:1},{customer_id:3,type:'earn',amount:55.5,points:55,note:'Purchase',days:0},{customer_id:5,type:'earn',amount:29.25,points:29,note:'Purchase',days:0}];
+var redemptions=[{customer_id:3,reward_id:2,code:'RDM-7K2P',status:'Completed'},{customer_id:1,reward_id:1,code:'RDM-3M8Q',status:'Completed'}];
+var campaigns=[{id:1,title:'Double Points Weekend',audience:'All customers',message:'Hi {name}! Double points this weekend. You have {points} points waiting.',status:'Active'},{id:2,title:'We Miss You',audience:'Inactive 30+ days',message:'Hi {name}, we miss you! Come back and earn a bonus stamp on your next visit.',status:'Draft'},{id:3,title:'Birthday Treat',audience:'VIP customers',message:'Happy birthday {name}! Show code {code} for a free treat on us.',status:'Active'}];
+var templates=[{id:1,title:'Welcome',body:'Welcome to {business}, {name}! Your loyalty code is {code}. Show it on every visit to earn points.'},{id:2,title:'Points Balance',body:'Hi {name}, you have {points} points, {stamps} stamps and {cashback} cashback. A reward is closer than you think!'},{id:3,title:'Reward Ready',body:'Great news {name}! You can now redeem a reward. Show code {code} at the counter.'},{id:4,title:'Win Back',body:'Hi {name}, it has been a while. Your {points} points are still waiting for you. See you soon!'}];
+var page='dashboard', waBody=templates[1].body, searchQ='';
+var NAV={dashboard:'Dashboard',businesses:'Businesses & Staff',customers:'Customers',cards:'QR Loyalty Cards',rewards:'Rewards',campaigns:'Campaigns',whatsapp:'WhatsApp',analytics:'Analytics',settings:'Settings'};
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function money(v){return esc(S.currency)+Number(v).toFixed(2)}
+function byId(rows,id){for(var i=0;i<rows.length;i++)if(rows[i].id==id)return rows[i];return null}
+function nid(rows){var m=0;rows.forEach(function(r){if(r.id>m)m=r.id});return m+1}
+function flash(msg,err){document.getElementById('flash').innerHTML='<div class="flash'+(err?' err':'')+'">'+esc(msg)+'</div>'}
+function fill(body,c){return body.replace(/{name}/g,c.name).replace(/{points}/g,c.points).replace(/{stamps}/g,c.stamps).replace(/{cashback}/g,S.currency+Number(c.cashback).toFixed(2)).replace(/{code}/g,c.code).replace(/{business}/g,businesses.length?businesses[0].name:S.app_name)}
+function wa(c,text){return 'https://wa.me/'+String(c.phone).replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(text)}
+function custOptions(sel){return customers.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+' ('+esc(c.code)+')'+(sel?' - '+c.points+' pts, '+c.stamps+' stamps, '+money(c.cashback):'')+'</option>'}).join('')}
+function go(p){page=p;render()}
+function totals(){var t={points:0,cashback:0,spent:0,visits:0};customers.forEach(function(c){t.points+=c.points;t.cashback+=c.cashback;t.spent+=c.total_spent;t.visits+=c.visits});return t}
+function render(){
+ document.documentElement.style.setProperty('--brand',S.brand_color);
+ document.getElementById('appName').textContent=S.app_name;
+ document.getElementById('nav').innerHTML=Object.keys(NAV).map(function(k){return '<a href="#" onclick="go(\''+k+'\');return false" class="'+(page===k?'active':'')+'">'+NAV[k]+'</a>'}).join('');
+ document.getElementById('pageTitle').textContent=NAV[page];
+ var t=totals();
+ document.getElementById('topPill').textContent=customers.length+' customers \u00b7 '+t.points.toLocaleString()+' points outstanding';
+ var v=document.getElementById('view'),h='';
+ if(page==='dashboard'){
+  h='<section class="grid stats">'
+  +'<div class="card stat"><span>Customers</span><strong>'+customers.length+'</strong><small>'+t.visits+' total visits</small></div>'
+  +'<div class="card stat"><span>Points outstanding</span><strong>'+t.points.toLocaleString()+'</strong><small>'+S.points_per_unit+' point(s) per '+esc(S.currency)+'1 spent</small></div>'
+  +'<div class="card stat"><span>Cashback balance</span><strong>'+money(t.cashback)+'</strong><small>'+S.cashback_percent+'% cashback rate</small></div>'
+  +'<div class="card stat"><span>Tracked spend</span><strong>'+money(t.spent)+'</strong><small>'+redemptions.length+' rewards redeemed</small></div></section>'
+  +'<section class="grid two"><div class="card"><h2>Quick earn</h2><p class="muted">Record a purchase: points, one stamp and cashback are added automatically.</p>'
+  +'<form class="form" onsubmit="return earn(event)"><label>Customer<select id="earnCust">'+custOptions()+'</select></label>'
+  +'<label>Purchase amount ('+esc(S.currency)+')<input id="earnAmt" type="number" step="0.01" min="0.01" placeholder="24.00" required></label>'
+  +'<label>Note<input id="earnNote" value="Purchase"></label><button class="btn primary">Add points, stamp & cashback</button></form></div>'
+  +'<div class="card"><h2>Recent activity</h2><ul class="activity">'
+  +tx.slice().reverse().slice(0,7).map(function(x){var c=byId(customers,x.customer_id);return '<li><div><strong>'+esc(c?c.name:'Customer')+'</strong><span>'+esc(x.note)+'</span></div><b>'+(x.type==='earn'?'+'+x.points+' pts':'Redeemed')+'</b></li>'}).join('')
+  +'</ul></div></section>';
+ }
+ if(page==='businesses'){
+  var bo=businesses.map(function(b){return '<option value="'+b.id+'">'+esc(b.name)+'</option>'}).join('');
+  var bro=branches.map(function(b){return '<option value="'+b.id+'">'+esc(b.name)+'</option>'}).join('');
+  h='<section class="grid three-forms">'
+  +'<div class="card"><h2>Add business</h2><form class="form" onsubmit="return addBusiness(event)"><label>Name<input id="bName" required placeholder="Brew & Bean Coffee"></label><label>Category<input id="bCat" placeholder="Coffee shop"></label><label>Phone<input id="bPhone"></label><label>Email<input id="bEmail" type="email"></label><button class="btn primary">Add business</button></form></div>'
+  +'<div class="card"><h2>Add branch</h2><form class="form" onsubmit="return addBranch(event)"><label>Business<select id="brBiz">'+bo+'</select></label><label>Branch name<input id="brName" required></label><label>City / area<input id="brCity"></label><label>Phone<input id="brPhone"></label><button class="btn primary">Add branch</button></form></div>'
+  +'<div class="card"><h2>Add staff</h2><form class="form" onsubmit="return addStaff(event)"><label>Business<select id="stBiz">'+bo+'</select></label><label>Branch<select id="stBranch">'+bro+'</select></label><label>Name<input id="stName" required></label><label>Role<select id="stRole"><option>Cashier</option><option>Manager</option><option>Owner</option></select></label><label>Email<input id="stEmail" type="email"></label><label>Staff PIN<input id="stPin" maxlength="8"></label><button class="btn primary">Add staff member</button></form></div></section>'
+  +'<section class="card"><h2>Businesses, branches & staff</h2>'
+  +businesses.map(function(b){
+    var bl=branches.filter(function(x){return x.business_id==b.id}).map(function(x){return '<li>'+esc(x.name)+' - '+esc(x.city)+' ('+esc(x.phone)+')</li>'}).join('');
+    var sl=staff.filter(function(x){return x.business_id==b.id}).map(function(x){var br=byId(branches,x.branch_id);return '<li>'+esc(x.name)+' - '+esc(x.role)+', '+esc(br?br.name:'')+', PIN '+esc(x.pin)+' ('+esc(x.status)+')</li>'}).join('');
+    return '<div class="biz"><div class="biz-head"><strong>'+esc(b.name)+'</strong><span class="pill">'+esc(b.category)+'</span><button class="btn danger sm" onclick="delItem(\'businesses\','+b.id+')">Delete</button></div><p class="muted">'+esc(b.phone)+' \u00b7 '+esc(b.email)+'</p><div class="grid two"><div><h3>Branches</h3><ul class="plain">'+bl+'</ul></div><div><h3>Staff</h3><ul class="plain">'+sl+'</ul></div></div></div>';
+  }).join('')+'</section>';
+ }
+ if(page==='customers'){
+  var rows=customers.filter(function(c){return !searchQ||(c.name+' '+c.phone+' '+c.email+' '+c.code).toLowerCase().indexOf(searchQ)>-1}).map(function(c){
+   return '<tr><td><strong>'+esc(c.name)+'</strong><br><small>'+esc(c.phone)+' \u00b7 '+esc(c.email)+'</small></td><td><span class="pill">'+esc(c.code)+'</span></td><td>'+c.points.toLocaleString()+'</td><td>'+c.stamps+'/'+S.stamp_goal+'</td><td>'+money(c.cashback)+'</td><td>'+c.visits+'</td><td>'+money(c.total_spent)+'</td><td><a class="btn sm" target="_blank" rel="noopener" href="'+wa(c,fill('Hi {name}, you have {points} points and {cashback} cashback with {business}.',c))+'">WhatsApp</a> <button class="btn danger sm" onclick="delItem(\'customers\','+c.id+')">Delete</button></td></tr>';
+  }).join('');
+  h='<section class="grid two"><div class="card"><h2>Add customer</h2><form class="form" onsubmit="return addCustomer(event)"><label>Full name<input id="cName" required></label><label>WhatsApp phone (country code + number)<input id="cPhone" required placeholder="15550102001"></label><label>Email<input id="cEmail" type="email"></label><button class="btn primary">Create customer & QR card</button></form></div>'
+  +'<div class="card"><h2>Search customers</h2><form class="form" onsubmit="return doSearch(event)"><label>Name, phone, email or card code<input id="q" value="'+esc(searchQ)+'" placeholder="LF-1001"></label><button class="btn">Search</button></form><p class="muted">Earn points from the Dashboard quick-earn form.</p></div></section>'
+  +'<section class="card"><h2>Customers</h2><div class="table-wrap"><table><tr><th>Customer</th><th>Card code</th><th>Points</th><th>Stamps</th><th>Cashback</th><th>Visits</th><th>Total spent</th><th>Actions</th></tr>'+rows+'</table></div></section>';
+ }
+ if(page==='cards'){
+  h='<p class="muted">Each customer gets a digital wallet card. The QR code encodes the card code for scanning at the counter; the code can also be typed manually.</p><section class="grid cards-grid">'
+  +customers.map(function(c){
+    var dots='';for(var i=1;i<=S.stamp_goal;i++)dots+='<i class="'+(i<=c.stamps?'on':'')+'">'+(i<=c.stamps?'\u2713':'')+'</i>';
+    return '<div class="wallet-card"><div class="wc-top"><span>'+esc(businesses.length?businesses[0].name:S.app_name)+'</span><b>'+esc(c.code)+'</b></div><h3>'+esc(c.name)+'</h3><div class="wc-mid"><img alt="QR loyalty card" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(c.code)+'"><div><strong>'+c.points.toLocaleString()+' pts</strong><span>'+money(c.cashback)+' cashback</span><div class="stamps">'+dots+'</div><small>'+c.stamps+' of '+S.stamp_goal+' stamps</small></div></div><a class="btn sm light" target="_blank" rel="noopener" href="'+wa(c,fill('Hi {name}! Your loyalty card code is {code}. You have {points} points, {stamps} stamps and {cashback} cashback.',c))+'">Send card on WhatsApp</a></div>';
+  }).join('')+'</section>';
+ }
+ if(page==='rewards'){
+  h='<section class="grid two"><div class="card"><h2>Add reward</h2><form class="form" onsubmit="return addReward(event)"><label>Title<input id="rTitle" required placeholder="Free Coffee"></label><label>Redeem with<select id="rType"><option value="points">Points</option><option value="stamps">Stamps</option><option value="cashback">Cashback balance</option></select></label><label>Cost<input id="rCost" type="number" step="0.01" min="0.01" required></label><label>Description<input id="rDesc"></label><button class="btn primary">Add reward</button></form></div>'
+  +'<div class="card"><h2>Redeem a reward</h2><form class="form" onsubmit="return redeem(event)"><label>Customer<select id="rdCust">'+custOptions(true)+'</select></label><label>Reward<select id="rdReward">'+rewards.map(function(r){return '<option value="'+r.id+'">'+esc(r.title)+' ('+r.cost+' '+r.type+')</option>'}).join('')+'</select></label><button class="btn primary">Redeem now</button></form><p class="muted">Balance is checked and deducted automatically; a redemption code is issued. Try Emma Wilson + Free Coffee (8 stamps).</p></div></section>'
+  +'<section class="grid rewards-grid">'+rewards.map(function(r){return '<div class="card"><span class="pill">'+r.cost+' '+r.type+'</span><h3>'+esc(r.title)+'</h3><p class="muted">'+esc(r.description)+'</p><button class="btn danger sm" onclick="delItem(\'rewards\','+r.id+')">Delete</button></div>'}).join('')+'</section>'
+  +'<section class="card"><h2>Redemption history</h2><div class="table-wrap"><table><tr><th>Code</th><th>Customer</th><th>Reward</th><th>Status</th></tr>'
+  +redemptions.slice().reverse().map(function(r){var c=byId(customers,r.customer_id),rw=byId(rewards,r.reward_id);return '<tr><td><span class="pill">'+esc(r.code)+'</span></td><td>'+esc(c?c.name:'-')+'</td><td>'+esc(rw?rw.title:'-')+'</td><td>'+esc(r.status)+'</td></tr>'}).join('')
+  +'</table></div></section>';
+ }
+ if(page==='campaigns'){
+  h='<section class="grid two"><div class="card"><h2>Create campaign</h2><form class="form" onsubmit="return addCampaign(event)"><label>Title<input id="cpTitle" required placeholder="Double Points Weekend"></label><label>Audience<select id="cpAud"><option>All customers</option><option>VIP customers</option><option>Inactive 30+ days</option><option>New customers</option></select></label><label>Message (placeholders: {name} {points} {stamps} {cashback} {code} {business})<textarea id="cpMsg" rows="4" required placeholder="Hi {name}! Double points this weekend."></textarea></label><label>Status<select id="cpStatus"><option>Draft</option><option>Active</option></select></label><button class="btn primary">Save campaign</button></form></div>'
+  +'<div class="card"><h2>How sending works</h2><p class="muted">Campaigns are sent through WhatsApp click-to-chat links - no WhatsApp Business API account or per-message fee needed. Pick the campaign on the WhatsApp page and tap each customer link; the message is pre-filled with their name, points and card code.</p><button class="btn primary" onclick="go(\'whatsapp\')">Go to WhatsApp sending</button></div></section>'
+  +'<section class="grid rewards-grid">'+campaigns.map(function(cp){return '<div class="card"><span class="pill'+(cp.status==='Active'?' green':'')+'">'+cp.status+'</span><h3>'+esc(cp.title)+'</h3><p class="muted">'+esc(cp.audience)+'</p><p>'+esc(cp.message)+'</p><div class="row"><button class="btn sm" onclick="toggleCampaign('+cp.id+')">'+(cp.status==='Active'?'Pause':'Activate')+'</button><button class="btn sm" onclick="sendCampaign('+cp.id+')">Send via WhatsApp</button><button class="btn danger sm" onclick="delItem(\'campaigns\','+cp.id+')">Delete</button></div></div>'}).join('')+'</section>';
+ }
+ if(page==='whatsapp'){
+  h='<section class="grid two"><div class="card"><h2>Message templates</h2><ul class="plain">'
+  +templates.map(function(t){return '<li><a href="#" onclick="pickTemplate('+t.id+');return false"><strong>'+esc(t.title)+'</strong></a><br><small>'+esc(t.body)+'</small></li>'}).join('')
+  +'</ul><h3>Campaigns</h3><ul class="plain">'
+  +campaigns.map(function(cp){return '<li><a href="#" onclick="sendCampaign('+cp.id+');return false"><strong>'+esc(cp.title)+'</strong></a> <span class="pill">'+cp.status+'</span></li>'}).join('')
+  +'</ul></div><div class="card"><h2>Add template</h2><form class="form" onsubmit="return addTemplate(event)"><label>Title<input id="tTitle" required></label><label>Message<textarea id="tBody" rows="4" required placeholder="Hi {name}, you have {points} points."></textarea></label><button class="btn primary">Save template</button></form><p class="muted">Placeholders: {name} {points} {stamps} {cashback} {code} {business}</p></div></section>'
+  +'<section class="card"><h2>Send to customers</h2><p class="muted">Selected message: <em>'+esc(waBody)+'</em></p><div class="table-wrap"><table><tr><th>Customer</th><th>Preview</th><th>Send</th></tr>'
+  +customers.map(function(c){var text=fill(waBody,c);return '<tr><td><strong>'+esc(c.name)+'</strong><br><small>'+esc(c.phone)+'</small></td><td>'+esc(text)+'</td><td><a class="btn sm wa" target="_blank" rel="noopener" href="'+wa(c,text)+'">Open WhatsApp</a></td></tr>'}).join('')
+  +'</table></div></section>';
+ }
+ if(page==='analytics'){
+  var earn=tx.filter(function(x){return x.type==='earn'}),earnAmt=earn.reduce(function(a,x){return a+x.amount},0);
+  var days=[0,0,0,0,0,0,0];tx.forEach(function(x){if(x.type==='earn'&&x.days<=6)days[6-x.days]+=x.amount});
+  var max=Math.max.apply(null,days.concat([1]));
+  var labels=['6d ago','5d','4d','3d','2d','Yesterday','Today'];
+  var top=customers.slice().sort(function(a,b){return b.total_spent-a.total_spent}).slice(0,6);
+  h='<section class="grid stats">'
+  +'<div class="card stat"><span>Earn transactions</span><strong>'+earn.length+'</strong><small>'+money(earnAmt)+' tracked</small></div>'
+  +'<div class="card stat"><span>Redemptions</span><strong>'+redemptions.length+'</strong><small>rewards redeemed</small></div>'
+  +'<div class="card stat"><span>Avg. spend / customer</span><strong>'+money(customers.length?t.spent/customers.length:0)+'</strong><small>'+(customers.length?(t.visits/customers.length).toFixed(1):0)+' avg. visits</small></div>'
+  +'<div class="card stat"><span>Outstanding liability</span><strong>'+t.points.toLocaleString()+' pts</strong><small>'+money(t.cashback)+' cashback owed</small></div></section>'
+  +'<section class="grid two"><div class="card"><h2>Tracked sales - last 7 days</h2><div class="chart">'
+  +days.map(function(val,i){return '<div class="bar-wrap"><div class="bar" style="height:'+Math.max(4,Math.round(val/max*100))+'%"><span>'+money(val)+'</span></div><small>'+labels[i]+'</small></div>'}).join('')
+  +'</div></div><div class="card"><h2>Top customers</h2><div class="table-wrap"><table><tr><th>Customer</th><th>Visits</th><th>Points</th><th>Total spent</th></tr>'
+  +top.map(function(c){return '<tr><td><strong>'+esc(c.name)+'</strong></td><td>'+c.visits+'</td><td>'+c.points.toLocaleString()+'</td><td>'+money(c.total_spent)+'</td></tr>'}).join('')
+  +'</table></div></div></section>';
+ }
+ if(page==='settings'){
+  h='<section class="grid two"><div class="card"><h2>Program settings</h2><form class="form" onsubmit="return saveSettings(event)">'
+  +'<label>App name<input id="sName" value="'+esc(S.app_name)+'"></label>'
+  +'<label>Currency symbol<input id="sCur" maxlength="4" value="'+esc(S.currency)+'"></label>'
+  +'<label>Points per '+esc(S.currency)+'1 spent<input id="sPpu" type="number" step="0.1" min="0" value="'+S.points_per_unit+'"></label>'
+  +'<label>Stamps needed for a full card<input id="sGoal" type="number" min="1" max="30" value="'+S.stamp_goal+'"></label>'
+  +'<label>Cashback percent (%)<input id="sCb" type="number" step="0.1" min="0" max="100" value="'+S.cashback_percent+'"></label>'
+  +'<label>Brand color<input id="sColor" type="color" value="'+esc(S.brand_color)+'"></label>'
+  +'<label>Admin email<input id="sEmail" type="email" value="'+esc(S.admin_email)+'"></label>'
+  +'<button class="btn primary">Save settings</button></form></div>'
+  +'<div class="card"><h2>Data</h2><p class="muted">In the PHP package all data is stored in <code>data/store.json</code> on your server - no database server needed. Back up that one file to back up everything.</p>'
+  +'<button class="btn danger" onclick="location.reload()">Reset demo data</button>'
+  +'<h3>Program rules in effect</h3><ul class="plain"><li>Every purchase earns points, 1 stamp and cashback automatically.</li><li>Rewards can cost points, stamps or cashback balance.</li><li>WhatsApp messages use click-to-chat links with personal placeholders.</li></ul></div></section>';
+ }
+ v.innerHTML=h;
+}
+function earn(ev){ev.preventDefault();var c=byId(customers,document.getElementById('earnCust').value);var amt=parseFloat(document.getElementById('earnAmt').value);if(!c||!(amt>0))return false;
+ var pts=Math.floor(amt*S.points_per_unit),cb=Math.round(amt*S.cashback_percent)/100;
+ c.points+=pts;c.stamps+=1;c.cashback=Math.round((c.cashback+cb)*100)/100;c.visits+=1;c.total_spent=Math.round((c.total_spent+amt)*100)/100;
+ tx.push({customer_id:c.id,type:'earn',amount:amt,points:pts,note:document.getElementById('earnNote').value||'Purchase',days:0});
+ flash(c.name+' earned '+pts+' points, 1 stamp and '+money(cb)+' cashback.');render();return false}
+function addBusiness(ev){ev.preventDefault();businesses.push({id:nid(businesses),name:val('bName'),category:val('bCat'),phone:val('bPhone'),email:val('bEmail')});flash('Business added.');render();return false}
+function addBranch(ev){ev.preventDefault();branches.push({id:nid(branches),business_id:+val('brBiz'),name:val('brName'),city:val('brCity'),phone:val('brPhone')});flash('Branch added.');render();return false}
+function addStaff(ev){ev.preventDefault();staff.push({id:nid(staff),business_id:+val('stBiz'),branch_id:+val('stBranch'),name:val('stName'),role:val('stRole'),email:val('stEmail'),pin:val('stPin'),status:'Active'});flash('Staff member added.');render();return false}
+function addCustomer(ev){ev.preventDefault();var id=nid(customers);customers.push({id:id,name:val('cName'),phone:val('cPhone').replace(/[^0-9]/g,''),email:val('cEmail'),code:'LF-'+(1000+id),points:0,stamps:0,cashback:0,visits:0,total_spent:0});flash('Customer added with a new QR loyalty card.');render();return false}
+function doSearch(ev){ev.preventDefault();searchQ=val('q').toLowerCase();render();return false}
+function addReward(ev){ev.preventDefault();rewards.push({id:nid(rewards),title:val('rTitle'),type:val('rType'),cost:parseFloat(val('rCost')),description:val('rDesc')});flash('Reward added.');render();return false}
+function redeem(ev){ev.preventDefault();var c=byId(customers,document.getElementById('rdCust').value),r=byId(rewards,document.getElementById('rdReward').value);if(!c||!r)return false;
+ var ok=false;
+ if(r.type==='points'&&c.points>=r.cost){c.points-=r.cost;ok=true}
+ else if(r.type==='stamps'&&c.stamps>=r.cost){c.stamps-=r.cost;ok=true}
+ else if(r.type==='cashback'&&c.cashback>=r.cost){c.cashback=Math.round((c.cashback-r.cost)*100)/100;ok=true}
+ if(ok){var code='RDM-'+Math.random().toString(36).slice(2,6).toUpperCase();redemptions.push({customer_id:c.id,reward_id:r.id,code:code,status:'Completed'});tx.push({customer_id:c.id,type:'redeem',amount:0,points:0,note:'Redeemed: '+r.title,days:0});flash('Reward redeemed for '+c.name+'. Redemption code: '+code)}
+ else flash(c.name+' does not have enough balance for "'+r.title+'".',true);
+ render();return false}
+function addCampaign(ev){ev.preventDefault();campaigns.push({id:nid(campaigns),title:val('cpTitle'),audience:val('cpAud'),message:val('cpMsg'),status:val('cpStatus')});flash('Campaign saved. Send it from the WhatsApp page.');render();return false}
+function toggleCampaign(id){var cp=byId(campaigns,id);cp.status=cp.status==='Active'?'Draft':'Active';flash('Campaign status updated.');render()}
+function sendCampaign(id){waBody=byId(campaigns,id).message;go('whatsapp')}
+function pickTemplate(id){waBody=byId(templates,id).body;render()}
+function addTemplate(ev){ev.preventDefault();templates.push({id:nid(templates),title:val('tTitle'),body:val('tBody')});flash('WhatsApp template saved.');render();return false}
+function saveSettings(ev){ev.preventDefault();S.app_name=val('sName')||'LoyaltyForge';S.currency=val('sCur')||'$';S.points_per_unit=parseFloat(val('sPpu'))||0;S.stamp_goal=Math.max(1,parseInt(val('sGoal'),10)||8);S.cashback_percent=parseFloat(val('sCb'))||0;S.brand_color=val('sColor');S.admin_email=val('sEmail');flash('Settings saved.');render();return false}
+function delItem(coll,id){if(!confirm('Delete this item?'))return;var rows=window[coll];window[coll]=rows.filter(function(r){return r.id!==id});
+ if(coll==='businesses')businesses=window[coll];if(coll==='customers')customers=window[coll];if(coll==='rewards')rewards=window[coll];if(coll==='campaigns')campaigns=window[coll];
+ flash('Item deleted.');render()}
+function val(id){return document.getElementById(id).value.trim()}
+render();
+</script></body></html>
