@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UptimeForge — Interactive Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef3f8;color:#0f1c2e}
+a{color:#009e74}.layout{display:flex;min-height:100vh}
+.side{width:248px;flex:0 0 248px;background:linear-gradient(180deg,#071426,#0a1f3a 60%,#062a2a);color:#cfe3f5;padding:24px 18px;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:12px;align-items:center}.logo-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#00d99a,#00b7c9);display:grid;place-items:center;color:#04241c;font-weight:900;font-size:22px}
+.logo b{color:#fff;font-size:20px;display:block}.logo small{color:#8fb4d6}
+.side nav{margin-top:26px;display:grid;gap:5px}.side nav button{text-align:left;background:none;border:0;color:#cfe3f5;padding:11px 13px;border-radius:11px;font-weight:600;font-size:14.5px;cursor:pointer;font-family:inherit}
+.side nav button.on{background:linear-gradient(90deg,#00c48c,#00a8b5);color:#fff}
+.foot{margin-top:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;font-size:13px;line-height:1.5}
+.main{flex:1;padding:30px 34px;max-width:1320px;margin:0 auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:32px;margin:0 0 6px;letter-spacing:-.5px}.sub{color:#5b7186;margin:0}h2{margin:0 0 14px;font-size:20px}h3{margin:0 0 8px}
+.btn{display:inline-block;background:linear-gradient(90deg,#00c48c,#00a8b5);color:#fff;border:0;padding:11px 18px;border-radius:11px;font-weight:700;cursor:pointer;font-size:14px;font-family:inherit}
+.btn.ghost{background:#fff;color:#0f1c2e;border:1px solid #d7e2ee}.btn.sm{padding:7px 12px;font-size:13px}
+.grid{display:grid;gap:18px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid #e1eaf3;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(10,35,60,.05)}
+.kpi small{color:#5b7186;font-weight:700;text-transform:uppercase;letter-spacing:.6px;font-size:11.5px}
+.kpi .num{font-size:38px;font-weight:850;margin:8px 0 4px;letter-spacing:-1px}.kpi p{margin:0;color:#5b7186;font-size:13.5px}
+.up{color:#00a878}.down{color:#d92d20}.deg{color:#e8890c}.muted{color:#5b7186}
+.pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800}
+.pill.up{background:#e2f8ef;color:#00795a}.pill.down{background:#fdeceb;color:#c81e1e}.pill.degraded{background:#fff2df;color:#b25e09}
+.pill.major{background:#fff2df;color:#b25e09}.pill.critical{background:#fdeceb;color:#c81e1e}.pill.minor{background:#e8f1fd;color:#175cd3}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#5b7186;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:10px 8px;border-bottom:1px solid #e6eef6}
+td{padding:13px 8px;border-bottom:1px solid #eef3f8;vertical-align:middle}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}.dot.up{background:#00c48c;box-shadow:0 0 0 4px #d9f7ec}.dot.down{background:#f04438;box-shadow:0 0 0 4px #fde3e1}.dot.degraded{background:#f79009;box-shadow:0 0 0 4px #fef0dc}
+.bars{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:14px}.bars i{flex:1;background:linear-gradient(180deg,#00d99a,#00a8b5);border-radius:5px 5px 2px 2px;min-height:8px}.bars i.hot{background:linear-gradient(180deg,#ffb020,#f79009)}
+.meter{height:10px;background:#e8eff6;border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#00c48c,#00a8b5)}.meter.warn i{background:linear-gradient(90deg,#ffb020,#f79009)}.meter.bad i{background:linear-gradient(90deg,#f97066,#d92d20)}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}label{font-weight:700;font-size:13px;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid #d7e2ee;border-radius:11px;font:inherit;font-size:14px;background:#fbfdff}
+.field{margin-bottom:14px}.flash{background:#e2f8ef;border:1px solid #a9e8cf;color:#05603f;padding:13px 16px;border-radius:13px;margin-bottom:18px;font-weight:600;display:none}
+code{background:#0a1f3a;color:#a7f3d0;padding:3px 8px;border-radius:7px;font-size:13px;word-break:break-all}
+pre{background:#071426;color:#c9f7e3;padding:18px;border-radius:14px;overflow:auto;font-size:13.5px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#071426,#07332f);color:#fff;border-radius:24px;padding:40px;margin-bottom:22px}.hero h1{font-size:40px}.hero p{color:#b9d6ea}
+.big-status{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:16px 20px;border-radius:16px;margin-top:22px;font-weight:800;font-size:18px}
+.ticks{display:flex;gap:3px;margin-top:10px}.ticks i{flex:1;height:26px;border-radius:4px;background:#00c48c}.ticks i.deg{background:#f79009}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}.side{display:none}.main{padding:22px 16px}.row{grid-template-columns:1fr}}
+</style></head><body>
+<div class="layout">
+<aside class="side">
+  <div class="logo"><div class="logo-mark">⌁</div><div><b>UptimeForge</b><small>Uptime &amp; Status</small></div></div>
+  <nav id="nav"></nav>
+  <div class="foot"><b style="color:#fff">5/6 monitors up</b><br>Average uptime 99.76% · 2 open incidents<br><br>
+  Interactive demo — same screens and sample data as the PHP package. Demo login in the package: <b style="color:#fff">admin / admin123</b></div>
+</aside>
+<main class="main">
+  <div class="top"><div><h1 id="h1">Dashboard</h1><p class="sub" id="sub"></p></div>
+  <button class="btn" onclick="runChecks()">▶ Run all checks now</button></div>
+  <div class="flash" id="flash"></div>
+  <div id="view"></div>
+</main></div>
+<script>
+const MON=[
+{name:'Main Website',url:'https://example.com',type:'WEBSITE',interval:5,status:'up',uptime:99.98,response:184,code:200,last:'2m ago',hist:[201,188,176,192,205,184,179,190,172,186,184,198,181,175,189,184]},
+{name:'API Gateway',url:'https://api.example.com/health',type:'API',interval:1,status:'up',uptime:99.95,response:96,code:200,last:'45s ago',hist:[88,102,94,110,91,96,99,87,104,93,96,101,90,95,98,96],keyword:'ok'},
+{name:'Checkout Service',url:'https://shop.example.com/checkout',type:'WEBSITE',interval:5,status:'up',uptime:99.91,response:342,code:200,last:'3m ago',hist:[388,351,329,402,366,342,318,355,371,340,326,349,362,338,344,342]},
+{name:'Company Blog',url:'https://blog.example.com',type:'WEBSITE',interval:15,status:'up',uptime:100,response:221,code:200,last:'7m ago',hist:[240,228,215,232,221,209,226,218,234,221,213,225,219,230,217,221]},
+{name:'Payments Webhook',url:'https://api.example.com/payments/webhook',type:'API',interval:1,status:'degraded',uptime:98.72,response:812,code:200,last:'1m ago',hist:[420,510,640,890,1120,760,812,690,940,580,812,730,860,640,790,812]},
+{name:'Docs Portal',url:'https://docs.example.com',type:'WEBSITE',interval:15,status:'up',uptime:99.99,response:143,code:200,last:'5m ago',hist:[151,139,146,158,143,136,149,142,155,141,138,147,144,150,140,143]}];
+const CERTS=[['example.com',"Let's Encrypt",64],['api.example.com',"Let's Encrypt",18],['shop.example.com','DigiCert',141],['docs.example.com',"Let's Encrypt",9]];
+const DOMAINS=[['example.com','Cloudflare Registrar',212,'on'],['acmecloud.io','Porkbun',38,'off'],['acme-status.com','Namecheap',301,'on']];
+const INC=[
+{title:'Elevated latency on Payments Webhook',status:'monitoring',severity:'major',monitor:'Payments Webhook',when:'started 1h ago · updated 15m ago',message:'Response times are returning to normal. We are monitoring the service closely.'},
+{title:'Checkout timeouts for some customers',status:'resolved',severity:'critical',monitor:'Checkout Service',when:'started 2d ago · updated 2d ago',message:'A database connection limit was raised and checkout recovered fully.'},
+{title:'Scheduled maintenance: API Gateway',status:'identified',severity:'minor',monitor:'API Gateway',when:'starts in 1d · updated 1h ago',message:'Planned upgrade window. Brief interruptions of under two minutes are possible.'}];
+const ALERTS=[['15m ago','degraded','Payments Webhook','Response time 812 ms is above the warning level.','Email + Webhook'],
+['1h ago','degraded','Payments Webhook','Monitor marked degraded after three slow checks.','Email + Webhook'],
+['1d ago','ssl','docs.example.com','SSL certificate expires in 10 days.','Email'],
+['2d ago','down','Checkout Service','HTTP 503 received. Incident opened automatically.','Email + Telegram'],
+['2d ago','up','Checkout Service','Monitor is back up. HTTP 200 in 318 ms.','Email + Telegram']];
+const PAGES={dashboard:['▦ Dashboard','Every website, API, certificate and domain — watched around the clock.'],
+monitors:['◎ Monitors','Websites and APIs checked on schedule, with response time and uptime.'],
+ssl:['🔒 SSL & Domains','Never lose a site to an expired certificate or a forgotten renewal.'],
+incidents:['⚠ Incidents','Publish updates your customers can follow on the status page.'],
+status:['● Public Status Page','Exactly what your customers see — no login required.'],
+alerts:['🔔 Alerts Log','Every down, recovery, slow-response and expiry alert, in one place.'],
+cron:['⏱ Cron Checker','One cron job checks everything due and opens incidents automatically.'],
+analytics:['📈 Analytics','Uptime, response time and incident trends across all monitors.'],
+settings:['⚙ Settings','Branding, alert channels, thresholds and your admin account.']};
+const pill=s=>`<span class="pill ${s}">${s[0].toUpperCase()+s.slice(1)}</span>`;
+const daysPill=d=>`<span class="pill ${d<=14?'down':d<=45?'degraded':'up'}">${d} days</span>`;
+function spark(h){const mx=Math.max(...h);return `<span style="display:inline-flex;align-items:flex-end;gap:2px;height:26px">${h.map(v=>`<i style="width:5px;height:${Math.max(3,Math.round(v/mx*26))}px;background:${v>=700?'#f79009':'#00c48c'};border-radius:2px;display:block"></i>`).join('')}</span>`}
+function monTable(){return `<table><tr><th>Monitor</th><th>Status</th><th>Uptime</th><th>Response</th><th>History</th><th>Last check</th><th></th></tr>${MON.map((m,i)=>`
+<tr><td><span class="dot ${m.status}"></span><b>${m.name}</b><br><span class="muted" style="font-size:12.5px">${m.url} · ${m.type} · every ${m.interval}m${m.keyword?` · keyword “${m.keyword}”`:''}</span></td>
+<td>${pill(m.status)}<br><span class="muted" style="font-size:12px">HTTP ${m.code}</span></td><td><b>${m.uptime.toFixed(2)}%</b></td>
+<td>${m.response} ms</td><td>${spark(m.hist)}</td><td>${m.last}</td>
+<td style="white-space:nowrap"><button class="btn ghost sm" onclick="checkOne(${i})">Check</button>
+<button class="btn ghost sm" onclick="flash('${m.name} pause state updated (demo).')">Pause</button></td></tr>`).join('')}</table>`}
+function flash(t){const f=document.getElementById('flash');f.textContent=t;f.style.display='block';setTimeout(()=>f.style.display='none',4200)}
+function checkOne(i){const m=MON[i];m.response=Math.max(60,Math.round(m.response*(0.85+Math.random()*0.3)));m.hist.push(m.response);m.hist.shift();m.last='just now';m.status=m.response>=700?'degraded':'up';render(current);flash(`${m.name}: ${m.status.toUpperCase()} — HTTP 200 in ${m.response} ms.`)}
+function runChecks(){MON.forEach((m,i)=>{m.response=Math.max(60,Math.round(m.response*(0.85+Math.random()*0.3)));m.hist.push(m.response);m.hist.shift();m.last='just now';m.status=m.response>=700?'degraded':'up'});render(current);flash('Checked 6 monitors: 5 up, 0 down. (In the PHP package these are real HTTP checks.)')}
+let current='dashboard';
+const VIEWS={
+dashboard:()=>{const all=MON.flatMap(m=>m.hist.slice(-3)).slice(-28),mx=Math.max(...all);return `
+<div class="grid g4">
+<div class="card kpi"><small>Monitors up</small><div class="num up">5/6</div><p>1 degraded · 0 down</p></div>
+<div class="card kpi"><small>Average uptime</small><div class="num">99.76%</div><p>Across all monitors, last 30 days</p></div>
+<div class="card kpi"><small>Avg response</small><div class="num">300 ms</div><p>Latest check of every monitor</p></div>
+<div class="card kpi"><small>Open incidents</small><div class="num deg">2</div><p>2 unread alerts</p></div></div>
+<div class="grid g2" style="margin-top:18px">
+<div class="card"><h2>Response time — recent checks</h2><div class="bars">${all.map(v=>`<i class="${v>=700?'hot':''}" style="height:${Math.max(8,Math.round(v/mx*100))}%" title="${v} ms"></i>`).join('')}</div>
+<p class="muted" style="font-size:13px">Orange bars are slow checks (700 ms+). The checker flags a monitor degraded past your threshold.</p></div>
+<div class="card"><h2>Expiring soon</h2><table>${[['SSL · docs.example.com',9],['SSL · api.example.com',18],['Domain · acmecloud.io',38],['SSL · example.com',64],['SSL · shop.example.com',141]].map(([n,d])=>`<tr><td><b>${n}</b></td><td style="text-align:right">${daysPill(d)}</td></tr>`).join('')}</table>
+<p><a href="#" onclick="go('ssl');return false">Manage SSL &amp; domains →</a></p></div></div>
+<div class="card" style="margin-top:18px"><h2>All monitors</h2>${monTable()}</div>`},
+monitors:()=>`<div class="card"><h2>Add a monitor</h2><div class="row">
+<div class="field"><label>Name</label><input id="nm" placeholder="Main Website"></div>
+<div class="field"><label>URL</label><input id="nu" placeholder="https://example.com"></div>
+<div class="field"><label>Type</label><select id="nt"><option value="WEBSITE">Website</option><option value="API">API endpoint</option></select></div>
+<div class="field"><label>Check every (minutes)</label><input type="number" id="ni" value="5" min="1"></div>
+<div class="field"><label>Keyword that must appear (optional)</label><input id="nk" placeholder="ok"></div></div>
+<button class="btn" onclick="addMon()">+ Add monitor</button></div>
+<div class="card" style="margin-top:18px"><h2>Your monitors (${MON.length})</h2>${monTable()}</div>`,
+ssl:()=>`<div class="grid g2">
+<div class="card"><h2>SSL certificates</h2>
+<div style="display:flex;gap:10px;margin-bottom:14px"><input id="cert" placeholder="example.com"><button class="btn" onclick="flash('In the PHP package the live certificate is read from port 443.')">Read certificate</button></div>
+<table><tr><th>Domain</th><th>Issuer</th><th>Expires</th></tr>${CERTS.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${daysPill(c[2])}</td></tr>`).join('')}</table>
+<p class="muted" style="font-size:13px">Expiry is read directly from each site's TLS certificate on port 443. Alerts fire 21 days before expiry.</p></div>
+<div class="card"><h2>Domain renewals</h2><div class="row">
+<div class="field"><label>Domain</label><input placeholder="example.com"></div>
+<div class="field"><label>Registrar</label><input placeholder="Cloudflare Registrar"></div>
+<div class="field"><label>Expiry date</label><input type="date"></div>
+<div class="field"><label>Auto-renew</label><select><option>On</option><option>Off</option></select></div></div>
+<button class="btn" onclick="flash('Domain added to expiry tracking (demo).')">+ Track domain</button>
+<table style="margin-top:16px"><tr><th>Domain</th><th>Registrar</th><th>Expires</th></tr>${DOMAINS.map(d=>`<tr><td><b>${d[0]}</b><br><span class="muted" style="font-size:12px">Auto-renew ${d[3]}</span></td><td>${d[1]}</td><td>${daysPill(d[2])}</td></tr>`).join('')}</table>
+<p class="muted" style="font-size:13px">Domain dates are entered from your registrar. Alerts fire 45 days before expiry.</p></div></div>`,
+incidents:()=>`<div class="card"><h2>Publish an incident</h2><div class="row">
+<div class="field"><label>Title</label><input id="it" placeholder="Elevated API latency"></div>
+<div class="field"><label>Affected service</label><input id="im" placeholder="API Gateway"></div>
+<div class="field"><label>Status</label><select id="is"><option>investigating</option><option>identified</option><option>monitoring</option><option>resolved</option></select></div>
+<div class="field"><label>Severity</label><select id="iv"><option>minor</option><option>major</option><option>critical</option></select></div></div>
+<div class="field"><label>Update for customers</label><textarea id="ix" rows="2" placeholder="We are investigating reports of slow responses."></textarea></div>
+<button class="btn" onclick="addInc()">Publish incident</button></div>
+<div class="grid" style="margin-top:18px">${INC.map(i=>`<div class="card">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>${i.title}</h3>
+<div>${pill(i.severity)} ${pill(i.status==='resolved'?'up':'degraded')} <span class="muted" style="font-size:13px">${i.status[0].toUpperCase()+i.status.slice(1)}</span></div></div>
+<p class="muted" style="margin:4px 0">${i.monitor} · ${i.when}</p><p>${i.message}</p></div>`).join('')}</div>`,
+status:()=>`<div style="max-width:920px;margin:0 auto">
+<div class="hero"><div class="logo"><div class="logo-mark">⌁</div><div><b>UptimeForge</b><small>Status</small></div></div>
+<h1 style="margin-top:22px">Acme Cloud Status</h1><p>Live availability for our websites, APIs and services.</p>
+<div class="big-status"><span class="dot degraded"></span>Degraded performance
+<span style="margin-left:auto;font-size:14px;font-weight:600;color:#b9d6ea">99.76% average uptime</span></div></div>
+<div class="card"><h2>Services</h2>${MON.map(m=>`<div style="padding:16px 0;border-bottom:1px solid #eef3f8">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b><span class="dot ${m.status}"></span>${m.name}</b>
+<span>${pill(m.status)} <span class="muted" style="font-size:13px">${m.uptime.toFixed(2)}% uptime · ${m.response} ms</span></span></div>
+<div class="ticks">${m.hist.concat(m.hist).slice(0,32).map(v=>`<i class="${v>=1000?'deg':''}" title="${v} ms"></i>`).join('')}</div>
+<p class="muted" style="font-size:12.5px;margin:7px 0 0">Recent checks · last checked ${m.last}</p></div>`).join('')}</div>
+<div class="card" style="margin-top:22px"><h2>Incidents &amp; maintenance</h2>${INC.map(i=>`<div style="padding:15px 0;border-bottom:1px solid #eef3f8">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b>${i.title}</b>
+<span>${pill(i.severity)} ${pill(i.status==='resolved'?'up':'degraded')}</span></div>
+<p class="muted" style="font-size:13px;margin:5px 0">${i.monitor} · ${i.when}</p><p style="margin:0">${i.message}</p></div>`).join('')}</div>
+<p class="muted" style="text-align:center;font-size:13px;margin-top:26px">Powered by UptimeForge · This page refreshes automatically every 2 minutes.</p></div>`,
+alerts:()=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Alerts (${ALERTS.length})</h2>
+<button class="btn ghost sm" onclick="flash('All alerts marked as read (demo).')">Mark all read</button></div>
+<table><tr><th>When</th><th>Type</th><th>Monitor</th><th>Message</th><th>Channel</th></tr>
+${ALERTS.map(a=>`<tr><td>${a[0]}</td><td>${pill(a[1]==='up'?'up':a[1]==='down'?'down':'degraded')} <span class="muted">${a[1]}</span></td>
+<td><b>${a[2]}</b></td><td>${a[3]}</td><td>${a[4]}</td></tr>`).join('')}</table>
+<p class="muted" style="font-size:13px">Delivery: email to ops@example.com, generic webhook. Configure channels in Settings.</p></div>`,
+cron:()=>`<div class="grid g2">
+<div class="card"><h2>Set up the checker (1 minute)</h2>
+<p>Add this cron job in your hosting panel so due monitors are checked every minute. Each monitor still respects its own interval.</p>
+<pre>* * * * * php /path/to/uptimeforge/cron.php</pre>
+<p>On hosts without CLI cron, call the protected URL instead:</p>
+<pre>https://your-domain.com/uptimeforge/cron.php?token=change-me-token</pre>
+<p class="muted" style="font-size:13px">The checker updates status, response history and uptime, sends alerts on down / recovery / slow checks, and opens an incident automatically when a monitor goes down.</p>
+<button class="btn" onclick="runChecks()">▶ Run checker now</button></div>
+<div class="card"><h2>Recent checker runs</h2>
+<table><tr><th>When</th><th>Checked</th><th>Up</th><th>Down</th><th>Note</th></tr>
+${[['1m ago',6,5,0],['6m ago',6,5,0],['11m ago',6,6,0]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="up"><b>${r[2]}</b></td><td>${r[3]}</td><td class="muted">Scheduled run completed.</td></tr>`).join('')}</table></div></div>`,
+analytics:()=>`<div class="grid g4">
+<div class="card kpi"><small>Average uptime</small><div class="num">99.76%</div><p>Last 30 days, all monitors</p></div>
+<div class="card kpi"><small>Avg response</small><div class="num">300 ms</div><p>Fastest: API Gateway</p></div>
+<div class="card kpi"><small>Checks recorded</small><div class="num">96</div><p>Response samples in history</p></div>
+<div class="card kpi"><small>Incidents</small><div class="num">3</div><p>2 open · 1 resolved</p></div></div>
+<div class="card" style="margin-top:18px"><h2>Uptime by monitor</h2><table>${MON.map(m=>`
+<tr><td style="width:230px"><b>${m.name}</b><br><span class="muted" style="font-size:12px">${m.url}</span></td>
+<td><div class="meter ${m.uptime<99?'bad':m.uptime<99.9?'warn':''}"><i style="width:${Math.max(2,Math.min(100,(m.uptime-95)*20))}%"></i></div></td>
+<td style="width:110px;text-align:right"><b>${m.uptime.toFixed(2)}%</b></td>
+<td style="width:130px;text-align:right">${spark(m.hist)}<br><span class="muted" style="font-size:12px">${m.response} ms</span></td></tr>`).join('')}</table></div>
+<div class="grid g3" style="margin-top:18px">${[['critical',1],['major',1],['minor',1]].map(([s,n])=>`<div class="card kpi"><small>${s} incidents</small><div class="num">${n}</div><p>${pill(s)}</p></div>`).join('')}</div>`,
+settings:()=>`<div class="grid g2">
+<div class="card"><h2>Branding &amp; status page</h2>
+<div class="field"><label>App name</label><input value="UptimeForge"></div>
+<div class="field"><label>Status page title</label><input value="Acme Cloud Status"></div>
+<div class="field"><label>Status page subtitle</label><input value="Live availability for our websites, APIs and services."></div>
+<div class="field"><label>Default check interval (minutes)</label><input type="number" value="5"></div>
+<div class="field"><label>Slow-response threshold (ms)</label><input type="number" value="1000"></div></div>
+<div class="card"><h2>Alert channels</h2>
+<div class="field"><label>Alert email</label><input value="ops@example.com"></div>
+<div class="field"><label>Generic webhook URL (JSON POST)</label><input value="https://hooks.example.com/uptime"></div>
+<div class="field"><label>Slack incoming webhook URL</label><input placeholder="https://hooks.slack.com/services/…"></div>
+<div class="field"><label>Telegram chat / channel</label><input value="@acme_ops"></div>
+<div class="row"><div class="field"><label>SSL warning (days)</label><input type="number" value="21"></div>
+<div class="field"><label>Domain warning (days)</label><input type="number" value="45"></div></div></div>
+<div class="card"><h2>Security</h2>
+<div class="field"><label>Cron token</label><input value="change-me-token"></div>
+<div class="field"><label>New admin password (leave blank to keep)</label><input type="password"></div>
+<p class="muted" style="font-size:13px">Data lives in one JSON file (<code>data/store.json</code>). Back up that single file to back up everything.</p></div>
+<div class="card"><h2>Save</h2><p class="muted">Changes apply immediately to the dashboard, checker and public status page.</p>
+<button class="btn" onclick="flash('Settings saved (demo).')">Save settings</button></div></div>`
+};
+function addMon(){const n=document.getElementById('nm').value||'New Monitor',u=document.getElementById('nu').value||'https://example.com';
+MON.push({name:n,url:u.startsWith('http')?u:'https://'+u,type:document.getElementById('nt').value,interval:+document.getElementById('ni').value||5,
+status:'up',uptime:100,response:150,code:200,last:'just now',hist:Array(16).fill(150),keyword:document.getElementById('nk').value});
+render('monitors');flash('Monitor added. Run a check to get its first result.')}
+function addInc(){const t=document.getElementById('it').value;if(!t){flash('Give the incident a title first.');return}
+INC.unshift({title:t,status:document.getElementById('is').value,severity:document.getElementById('iv').value,
+monitor:document.getElementById('im').value||'—',when:'started just now · updated just now',
+message:document.getElementById('ix').value||'We are looking into this.'});
+render('incidents');flash('Incident published to the status page.')}
+function go(p){render(p)}
+function render(p){current=p;document.getElementById('h1').textContent=PAGES[p][0].replace(/^\S+\s/,'');
+document.getElementById('sub').textContent=PAGES[p][1];
+document.getElementById('view').innerHTML=VIEWS[p]();
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))}
+document.getElementById('nav').innerHTML=Object.keys(PAGES).map(p=>`<button data-p="${p}" onclick="go('${p}')">${PAGES[p][0]}</button>`).join('');
+render('dashboard');
+</script></body></html>
