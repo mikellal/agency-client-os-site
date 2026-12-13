@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusCore — School Management System Demo</title>
+<meta name="description" content="CampusCore is a PHP 8 school management system for students, teachers, classes, attendance, exams, fees, timetable, library and admissions. No database required.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#f3f6fb;color:#16233f}a{color:#2557d6}
+header{background:linear-gradient(120deg,#123a8f,#0e7490);color:#fff;padding:34px 5vw}header h1{margin:0;font-size:42px}header p{max-width:760px;line-height:1.6;opacity:.92}.badge{display:inline-block;background:#fff2;border:1px solid #fff6;border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:16px 5vw 0}nav button{border:1px solid #cbd6ea;background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:600}nav button.on{background:#2557d6;color:#fff;border-color:#2557d6}
+main{padding:20px 5vw 50px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{background:#fff;border:1px solid #dde5f2;border-radius:16px;padding:20px;box-shadow:0 6px 20px #16233f0d}.num{font-size:34px;font-weight:800;color:#2557d6}.muted{color:#62708c;line-height:1.55}table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid #e6ebf5}th{background:#eef3ff}.pill{border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}button.act{background:#2557d6;color:#fff;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:700}input,select{width:100%;padding:11px;border:1px solid #cbd6ea;border-radius:9px;margin:6px 0 14px}section{display:none}section.show{display:block}footer{padding:26px 5vw;background:#0f1e3d;color:#cbd6ea}.price{font-size:30px;font-weight:800}
+</style></head><body>
+<header><h1>🎓 CampusCore</h1><p>A complete school management system in PHP 8 — students, teachers, classes, attendance, exams, fees, timetable, library and admissions in one clean dashboard. No database setup: upload and run.</p>
+<span class="badge">PHP 8</span><span class="badge">No database required</span><span class="badge">Responsive dashboard</span><span class="badge">By Karim Ali</span></header>
+<nav id="tabs"></nav>
+<main>
+<section id="dashboard" class="show"><div class="grid">
+<div class="card"><div class="num">1,248</div><b>Students</b><p class="muted">Enrolled across 36 classes, with guardians and records.</p></div>
+<div class="card"><div class="num">86</div><b>Teachers</b><p class="muted">Staff profiles, subjects and class assignments.</p></div>
+<div class="card"><div class="num">96.4%</div><b>Attendance today</b><p class="muted">Daily registers with present, absent and late states.</p></div>
+<div class="card"><div class="num">$48,920</div><b>Fees collected</b><p class="muted">Term invoices, balances and payment tracking.</p></div></div>
+<div class="card" style="margin-top:16px"><h2>Everything a school office needs</h2><p class="muted">Manage admissions from application to enrollment, build class timetables, schedule exams and publish results, run the library catalogue, and keep fee balances visible — without installing or configuring a database server.</p><p class="price">$39 <span class="muted" style="font-size:15px">on Codester</span></p><p><a href="https://www.codester.com/">Get CampusCore on Codester</a> · <a href="https://agencyclientos.dpdns.org/campuscore-demo/">Live demo</a></p></div></section>
+<section id="students"><h2>Students</h2><table><tr><th>Student</th><th>Class</th><th>Guardian</th><th>Status</th></tr>
+<tr><td>Amira Hassan</td><td>Grade 7-A</td><td>S. Hassan</td><td><span class="pill ok">Enrolled</span></td></tr>
+<tr><td>Liam Carter</td><td>Grade 8-B</td><td>J. Carter</td><td><span class="pill ok">Enrolled</span></td></tr>
+<tr><td>Sofia Reyes</td><td>Grade 6-A</td><td>M. Reyes</td><td><span class="pill warn">Documents pending</span></td></tr>
+<tr><td>Noah Kim</td><td>Grade 9-A</td><td>D. Kim</td><td><span class="pill ok">Enrolled</span></td></tr></table></section>
+<section id="teachers"><h2>Teachers</h2><div class="grid">
+<div class="card"><b>Ms. Nadia Rahman</b><p class="muted">Mathematics · Grade 7-A homeroom · 18 periods/week</p></div>
+<div class="card"><b>Mr. Daniel Osei</b><p class="muted">Science · Labs · 16 periods/week</p></div>
+<div class="card"><b>Mrs. Elena Petrova</b><p class="muted">English · Library club · 15 periods/week</p></div>
+<div class="card"><b>Mr. Tomás Silva</b><p class="muted">History · Grade 9-A homeroom · 14 periods/week</p></div></div></section>
+<section id="classes"><h2>Classes</h2><table><tr><th>Class</th><th>Homeroom</th><th>Students</th><th>Room</th></tr>
+<tr><td>Grade 6-A</td><td>Mrs. Petrova</td><td>32</td><td>204</td></tr><tr><td>Grade 7-A</td><td>Ms. Rahman</td><td>34</td><td>211</td></tr>
+<tr><td>Grade 8-B</td><td>Mr. Osei</td><td>30</td><td>Lab 2</td></tr><tr><td>Grade 9-A</td><td>Mr. Silva</td><td>29</td><td>318</td></tr></table></section>
+<section id="attendance"><h2>Attendance — Grade 7-A today</h2><p class="muted">Tap a status to toggle it in this demo.</p><table id="att"><tr><th>Student</th><th>Status</th></tr></table><p id="attSum" class="muted"></p></section>
+<section id="exams"><h2>Exams &amp; results</h2><table><tr><th>Exam</th><th>Class</th><th>Date</th><th>Average</th></tr>
+<tr><td>Mathematics midterm</td><td>Grade 7-A</td><td>Dec 16</td><td>—</td></tr>
+<tr><td>Science quiz 4</td><td>Grade 8-B</td><td>Dec 12</td><td>81%</td></tr>
+<tr><td>English essay</td><td>Grade 6-A</td><td>Dec 11</td><td>86%</td></tr></table></section>
+<section id="fees"><h2>Fees</h2><table><tr><th>Invoice</th><th>Student</th><th>Amount</th><th>Status</th></tr>
+<tr><td>INV-1042</td><td>Amira Hassan</td><td>$420</td><td><span class="pill ok">Paid</span></td></tr>
+<tr><td>INV-1043</td><td>Liam Carter</td><td>$420</td><td><span class="pill warn">Part-paid</span></td></tr>
+<tr><td>INV-1044</td><td>Sofia Reyes</td><td>$420</td><td><span class="pill bad">Overdue</span></td></tr></table></section>
+<section id="timetable"><h2>Timetable — Grade 7-A</h2><table><tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+<tr><td>08:00</td><td>Math</td><td>English</td><td>Science</td><td>Math</td><td>History</td></tr>
+<tr><td>09:00</td><td>Science</td><td>Math</td><td>English</td><td>Art</td><td>Math</td></tr>
+<tr><td>10:15</td><td>History</td><td>Sport</td><td>Math</td><td>English</td><td>Science</td></tr></table></section>
+<section id="library"><h2>Library</h2><table><tr><th>Book</th><th>Author</th><th>Availability</th></tr>
+<tr><td>The Hobbit</td><td>J.R.R. Tolkien</td><td><span class="pill ok">Available</span></td></tr>
+<tr><td>Charlotte's Web</td><td>E.B. White</td><td><span class="pill warn">Due Dec 18</span></td></tr>
+<tr><td>A Brief History of Time</td><td>S. Hawking</td><td><span class="pill ok">Available</span></td></tr></table></section>
+<section id="admissions"><h2>Admissions</h2><div class="card"><label>Applicant name<input id="apName" placeholder="e.g. Maya Chen"></label><label>Applying for<select id="apGrade"><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select></label><button class="act" onclick="applyNow()">Submit application (demo)</button><p id="apMsg" class="muted"></p></div></section>
+</main>
+<footer>CampusCore — School Management System · PHP 8 · No database required · $39 on <a href="https://www.codester.com/" style="color:#fff">Codester</a><br>Created by Karim Ali (kareemaly). Demo data is fictional.</footer>
+<script>
+var mods=[['dashboard','Dashboard'],['students','Students'],['teachers','Teachers'],['classes','Classes'],['attendance','Attendance'],['exams','Exams'],['fees','Fees'],['timetable','Timetable'],['library','Library'],['admissions','Admissions']];
+var nav=document.getElementById('tabs');
+mods.forEach(function(m,i){var b=document.createElement('button');b.textContent=m[1];if(i===0)b.className='on';b.onclick=function(){document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('main section').forEach(function(s){s.classList.remove('show')});document.getElementById(m[0]).classList.add('show')};nav.appendChild(b)});
+var roster=[['Amira Hassan','Present'],['Liam Carter','Present'],['Sofia Reyes','Late'],['Noah Kim','Present'],['Maya Chen','Absent'],['Omar Farouk','Present']];
+var states=['Present','Late','Absent'],cls={Present:'ok',Late:'warn',Absent:'bad'};
+function renderAtt(){var t=document.getElementById('att');t.innerHTML='<tr><th>Student</th><th>Status</th></tr>';var p=0;roster.forEach(function(r,i){if(r[1]==='Present')p++;var tr=document.createElement('tr');tr.innerHTML='<td>'+r[0]+'</td>';var td=document.createElement('td');var s=document.createElement('span');s.className='pill '+cls[r[1]];s.textContent=r[1];s.style.cursor='pointer';s.title='Click to change';s.onclick=function(){r[1]=states[(states.indexOf(r[1])+1)%3];renderAtt()};td.appendChild(s);tr.appendChild(td);t.appendChild(tr)});document.getElementById('attSum').textContent=p+' of '+roster.length+' present in this sample register.'}
+renderAtt();
+function applyNow(){var n=document.getElementById('apName').value.trim();document.getElementById('apMsg').textContent=n?('Thanks — demo application received for '+n+' ('+document.getElementById('apGrade').value+'). Reference CC-'+Math.floor(1000+Math.random()*9000)+'.'):'Please enter the applicant name.'}
+</script></body></html>
