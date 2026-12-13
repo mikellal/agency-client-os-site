@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PostForge — Social Media Scheduler (PHP) | Live Demo</title>
+<meta name="description" content="PostForge live demo: schedule posts to Facebook, Instagram, X, LinkedIn and Telegram from one calendar. AI captions, evergreen recycling, RSS auto-posting, client approvals. PHP 8, no database. By Karim Ali.">
+<style>
+:root{--bg:#0b0e1d;--card:#141833;--card2:#1a1f42;--text:#eef0ff;--muted:#9aa3c7;--line:#262c57;--pink:#ff5c7a;--violet:#8b5cf6;--amber:#ffb020;--ok:#2ee6a8;--err:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#3b1d5e 0,transparent 60%),radial-gradient(700px 400px at -10% 10%,#123a5e 0,transparent 55%),var(--bg);color:var(--text);line-height:1.55}
+a{color:#c4b5fd;text-decoration:none}.wrap{max-width:1180px;margin:0 auto;padding:24px 20px}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;max-width:1180px;margin:0 auto;padding:16px 20px}
+.logo{font-weight:800;font-size:22px;color:var(--text);display:flex;gap:10px;align-items:center}
+.mark{display:inline-flex;width:36px;height:36px;border-radius:10px;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;font-weight:900}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:700;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.sm{padding:7px 13px;font-size:13px;border-radius:9px}
+.hero{text-align:center;padding:56px 20px 30px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--muted);font-size:13px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.12;margin:18px 0}.grad{background:linear-gradient(90deg,var(--amber),var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;max-width:740px;margin:0 auto 24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}.card h3{margin-top:0}
+.muted{color:var(--muted)}.ok{color:var(--ok)}
+label{display:block;margin:12px 0;font-weight:600;font-size:14px}
+input,textarea,select{width:100%;margin-top:6px;background:var(--card2);border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 13px;font:inherit}
+.check{display:flex;align-items:center;gap:9px;font-weight:500}.check input{width:auto;margin:0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>*{flex:1}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:8px;background:var(--c);color:#fff;font-weight:800;font-size:12px;margin:2px 4px 2px 0}
+.chip.big{width:46px;height:46px;font-size:19px;border-radius:13px}
+.badge{border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;background:var(--card2);color:var(--amber)}
+.counters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.counter{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.counter.over{color:var(--err);border-color:var(--err)}
+.stat b{font-size:34px;display:block}.stat span{color:var(--muted)}
+.cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal-head span{text-align:center;color:var(--muted);font-weight:700;font-size:13px;padding:6px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:86px;padding:8px;font-size:12px}
+.day.today{border-color:var(--pink)}
+.evt{background:var(--card2);border-left:3px solid var(--amber);border-radius:6px;padding:3px 6px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evt.pending{border-color:var(--violet)}
+.bars{display:flex;align-items:end;gap:8px;height:170px}.bar-col{flex:1;text-align:center;color:var(--muted);font-size:11px}
+.bar-fill{background:linear-gradient(180deg,var(--pink),var(--violet));border-radius:6px 6px 0 0;margin:0 auto;width:70%}
+.price .amount{font-size:40px;font-weight:800}.price.hot{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.price ul{padding-left:18px;color:var(--muted)}
+.toast{background:#12352a;border:1px solid #1d5c46;color:#a7f3d0;border-radius:12px;padding:12px 16px;margin-bottom:16px;display:none}
+footer{border-top:1px solid var(--line);margin-top:50px;color:var(--muted)}
+@media(max-width:700px){.evt{display:none}.day{min-height:56px}}
+</style></head><body>
+<header class="nav"><a class="logo" href="#"><span class="mark">P</span>PostForge</a>
+<nav><a href="#studio">Studio</a> · <a href="#calendar">Calendar</a> · <a href="#features">Features</a> · <a href="#pricing">Pricing</a>
+&nbsp;<a class="btn sm" href="https://www.codester.com/kareemaly/">Get it on Codester — $25</a></nav></header>
+
+<section class="hero wrap">
+<div class="pill">Live demo · Facebook · Instagram · X · LinkedIn · Telegram · Webhooks</div>
+<h1>Plan a month of posts<br><span class="grad">in one afternoon.</span></h1>
+<p class="lead">One composer, one calendar, every network. AI captions, evergreen recycling, RSS auto-posting, bulk CSV import and client approval links — self-hosted PHP 8, <b>no database</b>, no monthly SaaS bill. Try the studio below 👇</p>
+</section>
+
+<section class="wrap" id="studio">
+<div class="toast" id="toast"></div>
+<div class="grid4">
+<div class="card stat"><b id="k-queued">4</b><span>Queued posts</span></div>
+<div class="card stat"><b>128</b><span>Delivered this month</span></div>
+<div class="card stat"><b>98%</b><span>Delivery success</span></div>
+<div class="card stat"><b>5</b><span>Connected channels</span></div>
+</div>
+<div class="grid2">
+<form class="card" id="composer">
+<h3>✍️ Composer</h3>
+<label>Post text<textarea id="content" rows="5">🚀 Our spring collection just dropped — 20% off until Sunday!
+
+#NewArrival #ShopSmall</textarea></label>
+<div class="counters" id="counters"></div>
+<div class="row"><label>Schedule<input type="datetime-local" id="when"></label>
+<label>Recycle every (days)<input type="number" id="recycle" min="0" value="0"></label></div>
+<fieldset style="border:1px solid var(--line);border-radius:12px"><legend class="muted">Publish to</legend>
+<label class="check"><input type="checkbox" class="chan" value="Facebook" data-limit="63206" checked> <span class="chip" style="--c:#1877f2">f</span> Brand Facebook</label>
+<label class="check"><input type="checkbox" class="chan" value="Instagram" data-limit="2200" checked> <span class="chip" style="--c:#e1306c">◎</span> Brand Instagram</label>
+<label class="check"><input type="checkbox" class="chan" value="X" data-limit="280" checked> <span class="chip" style="--c:#444">𝕏</span> Brand on X</label>
+<label class="check"><input type="checkbox" class="chan" value="LinkedIn" data-limit="3000"> <span class="chip" style="--c:#0a66c2">in</span> Company LinkedIn</label>
+<label class="check"><input type="checkbox" class="chan" value="Telegram" data-limit="4096"> <span class="chip" style="--c:#229ed9">✈</span> Telegram Channel</label>
+</fieldset>
+<div class="row" style="margin-top:14px"><button class="btn" type="submit">Schedule post</button>
+<button class="btn ghost" type="button" id="publish-now">Publish now</button></div>
+</form>
+<div>
+<form class="card" id="ai-form">
+<h3>🤖 AI caption writer</h3>
+<label>Topic<input id="topic" value="new coffee blend launch"></label>
+<div class="row"><label>Goal<select id="goal"><option value="engagement">Engagement</option><option value="sales">Sales</option><option value="leads">Leads</option><option value="traffic">Traffic</option></select></label>
+<button class="btn" type="submit">Generate 5 captions</button></div>
+<p class="muted">Built-in engine included — add your own AI key in the installed product for live AI.</p>
+</form>
+<div id="captions"></div>
+</div>
+</div>
+<div class="card"><h3>🗂 Queue</h3><div id="queue"></div></div>
+</section>
+
+<section class="wrap" id="calendar">
+<h2>📅 Content calendar</h2>
+<div class="cal-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<div class="cal-grid" id="cal"></div>
+</section>
+
+<section class="wrap"><div class="grid2">
+<div class="card"><h3>📊 Deliveries — last 14 days</h3><div class="bars" id="bars"></div></div>
+<div class="card"><h3>🔌 Connected channels</h3>
+<p><span class="chip big" style="--c:#1877f2">f</span> <b>Brand Facebook</b> <span class="ok">● Connected</span></p>
+<p><span class="chip big" style="--c:#e1306c">◎</span> <b>Brand Instagram</b> <span class="ok">● Connected</span></p>
+<p><span class="chip big" style="--c:#444">𝕏</span> <b>Brand on X</b> <span class="ok">● Connected</span></p>
+<p><span class="chip big" style="--c:#0a66c2">in</span> <b>Company LinkedIn</b> <span class="ok">● Connected</span></p>
+<p><span class="chip big" style="--c:#229ed9">✈</span> <b>Telegram Channel</b> <span class="ok">● Connected</span></p>
+<p class="muted">Plus unlimited webhook channels (Zapier / Make / n8n).</p></div>
+</div></section>
+
+<section class="wrap" id="features"><h2>Everything included</h2><div class="grid3">
+<div class="card"><h3>✍️ Smart composer</h3><p class="muted">Per-network character counters, first comment, media URL, UTM builder, one-click hashtag sets.</p></div>
+<div class="card"><h3>🤖 AI captions</h3><p class="muted">Five captions per topic offline, or live AI with your OpenAI-compatible key.</p></div>
+<div class="card"><h3>♻️ Evergreen recycling</h3><p class="muted">Best posts re-queue themselves every X days automatically.</p></div>
+<div class="card"><h3>📰 RSS auto-posting</h3><p class="muted">New blog article becomes a scheduled post — duplicates skipped.</p></div>
+<div class="card"><h3>✅ Client approvals</h3><p class="muted">One private link; clients approve pending posts, no account needed.</p></div>
+<div class="card"><h3>📥 Bulk CSV import</h3><p class="muted">Import a whole month of content in one paste.</p></div>
+<div class="card"><h3>⏰ Cron publisher</h3><p class="muted">Secret cron URL publishes due posts every 5 minutes with per-channel results.</p></div>
+<div class="card"><h3>💳 Sell it as SaaS</h3><p class="muted">Pricing page with Stripe + PayPal links, announcement bar, AdSense slot, blog.</p></div>
+<div class="card"><h3>🔒 Yours, self-hosted</h3><p class="muted">PHP 8, no database, protected JSON store, CSRF admin, hashed password, PWA.</p></div>
+</div></section>
+
+<section class="wrap" id="pricing"><h2 style="text-align:center">Plans your buyers see</h2><div class="grid3">
+<div class="card price"><h3>Starter</h3><div class="amount">$0</div><ul><li>3 channels</li><li>30 scheduled posts</li><li>Calendar + queue</li></ul></div>
+<div class="card price hot"><h3>Pro</h3><div class="amount">$9/mo</div><ul><li>10 channels</li><li>Unlimited posts</li><li>AI captions + recycling</li><li>RSS auto-posting</li></ul></div>
+<div class="card price"><h3>Agency</h3><div class="amount">$29/mo</div><ul><li>Unlimited channels</li><li>Client approval links</li><li>Analytics + webhooks</li></ul></div>
+</div>
+<p style="text-align:center" class="muted">PostForge itself is a one-time <b>$25</b> on Codester — by <a href="https://www.codester.com/kareemaly/">Karim Ali</a>. Requirements: PHP 8.0+, outbound HTTPS, a cron job. You connect your own network tokens.</p>
+</section>
+
+<footer><div class="wrap">© 2026 PostForge · by Karim Ali · <a href="https://www.codester.com/kareemaly/">Codester shop</a> · <a href="https://agencyclientos.dpdns.org/portfolio/">Portfolio</a></div></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const queue=[
+ {t:'🚀 We are live! Follow along for weekly tips…',when:'Tomorrow 09:00',ch:['Facebook','Instagram','X'],st:'queued'},
+ {t:'3 mistakes killing your reach (and the fix) 👇',when:'+2 days 11:00',ch:['Instagram','LinkedIn'],st:'queued'},
+ {t:'New on the blog: the content calendar playbook 📅',when:'+3 days 13:00',ch:['Facebook','LinkedIn','Telegram'],st:'queued'},
+ {t:'Customer spotlight ⭐ "We doubled our bookings…"',when:'+4 days 10:00',ch:['Facebook','Instagram'],st:'pending approval'},
+ {t:'Weekend offer: 20% off until Sunday 🎉',when:'+5 days 15:00',ch:['Facebook','Instagram','X','Telegram'],st:'pending approval'},
+ {t:'Evergreen tip: batch a week of content ♻️',when:'+6 days 09:30 · recycles 14d',ch:['X','LinkedIn'],st:'queued'}
+];
+function renderQueue(){
+ $('#queue').innerHTML=queue.map(q=>`<div style="border-top:1px solid var(--line);padding:12px 0">
+  <span class="badge">${q.st}</span> <span class="muted">🕐 ${q.when}</span>
+  <p style="margin:6px 0">${q.t}</p><span class="muted">${q.ch.join(' · ')}</span></div>`).join('');
+ $('#k-queued').textContent=queue.filter(q=>q.st==='queued').length;
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',4200);}
+function counters(){
+ const len=[...$('#content').value].length;
+ $('#counters').innerHTML=$$('.chan:checked').map(c=>{
+  const lim=+c.dataset.limit,over=len>lim;
+  return `<span class="counter${over?' over':''}">${c.value}: ${len} / ${lim}${over?' — too long!':''}</span>`;}).join('')
+  ||`<span class="counter">${len} characters</span>`;
+}
+$('#content').addEventListener('input',counters);
+$$('.chan').forEach(c=>c.addEventListener('change',counters));counters();
+$('#when').value=new Date(Date.now()+864e5).toISOString().slice(0,16);
+$('#composer').addEventListener('submit',e=>{e.preventDefault();
+ const ch=$$('.chan:checked').map(c=>c.value);
+ if(!ch.length)return toast('Pick at least one channel.');
+ queue.unshift({t:$('#content').value.slice(0,90)+'…',when:$('#when').value.replace('T',' '),ch,st:'queued'});
+ renderQueue();toast('✅ Post scheduled to '+ch.join(', ')+' (demo)');});
+$('#publish-now').addEventListener('click',()=>{
+ const ch=$$('.chan:checked').map(c=>c.value);
+ toast('✅ Published to '+ch.join(', ')+' (demo — the installed product posts via the real APIs)');});
+const hooks=t=>[`Stop scrolling. ${t} just changed the game. 👀`,`Nobody talks about this side of ${t}… until now.`,
+ `3 things I wish I knew before starting with ${t}:`,`POV: you finally figured out ${t} ✅`,
+ `The ${t} mistake that costs you every single week:`];
+const ctas={sales:'Tap the link in bio to get started today 👇',engagement:'Agree or disagree? Tell me in the comments 💬',
+ leads:'Comment "GUIDE" and I will send you the free checklist 📩',traffic:'Full breakdown on the blog — link in bio 🔗'};
+$('#ai-form').addEventListener('submit',e=>{e.preventDefault();
+ const topic=$('#topic').value.trim()||'your next launch',goal=$('#goal').value;
+ const tags='#'+topic.replace(/[^a-z0-9]/gi,'')+' #MarketingTips #SmallBusiness #ContentCreator';
+ $('#captions').innerHTML=hooks(topic).map(h=>{
+  const cap=h+'\n\nHere is what actually works, step by step — no fluff, just the playbook.\n\n'+ctas[goal]+'\n\n'+tags;
+  return `<div class="card"><p style="white-space:pre-line">${cap}</p><button class="btn sm use" data-t="${encodeURIComponent(cap)}">Use this</button></div>`;}).join('');
+ $$('.use').forEach(b=>b.addEventListener('click',()=>{$('#content').value=decodeURIComponent(b.dataset.t);counters();
+  window.scrollTo({top:$('#studio').offsetTop,behavior:'smooth'});}));});
+renderQueue();
+(function(){const now=new Date(),y=now.getFullYear(),m=now.getMonth();
+ const first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
+ const ev={};queue.forEach((q,i)=>{const d=Math.min(days,now.getDate()+i+1);(ev[d]=ev[d]||[]).push(q);});
+ let html='';for(let i=0;i<off;i++)html+='<div></div>';
+ for(let d=1;d<=days;d++){html+=`<div class="day${d===now.getDate()?' today':''}"><b>${d}</b>`+
+  (ev[d]||[]).map(q=>`<div class="evt ${q.st==='pending approval'?'pending':''}">${q.t.slice(0,26)}…</div>`).join('')+'</div>';}
+ $('#cal').innerHTML=html;})();
+(function(){const vals=[3,5,4,7,6,9,5,8,10,7,11,9,12,10],max=Math.max(...vals);
+ $('#bars').innerHTML=vals.map((v,i)=>`<div class="bar-col"><div class="bar-fill" style="height:${Math.max(6,v/max*140)}px" title="${v} delivered"></div><span>${i+1}</span></div>`).join('');})();
+</script></body></html>
