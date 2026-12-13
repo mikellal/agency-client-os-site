@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolNova — AI Tools Directory PHP Script by Karim Ali</title>
+<meta name="description" content="ToolNova is a complete AI tools directory PHP script: 144 tools in 12 categories, live search, compare, favorites, submissions with moderation, admin panel, bulk import, analytics, SEO and PWA. PHP 8, no database required.">
+<link rel="canonical" href="https://agencyclientos.dpdns.org/toolnova-demo/">
+<meta property="og:title" content="ToolNova — AI Tools Directory PHP Script">
+<meta property="og:description" content="Launch your own AI tools directory: 144 tools, 12 categories, search, compare, favorites, moderation, admin, import, analytics, SEO, PWA. PHP 8, no database.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agencyclientos.dpdns.org/toolnova-demo/">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#070b1a;color:#e8ecff;line-height:1.6}
+a{color:#8ab4ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;background:rgba(7,11,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1c2450;z-index:20}
+.navin{display:flex;align-items:center;gap:26px;padding:15px 0;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:#fff;letter-spacing:-.5px}
+.logo span{color:#7c5cff}
+.navin a{color:#c4cdf5;font-weight:600;font-size:15px}
+.navin .sp{flex:1}
+.btn{display:inline-block;background:linear-gradient(135deg,#7c5cff,#00c2ff);color:#fff!important;padding:11px 22px;border-radius:11px;font-weight:800;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:#141b3d;border:1px solid #2b3775}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+header{padding:74px 0 44px;text-align:center;background:radial-gradient(900px 420px at 50% -60px,#2a1e6e 0,transparent 65%),radial-gradient(700px 380px at 85% 0,#063a5e 0,transparent 60%)}
+.badge{display:inline-block;background:#171f4a;border:1px solid #33409a;color:#aebcff;padding:6px 15px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:20px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.08;letter-spacing:-1.5px;color:#fff}
+h1 .grad{background:linear-gradient(90deg,#9d7bff,#00c2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:760px;margin:20px auto 30px;font-size:19px;color:#b9c2ec}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.stat{background:#0e1430;border:1px solid #202a5e;border-radius:15px;padding:16px 26px;min-width:150px}
+.stat b{display:block;font-size:27px;color:#fff}
+.stat span{font-size:13px;color:#93a0d8;font-weight:600}
+section{padding:56px 0}
+h2{font-size:34px;letter-spacing:-.8px;color:#fff;margin-bottom:10px}
+.lead{color:#aab5e6;max-width:760px;margin-bottom:30px}
+.searchbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.searchbar input,.searchbar select{background:#0e1430;border:1px solid #2b3775;color:#fff;border-radius:12px;padding:13px 16px;font-size:16px}
+.searchbar input{flex:1;min-width:240px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.chip{background:#121a40;border:1px solid #2b3775;color:#c4cdf5;padding:7px 15px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px}
+.chip.on{background:linear-gradient(135deg,#7c5cff,#00c2ff);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
+.card{background:#0e1430;border:1px solid #202a5e;border-radius:17px;padding:22px;display:flex;flex-direction:column;gap:9px}
+.card:hover{border-color:#3d4ca8}
+.ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px;background:linear-gradient(135deg,#241a5e,#0a3a5e)}
+.card h3{color:#fff;font-size:19px}
+.cat{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#7fd4ff}
+.card p{color:#aab5e6;font-size:14.5px;flex:1}
+.meta{display:flex;justify-content:space-between;font-size:13.5px;color:#93a0d8;font-weight:700}
+.row{display:flex;gap:9px}
+.small{flex:1;padding:9px;border-radius:10px;border:1px solid #2b3775;background:#141b3d;color:#dbe2ff;font-weight:700;cursor:pointer;font-size:13.5px}
+.small.on{background:#7c5cff;color:#fff}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.feat{background:#0e1430;border:1px solid #202a5e;border-radius:17px;padding:24px}
+.feat .ic{margin-bottom:13px}
+.feat h3{color:#fff;margin-bottom:7px;font-size:18px}
+.feat p{color:#aab5e6;font-size:14.5px}
+.panel{background:linear-gradient(135deg,#150f3d,#0a2440);border:1px solid #2b3775;border-radius:22px;padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}
+@media(max-width:800px){.panel{grid-template-columns:1fr}}
+.price{font-size:56px;font-weight:900;color:#fff}
+.price small{font-size:16px;color:#93a0d8;font-weight:600}
+ul.tick{list-style:none;margin:14px 0 24px}
+ul.tick li{padding:5px 0 5px 30px;position:relative;color:#c4cdf5}
+ul.tick li:before{content:"✓";position:absolute;left:0;color:#2ee6a8;font-weight:900}
+table{width:100%;border-collapse:collapse;background:#0e1430;border-radius:15px;overflow:hidden}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid #202a5e;font-size:15px}
+th{color:#fff;background:#141b3d}
+td{color:#c4cdf5}
+.note{background:#121a40;border:1px dashed #3d4ca8;border-radius:13px;padding:15px 19px;color:#aebcff;font-size:14.5px;margin-top:22px}
+form.sub2{display:grid;gap:12px;max-width:620px}
+form.sub2 input,form.sub2 select,form.sub2 textarea{background:#0e1430;border:1px solid #2b3775;color:#fff;border-radius:12px;padding:13px 16px;font-size:15.5px;font-family:inherit}
+footer{border-top:1px solid #1c2450;padding:38px 0 48px;color:#93a0d8;font-size:14.5px}
+.fgrid{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}
+#cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#171f4a;border:1px solid #3d4ca8;border-radius:999px;padding:10px 12px 10px 22px;display:none;align-items:center;gap:14px;z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.5);font-weight:700}
+</style>
+</head>
+<body>
+<nav><div class="wrap navin">
+<a class="logo" href="#top">Tool<span>Nova</span></a>
+<a href="#tools">Tools</a><a href="#categories">Categories</a><a href="#features">Features</a><a href="#admin">Admin</a><a href="#submit">Submit a Tool</a><a href="#pricing">Pricing</a>
+<span class="sp"></span>
+<a href="https://www.codester.com/kareemaly/" target="_blank" rel="noopener">Author on Codester</a>
+<a class="btn" href="#pricing">Get ToolNova — $29</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+<span class="badge">✦ AI Tools Directory PHP Script · PHP 8 · No database required</span>
+<h1>Launch your own<br><span class="grad">AI tools directory</span></h1>
+<p class="sub">ToolNova ships with <b>144 AI tools in 12 categories</b>, instant search, side-by-side compare, favorites, public submissions with moderation, a full admin panel, bulk import, analytics, built-in SEO and PWA support — ready to run on any PHP 8 hosting.</p>
+<a class="btn" href="#tools">▶ Try the live demo</a> <a class="btn ghost" href="#features">See all features</a>
+<div class="stats">
+<div class="stat"><b>144</b><span>AI tools included</span></div>
+<div class="stat"><b>12</b><span>Categories</span></div>
+<div class="stat"><b>PHP 8</b><span>No database needed</span></div>
+<div class="stat"><b>$29</b><span>One-time price</span></div>
+</div>
+</div></header>
+
+<section id="tools"><div class="wrap">
+<h2>Explore the directory</h2>
+<p class="lead">This interactive preview uses sample listings. Search, filter by category or pricing, save favorites and compare tools — exactly like visitors do on a live ToolNova site. The full package includes all 144 tools.</p>
+<div class="searchbar">
+<input id="q" type="search" placeholder="🔍 Search AI tools… e.g. writing, video, logo" aria-label="Search tools">
+<select id="pr" aria-label="Pricing filter"><option value="">All pricing</option><option>Free</option><option>Freemium</option><option>Paid</option></select>
+<select id="so" aria-label="Sort"><option value="pop">Most popular</option><option value="rate">Highest rated</option><option value="az">Name A–Z</option></select>
+</div>
+<div class="chips" id="chips"></div>
+<p id="count" style="color:#93a0d8;font-weight:700;margin-bottom:16px"></p>
+<div class="grid" id="grid"></div>
+<div class="note">⭐ Favorites are saved in your browser. ⚖️ Tick <b>Compare</b> on two or more tools to see them side by side below.</div>
+<div id="cmpwrap" style="margin-top:26px;display:none"><h2 style="font-size:25px">Compare tools</h2><div style="overflow-x:auto"><table id="cmpt"></table></div></div>
+</div></section>
+
+<section id="categories" style="background:#090e24"><div class="wrap">
+<h2>12 categories, ready to go</h2>
+<p class="lead">Every category ships populated and SEO-optimized, with its own landing page, meta tags and clean URL.</p>
+<div class="feats" id="catgrid"></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<h2>Everything a directory needs</h2>
+<p class="lead">Built for site owners who want traffic, submissions and revenue — without database setup or monthly SaaS fees.</p>
+<div class="feats">
+<div class="feat"><div class="ic">🔍</div><h3>Instant search &amp; filters</h3><p>Live search across names, descriptions and tags, with category and pricing filters and flexible sorting.</p></div>
+<div class="feat"><div class="ic">⚖️</div><h3>Tool compare</h3><p>Visitors compare tools side by side — pricing, rating, category and key features — before clicking through.</p></div>
+<div class="feat"><div class="ic">⭐</div><h3>Favorites</h3><p>One-click favorites saved per visitor, so returning users pick up right where they left off.</p></div>
+<div class="feat"><div class="ic">📨</div><h3>Submit a tool</h3><p>Public submission form lets AI makers list their tools on your site — free growth for your directory.</p></div>
+<div class="feat"><div class="ic">🛡️</div><h3>Moderation queue</h3><p>Nothing goes live without your approval. Approve, edit or reject submissions from the admin panel.</p></div>
+<div class="feat"><div class="ic">📥</div><h3>Bulk import</h3><p>Import tools in bulk to grow from 144 listings to thousands in minutes, with duplicate protection.</p></div>
+<div class="feat"><div class="ic">📊</div><h3>Analytics</h3><p>See views, clicks, top tools and top categories so you know what your audience actually wants.</p></div>
+<div class="feat"><div class="ic">🚀</div><h3>SEO built in</h3><p>Clean URLs, meta and Open Graph tags, sitemap and structured data for every tool and category page.</p></div>
+<div class="feat"><div class="ic">📱</div><h3>PWA ready</h3><p>Installable progressive web app with offline-friendly caching — your directory on every home screen.</p></div>
+<div class="feat"><div class="ic">🗄️</div><h3>No database</h3><p>Flat-file storage on PHP 8. Upload, configure and launch on virtually any shared hosting.</p></div>
+<div class="feat"><div class="ic">🎨</div><h3>Modern responsive UI</h3><p>Fast, mobile-first design with dark theme that looks great on phones, tablets and desktops.</p></div>
+<div class="feat"><div class="ic">💰</div><h3>Monetization ready</h3><p>Featured listings, affiliate links and ad placements turn directory traffic into revenue.</p></div>
+</div>
+</div></section>
+
+<section id="admin" style="background:#090e24"><div class="wrap">
+<h2>Admin panel included</h2>
+<p class="lead">Manage the whole directory from one clean dashboard — no code edits for day-to-day work.</p>
+<div style="overflow-x:auto"><table>
+<tr><th>Module</th><th>What you can do</th></tr>
+<tr><td>🛠️ Tools manager</td><td>Add, edit, feature or remove listings with logos, links, pricing and tags</td></tr>
+<tr><td>🗂️ Categories</td><td>Create and reorder the 12+ categories with icons and SEO text</td></tr>
+<tr><td>📨 Submissions</td><td>Moderation queue: review, approve, edit or reject public submissions</td></tr>
+<tr><td>📥 Import</td><td>Bulk-import tools and categories in one pass</td></tr>
+<tr><td>📊 Analytics</td><td>Views, outbound clicks, top tools and category performance</td></tr>
+<tr><td>⚙️ Settings</td><td>Site name, logo, SEO defaults, social links and PWA options</td></tr>
+</table></div>
+</div></section>
+
+<section id="submit"><div class="wrap">
+<h2>Submit a tool (demo)</h2>
+<p class="lead">On a live ToolNova site this form sends the listing to the moderation queue. Try it — this preview confirms instantly and stores nothing.</p>
+<form class="sub2" id="subform">
+<input required placeholder="Tool name *" aria-label="Tool name">
+<input required type="url" placeholder="Website URL * (https://…)" aria-label="Website URL">
+<select aria-label="Category" id="subcat"></select>
+<select aria-label="Pricing"><option>Free</option><option>Freemium</option><option>Paid</option></select>
+<textarea rows="3" placeholder="Short description — what does the tool do?" aria-label="Description"></textarea>
+<button class="btn" type="submit">Submit for review</button>
+<p id="submsg" style="color:#2ee6a8;font-weight:700"></p>
+</form>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<div class="panel">
+<div>
+<h2>Get ToolNova today</h2>
+<p class="lead" style="margin-bottom:0">One payment, yours forever. Install on your own hosting and start building an AI directory asset you fully own.</p>
+<ul class="tick">
+<li>144 AI tools in 12 categories, ready to publish</li>
+<li>Search, compare, favorites &amp; submissions with moderation</li>
+<li>Admin panel, bulk import &amp; analytics</li>
+<li>SEO + PWA built in · PHP 8 · no database</li>
+<li>Documentation &amp; author support included</li>
+</ul>
+</div>
+<div style="text-align:center">
+<div class="price">$29 <small>one-time</small></div>
+<p style="color:#93a0d8;margin-bottom:20px">Regular license via Codester</p>
+<a class="btn" href="https://www.codester.com/kareemaly/" target="_blank" rel="noopener" style="font-size:17px;padding:15px 32px">Buy on Codester →</a>
+<p style="margin-top:16px;font-size:14px">by <a href="https://www.codester.com/kareemaly/" target="_blank" rel="noopener">Karim Ali (kareemaly)</a></p>
+</div>
+</div>
+<div class="note">Requirements: PHP 8.0+ hosting. No MySQL database, no Composer, no build step — upload and go.</div>
+</div></section>
+
+<footer><div class="wrap fgrid">
+<div><a class="logo" href="#top">Tool<span>Nova</span></a><p style="margin-top:10px">AI Tools Directory PHP Script<br>by Karim Ali</p></div>
+<div><b style="color:#fff">Product</b><br><a href="#tools">Live demo</a><br><a href="#features">Features</a><br><a href="#pricing">Pricing — $29</a><br><a href="#submit">Submit a tool</a></div>
+<div><b style="color:#fff">Author</b><br><a href="https://www.codester.com/kareemaly/" target="_blank" rel="noopener">Codester profile (kareemaly)</a><br><a href="https://agencyclientos.dpdns.org/portfolio/">Portfolio</a><br><a href="mailto:mikellaly1520@gmail.com">mikellaly1520@gmail.com</a></div>
+<div><b style="color:#fff">More demos</b><br><a href="https://agencyclientos.dpdns.org/">Agency Client OS</a><br><a href="https://agencyclientos.dpdns.org/arcade-demo/">ArcadeForge demo</a><br><a href="https://agencyclientos.dpdns.org/theme-demo/">Theme demo</a></div>
+</div><div class="wrap" style="margin-top:28px">© 2026 Karim Ali · ToolNova demo preview with sample listings. The full package includes 144 tools.</div></footer>
+
+<div id="cmpbar"><span id="cmpn"></span><a class="btn" href="#cmpwrap" style="padding:8px 18px">Compare now</a></div>
+
+<script>
+var CATS=[["Writing","✍️"],["Image","🖼️"],["Video","🎬"],["Audio","🎙️"],["Code","💻"],["Marketing","📣"],["SEO","🚀"],["Productivity","⚡"],["Chatbots","🤖"],["Design","🎨"],["Data","📊"],["Business","💼"]];
+var TOOLS=[
+["NovaWrite","Writing","AI copywriter for blogs, ads and emails with 40+ templates.","Freemium",4.8,9820],["QuillForge","Writing","Long-form article generator with tone control and outlines.","Paid",4.6,5410],
+["PixelMuse","Image","Text-to-image generation with styles, upscaling and inpainting.","Freemium",4.9,12340],["LogoNova","Image","Instant AI logos and brand kits for startups.","Freemium",4.5,6230],
+["ReelCraft","Video","Turn scripts into narrated videos with stock footage and captions.","Paid",4.7,8110],["ClipSmith","Video","Auto-clip long videos into viral shorts for social media.","Freemium",4.6,9045],
+["VoiceNova","Audio","Realistic text-to-speech in 30+ languages and voices.","Freemium",4.8,7330],["PodClean","Audio","AI audio cleanup, transcription and show-notes generator.","Free",4.4,3980],
+["CodePilot X","Code","AI pair programmer with autocomplete and code review.","Paid",4.9,15200],["BugHunter AI","Code","Find and fix bugs with AI explanations and patches.","Freemium",4.5,4870],
+["AdNova","Marketing","Generate ad creatives and copy for every channel.","Paid",4.6,6640],["SocialSpark","Marketing","Plan, write and schedule a month of social posts.","Freemium",4.4,5120],
+["RankNova","SEO","Keyword research, content briefs and rank tracking.","Paid",4.7,5980],["MetaForge","SEO","AI meta titles, descriptions and schema generator.","Free",4.3,3410],
+["TaskNova","Productivity","AI task manager that plans your day automatically.","Freemium",4.6,7025],["MeetNote AI","Productivity","Meeting summaries, action items and follow-up emails.","Paid",4.7,8460],
+["ChatNova","Chatbots","Build a support chatbot trained on your own docs.","Freemium",4.8,11030],["SalesBot AI","Chatbots","Qualify leads and book meetings around the clock.","Paid",4.5,4290],
+["DesignNova","Design","AI presentations, posters and social graphics in minutes.","Freemium",4.7,9875],["UIForge","Design","Generate UI mockups and design systems from text.","Paid",4.6,3760],
+["DataNova","Data","Ask questions of your spreadsheets in plain English.","Freemium",4.7,6890],["InsightAI","Data","Dashboards and forecasts generated from raw data.","Paid",4.5,3120],
+["BizNova","Business","Business plans, pitch decks and financial models.","Paid",4.6,5540],["InvoiceAI","Business","Smart invoicing with automatic payment reminders.","Free",4.4,2875]];
+var favs=JSON.parse(localStorage.getItem("tn_favs")||"[]"),cmp=[],cat="";
+var grid=document.getElementById("grid"),chips=document.getElementById("chips");
+function icon(c){for(var i=0;i<CATS.length;i++)if(CATS[i][0]==c)return CATS[i][1];return "✦"}
+function chip(label,val){var b=document.createElement("button");b.className="chip"+(cat===val?" on":"");b.textContent=label;b.onclick=function(){cat=val;render()};chips.appendChild(b)}
+function render(){
+ chips.innerHTML="";chip("All tools","");CATS.forEach(function(c){chip(c[1]+" "+c[0],c[0])});
+ var q=document.getElementById("q").value.toLowerCase(),pr=document.getElementById("pr").value,so=document.getElementById("so").value;
+ var list=TOOLS.filter(function(t){return(!cat||t[1]==cat)&&(!pr||t[3]==pr)&&(!q||(t[0]+" "+t[1]+" "+t[2]).toLowerCase().indexOf(q)>-1)});
+ list.sort(function(a,b){return so=="rate"?b[4]-a[4]:so=="az"?a[0].localeCompare(b[0]):b[5]-a[5]});
+ document.getElementById("count").textContent=list.length+" sample tools shown · 144 included in the full package";
+ grid.innerHTML=list.length?"":"<p style='color:#aab5e6'>No tools match your search. Try another keyword or category.</p>";
+ list.forEach(function(t){
+  var d=document.createElement("div");d.className="card";
+  d.innerHTML="<div class='ic'>"+icon(t[1])+"</div><span class='cat'>"+t[1]+"</span><h3>"+t[0]+"</h3><p>"+t[2]+"</p><div class='meta'><span>★ "+t[4].toFixed(1)+"</span><span>"+t[3]+"</span><span>"+t[5].toLocaleString()+" views</span></div>";
+  var r=document.createElement("div");r.className="row";
+  var f=document.createElement("button");f.className="small"+(favs.indexOf(t[0])>-1?" on":"");f.textContent=favs.indexOf(t[0])>-1?"★ Favorited":"☆ Favorite";
+  f.onclick=function(){var i=favs.indexOf(t[0]);i>-1?favs.splice(i,1):favs.push(t[0]);localStorage.setItem("tn_favs",JSON.stringify(favs));render()};
+  var c=document.createElement("button");c.className="small"+(cmp.indexOf(t[0])>-1?" on":"");c.textContent=cmp.indexOf(t[0])>-1?"✓ Comparing":"⚖ Compare";
+  c.onclick=function(){var i=cmp.indexOf(t[0]);i>-1?cmp.splice(i,1):cmp.push(t[0]);render()};
+  r.appendChild(f);r.appendChild(c);d.appendChild(r);grid.appendChild(d);
+ });
+ var bar=document.getElementById("cmpbar");
+ bar.style.display=cmp.length?"flex":"none";
+ document.getElementById("cmpn").textContent=cmp.length+" tool(s) selected";
+ var w=document.getElementById("cmpwrap");
+ if(cmp.length>1){w.style.display="block";
+  var sel=TOOLS.filter(function(t){return cmp.indexOf(t[0])>-1});
+  var h="<tr><th></th>"+sel.map(function(t){return "<th>"+icon(t[1])+" "+t[0]+"</th>"}).join("")+"</tr>";
+  [["Category",1],["Pricing",3],["Rating",4],["Views",5],["About",2]].forEach(function(row){
+   h+="<tr><td><b>"+row[0]+"</b></td>"+sel.map(function(t){return "<td>"+(row[1]==4?"★ "+t[4].toFixed(1):row[1]==5?t[5].toLocaleString():t[row[1]])+"</td>"}).join("")+"</tr>"});
+  document.getElementById("cmpt").innerHTML=h;
+ }else w.style.display="none";
+}
+["q","pr","so"].forEach(function(id){document.getElementById(id).addEventListener("input",render)});
+var cg=document.getElementById("catgrid"),sc=document.getElementById("subcat");
+CATS.forEach(function(c,i){
+ var d=document.createElement("div");d.className="feat";
+ d.innerHTML="<div class='ic'>"+c[1]+"</div><h3>"+c[0]+" AI Tools</h3><p>Curated "+c[0].toLowerCase()+" tools with ratings, pricing and compare — 12 listings in the full package.</p>";
+ d.style.cursor="pointer";d.onclick=function(){cat=c[0];render();document.getElementById("tools").scrollIntoView({behavior:"smooth"})};
+ cg.appendChild(d);
+ var o=document.createElement("option");o.textContent=c[0];sc.appendChild(o);
+});
+document.getElementById("subform").addEventListener("submit",function(e){e.preventDefault();document.getElementById("submsg").textContent="✅ Thanks! In the full ToolNova script this listing now enters the moderation queue for admin approval.";e.target.reset()});
+render();
+</script>
+</body>
+</html>
