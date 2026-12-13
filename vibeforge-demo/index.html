@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VibeForge — AI App Builder (PHP) | Live Demo</title>
+<meta name="description" content="Describe an app and VibeForge generates a working prototype with live preview and downloadable code. PHP 8, no database. By Karim Ali.">
+<style>
+:root{--bg:#0b0620;--panel:#171034;--panel2:#1f1547;--text:#f4f1ff;--muted:#a79fd1;--accent:#8b5cf6;--accent2:#22d3ee;--line:#2c2060}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#2a1660 0,transparent 60%),radial-gradient(800px 400px at 0 0,#0a2a3a 0,transparent 55%),var(--bg);color:var(--text)}
+main{max-width:1180px;margin:0 auto;padding:26px 20px 70px}
+.nav{max-width:1180px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.logo{font-size:22px;font-weight:800}.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-right:9px}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;margin-left:18px}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.hero{text-align:center;padding:48px 0 26px}
+.eyebrow{letter-spacing:.22em;font-size:12px;font-weight:800;color:var(--accent2)}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.05;margin:10px 0}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:18px;max-width:730px;margin:14px auto;line-height:1.6}
+.promptbox{max-width:840px;margin:26px auto;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:14px}
+textarea,select,input{width:100%;margin-top:7px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 14px;font-size:15px;font-family:inherit}
+.row{display:flex;gap:14px;align-items:end;flex-wrap:wrap}.row label{flex:1;min-width:170px;margin:0}
+.chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.chip{border:1px solid var(--line);background:rgba(23,16,52,.75);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--text)}
+.chip:hover{border-color:var(--accent)}
+.studio{display:none;grid-template-columns:1.7fr 1fr;gap:20px;align-items:start;margin:30px 0}
+.studio.on{display:grid}
+.preview{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
+.bar{display:flex;align-items:center;gap:7px;background:var(--panel2);padding:10px 14px}
+.bar span{width:11px;height:11px;border-radius:50%;background:#46357f}.bar span:first-child{background:#f87171}.bar span:nth-child(2){background:#fbbf24}.bar span:nth-child(3){background:#34d399}
+.bar em{color:var(--muted);font-size:13px;margin-left:8px;font-style:normal}
+iframe{width:100%;height:620px;border:0;display:block;background:#fff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.panel h3{margin:0 0 12px}
+.spec{list-style:none;padding:0;margin:0}.spec li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}.spec b{color:var(--text)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:26px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:left}
+.card h3{margin:0 0 9px}.card p{color:var(--muted);line-height:1.6;margin:0}
+button.card{cursor:pointer;color:var(--text);font-family:inherit}
+button.card:hover{border-color:var(--accent)}
+.ticon{font-size:26px;color:var(--accent2)}
+.price .amount{font-size:42px;font-weight:800;margin:8px 0}.price ul{color:var(--muted);line-height:2;padding-left:19px}
+.price.hot{border-color:var(--accent)}
+h2{font-size:32px;margin:44px 0 6px}
+.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--muted)}
+@media(max-width:900px){.studio{grid-template-columns:1fr}iframe{height:520px}}
+</style></head>
+<body>
+<header class="nav"><span class="logo"><span class="mark">V</span>VibeForge</span>
+<nav><a href="#studio">Studio</a><a href="#templates">Templates</a><a href="#features">Features</a><a href="#pricing">Pricing</a>
+<a href="https://www.codester.com/kareemaly/">Codester</a></nav></header>
+<main>
+<section class="hero" id="studio">
+<p class="eyebrow">AI APP BUILDER · PHP 8 · NO DATABASE</p>
+<h1>Describe it.<br><span class="grad">VibeForge builds it.</span></h1>
+<p class="sub">Type an idea and get a <b>working app prototype</b> — dashboard, data, search, add &amp; delete —
+with live preview and one-file HTML export. Try it right now, this demo really generates.</p>
+<form class="promptbox" id="gen">
+<label>Describe your app
+<textarea id="prompt" rows="3" required maxlength="500">A CRM for a small sales team with leads, deal stages, follow-up dates and revenue stats</textarea></label>
+<div class="row">
+<label>Theme <select id="theme">
+<option value="nebula">Nebula</option><option value="ocean">Ocean</option><option value="sunset">Sunset</option>
+<option value="forest">Forest</option><option value="royal">Royal</option><option value="candy">Candy</option>
+<option value="mono">Mono</option><option value="paper">Paper</option></select></label>
+<button class="btn" type="submit">✦ Generate app</button>
+<span class="muted">Live preview + downloadable code</span>
+</div></form>
+<div class="chips" id="examples"></div>
+</section>
+<section class="studio" id="result">
+<div class="preview"><div class="bar"><span></span><span></span><span></span><em id="file">app.html — live preview</em></div>
+<iframe id="frame" title="Generated app preview" sandbox="allow-scripts"></iframe></div>
+<aside>
+<div class="panel"><h3 id="appname">Your app</h3><div class="chips" id="features" style="justify-content:flex-start"></div>
+<p><button class="btn" id="download">⬇ Download app (.html)</button></p>
+<p><button class="btn ghost" id="downloadJson">Blueprint JSON</button></p>
+<p class="muted">The exported app runs anywhere — open it in a browser or host it. Data saves in the browser (localStorage).</p></div>
+<div class="panel"><h3>Blueprint</h3><ul class="spec" id="spec"></ul></div>
+<div class="panel"><h3>In the full product</h3><ul class="spec">
+<li><b>AI providers</b> OpenAI · Gemini · Claude · OpenRouter (your key)</li>
+<li><b>Refine</b> rename, repaint, add features — version history</li>
+<li><b>Share links</b> public link per app</li>
+<li><b>Credits</b> free / Pro / Team metering</li>
+<li><b>Admin</b> settings, payments, blog, stats</li></ul></div>
+</aside>
+</section>
+<h2 id="templates">12 starter templates</h2>
+<p class="muted">One click loads the prompt — then generate.</p>
+<div class="grid3" id="tpl"></div>
+<h2 id="features">Built to sell</h2>
+<div class="grid3">
+<div class="card"><h3>✦ Prompt → working app</h3><p>Not a mockup: generated apps really run — stats, tables, search, add/delete and local saving in one HTML file.</p></div>
+<div class="card"><h3>⬢ Bring your own AI</h3><p>Connect OpenAI, Gemini, Claude or OpenRouter for richer blueprints — or use the built-in engine free, no key needed.</p></div>
+<div class="card"><h3>▦ 8 themes, live preview</h3><p>Repaint any app instantly, share a public link, or download the code and host it anywhere.</p></div>
+<div class="card"><h3>✓ Version history</h3><p>Every refinement is a new saved version with a note. Ideas never get lost.</p></div>
+<div class="card"><h3>◎ SaaS-ready</h3><p>Credit metering, pricing page, Stripe/PayPal links, announcement bar, AdSense slot, SEO blog and PWA.</p></div>
+<div class="card"><h3>◈ PHP 8, no database</h3><p>Protected JSON store, one-minute installer, CSRF admin with hashed password. Runs on any shared hosting.</p></div>
+</div>
+<h2 id="pricing">Pricing</h2>
+<div class="grid3">
+<div class="card price"><h3>Free</h3><p class="amount">$0</p><ul><li>10 generation credits</li><li>Built-in smart engine</li><li>12 templates · 8 themes</li><li>HTML export</li></ul></div>
+<div class="card price hot"><h3>Pro</h3><p class="amount">$9<span class="muted">/mo</span></p><ul><li>200 credits / month</li><li>AI provider blueprints</li><li>Share links</li><li>Version history</li></ul></div>
+<div class="card price"><h3>Team</h3><p class="amount">$29<span class="muted">/mo</span></p><ul><li>1,000 credits / month</li><li>Everything in Pro</li><li>White-label exports</li></ul></div>
+</div>
+<p class="muted">VibeForge itself is a one-time <b>$29</b> on Codester by <b>Karim Ali</b>.
+Generated apps are honest front-end prototypes — connect your own backend when you are ready for production data.</p>
+<p><a class="btn" href="https://www.codester.com/kareemaly/">Get VibeForge on Codester — $29</a>
+<a class="btn ghost" href="https://agencyclientos.dpdns.org/portfolio/">More by Karim Ali</a></p>
+</main>
+<footer>VibeForge — AI App Builder PHP Script · by Karim Ali (kareemaly) · PHP 8 · No database</footer>
+<script>
+'use strict';
+var THEMES={nebula:{bg:'#0b0620',panel:'#171034',accent:'#8b5cf6',accent2:'#22d3ee',text:'#f4f1ff'},
+ocean:{bg:'#041e2e',panel:'#0a2f47',accent:'#0ea5e9',accent2:'#2dd4bf',text:'#ecfeff'},
+sunset:{bg:'#2a0a12',panel:'#3d1220',accent:'#f97316',accent2:'#ec4899',text:'#fff7ed'},
+forest:{bg:'#06180f',panel:'#0c2a1a',accent:'#22c55e',accent2:'#a3e635',text:'#f0fdf4'},
+royal:{bg:'#12082e',panel:'#1e1150',accent:'#6366f1',accent2:'#f59e0b',text:'#eef2ff'},
+candy:{bg:'#2b0a24',panel:'#411336',accent:'#ec4899',accent2:'#a78bfa',text:'#fdf2f8'},
+mono:{bg:'#0a0a0a',panel:'#171717',accent:'#fafafa',accent2:'#a3a3a3',text:'#fafafa'},
+paper:{bg:'#f6f1e7',panel:'#ffffff',accent:'#b45309',accent2:'#0f766e',text:'#1c1917'}};
+var TYPES=[
+{keys:['crm','lead','sales','client','deal','pipeline'],entity:'Lead',fields:['Name','Company','Stage','Value','Follow-up'],
+rows:[['Sara Nasser','Nile Studio','Qualified','4200','2026-12-15'],['Omar Adel','Atlas Gym','Proposal','6800','2026-12-16'],['Lina Moss','Bloom Cafe','New','1900','2026-12-17'],['Karim Samy','Delta Travel','Won','9500','2026-12-18']],
+features:['Pipeline stages','Follow-up reminders','Revenue totals','Search & filter']},
+{keys:['inventory','stock','warehouse'],entity:'Product',fields:['Product','SKU','Stock','Price','Supplier'],
+rows:[['Wireless Mouse','WM-101','48','25','TechHub'],['USB-C Cable','UC-220','12','9','CableCo'],['Laptop Stand','LS-310','30','39','ErgoLine'],['Keyboard','KB-410','7','59','KeyWorks']],
+features:['Low-stock alerts','SKU search','Stock value','Supplier list']},
+{keys:['booking','appointment','salon','clinic','reservation','schedule'],entity:'Appointment',fields:['Client','Service','Staff','Date','Status'],
+rows:[['Mona Ali','Haircut','Rana','2026-12-14 10:00','Confirmed'],['Youssef Kamal','Beard Trim','Hany','2026-12-14 11:30','Confirmed'],['Dina Farouk','Color','Rana','2026-12-14 13:00','Pending'],['Ali Hassan','Haircut','Hany','2026-12-15 09:00','Confirmed']],
+features:['Daily schedule','Staff columns','Status tracking','Client list']},
+{keys:['expense','budget','finance','spending','money'],entity:'Expense',fields:['Title','Category','Amount','Date','Note'],
+rows:[['Groceries','Food','86','2026-12-10','Weekly shop'],['Metro card','Transport','24','2026-12-11','Monthly'],['Design tools','Work','18','2026-12-12','Subscription'],['Coffee','Food','6','2026-12-12','With team']],
+features:['Category totals','Monthly budget','Spending summary','Quick add']},
+{keys:['habit','streak','goal','routine'],entity:'Habit',fields:['Habit','Streak','Target','Today','Progress'],
+rows:[['Morning run','12','5 / week','Done','80%'],['Read 20 pages','8','Daily','Done','65%'],['No sugar','4','Daily','Pending','40%'],['Meditate','15','Daily','Done','90%']],
+features:['Streak counter','Daily check-in','Weekly progress','Goal targets']},
+{keys:['task','todo','project','team','kanban'],entity:'Task',fields:['Task','Assignee','Priority','Due','Status'],
+rows:[['Design landing page','Sara','High','2026-12-15','In progress'],['Fix checkout bug','Omar','High','2026-12-14','Review'],['Write launch post','Lina','Medium','2026-12-18','To do'],['Update pricing','Karim','Low','2026-12-20','Done']],
+features:['Status columns','Priorities','Assignees','Due dates']},
+{keys:['shop','store','ecommerce','catalog','order'],entity:'Product',fields:['Product','Category','Price','Stock','Rating'],
+rows:[['Canvas Tote','Bags','29','40','4.8'],['Ceramic Mug','Kitchen','16','85','4.9'],['Desk Lamp','Home','54','22','4.7'],['Notebook Set','Paper','12','120','4.6']],
+features:['Product catalogue','Categories','Prices & stock','Ratings']},
+{keys:['support','ticket','helpdesk'],entity:'Ticket',fields:['Subject','Customer','Priority','Agent','Status'],
+rows:[['Cannot log in','Mona A.','High','Sara','Open'],['Invoice question','Omar K.','Low','Lina','Pending'],['App crashes on save','Dina F.','High','Omar','In progress'],['Feature request','Ali H.','Medium','Sara','Open']],
+features:['Ticket queue','Priorities','Agent assignment','Resolution status']}];
+var TEMPLATES=[
+['◈','CRM Pipeline','Business','A CRM for a small sales team with leads, deal stages, follow-up dates and revenue stats','nebula'],
+['▦','Inventory Tracker','Business','Inventory tracker for a retail shop with products, stock levels, low-stock alerts and suppliers','ocean'],
+['◷','Booking Manager','Services','Booking manager for a salon with appointments, services, staff and daily schedule','candy'],
+['◎','Expense Tracker','Finance','Personal expense tracker with categories, monthly budgets and spending summary','forest'],
+['✦','Habit Coach','Personal','Habit tracker with daily streaks, goals and weekly progress','sunset'],
+['✓','Task Board','Productivity','Task manager for a remote team with priorities, assignees, due dates and status columns','royal'],
+['⬢','Mini Shop','Commerce','Small online shop catalogue with products, prices, categories and order list','sunset'],
+['♨','Restaurant Orders','Services','Restaurant order board with menu items, tables, order status and daily totals','paper'],
+['▲','Fitness Log','Health','Fitness log with workouts, sets, reps, weight progress and weekly goals','forest'],
+['✎','Class Manager','Education','Class manager for a teacher with students, grades, attendance and assignments','ocean'],
+['⌂','Property Listings','Business','Real estate listings app with properties, prices, locations and viewing requests','mono'],
+['✉','Support Desk','Business','Customer support desk with tickets, priorities, agents and resolution status','nebula']];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function blueprint(prompt,theme){
+  var p=prompt.toLowerCase(),chosen=null;
+  for(var i=0;i<TYPES.length;i++){for(var j=0;j<TYPES[i].keys.length;j++){if(p.indexOf(TYPES[i].keys[j])>=0){chosen=TYPES[i];break}}if(chosen)break}
+  if(!chosen)chosen={entity:'Item',fields:['Title','Category','Status','Date','Note'],
+    rows:[['First item','General','Active','2026-12-14','Sample row'],['Second item','General','Pending','2026-12-15','Edit me'],['Third item','Priority','Active','2026-12-16','Sample row'],['Fourth item','Archive','Done','2026-12-17','Sample row']],
+    features:['Dashboard stats','Search & filter','Add / edit / delete','Local storage']};
+  var stop=['a','an','the','for','with','and','app','application','system','tool','that','my','our','small','simple','online'];
+  var words=p.replace(/[^a-z0-9 ]/g,' ').split(/\s+/),name=[];
+  for(var k=0;k<words.length&&name.length<3;k++){if(words[k]&&stop.indexOf(words[k])<0)name.push({crm:'CRM',ai:'AI',pos:'POS',hr:'HR',seo:'SEO'}[words[k]]||words[k][0].toUpperCase()+words[k].slice(1))}
+  return{name:name.join(' ')||'My App',tagline:'Generated from your prompt — edit, preview and export.',
+    entity:chosen.entity,fields:chosen.fields,rows:chosen.rows,features:chosen.features,
+    screens:['Dashboard',chosen.entity+'s','Add '+chosen.entity,'Reports','Settings'],theme:theme};
+}
+function generateCode(bp){
+  var t=THEMES[bp.theme]||THEMES.nebula;
+  var data=JSON.stringify({name:bp.name,entity:bp.entity,fields:bp.fields,rows:bp.rows,features:bp.features});
+  var screens=bp.screens.map(function(s,i){return '<a href="#" class="'+(i===0?'on':'')+'">'+esc(s)+'</a>'}).join('');
+  var feats=bp.features.map(function(f){return '<span class="chip">'+esc(f)+'</span>'}).join('');
+  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+  +'<title>'+esc(bp.name)+'</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:'+t.bg+';color:'+t.text+'}'
+  +'.wrap{display:grid;grid-template-columns:220px 1fr;min-height:100vh}aside{background:'+t.panel+';padding:22px}'
+  +'aside h1{font-size:20px;margin:0 0 4px}aside p{opacity:.7;font-size:13px}aside a{display:block;color:inherit;text-decoration:none;padding:10px 12px;border-radius:10px;margin:4px 0;opacity:.85}'
+  +'aside a.on{background:linear-gradient(90deg,'+t.accent+','+t.accent2+');color:#fff;opacity:1}main{padding:26px}'
+  +'.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}'
+  +'.card{background:'+t.panel+';border-radius:16px;padding:18px}.card b{font-size:26px;display:block}.card span{opacity:.7;font-size:13px}'
+  +'.chip{display:inline-block;border:1px solid '+t.accent+';border-radius:999px;padding:4px 10px;margin:2px;font-size:12px}'
+  +'table{width:100%;border-collapse:collapse;background:'+t.panel+';border-radius:16px;overflow:hidden}'
+  +'th,td{padding:12px 14px;text-align:left;font-size:14px}th{opacity:.65;font-size:12px;text-transform:uppercase;letter-spacing:.06em}'
+  +'input,button{padding:11px 14px;border-radius:10px;border:0;font-size:14px}input{background:'+t.panel+';color:inherit;min-width:200px}'
+  +'button{background:linear-gradient(90deg,'+t.accent+','+t.accent2+');color:#fff;cursor:pointer;font-weight:700}'
+  +'.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.del{background:transparent;color:#f87171;padding:4px 8px}'
+  +'@media(max-width:760px){.wrap{grid-template-columns:1fr}aside{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}'
+  +'</style></head><body><div class="wrap"><aside><h1>'+esc(bp.name)+'</h1><p>'+esc(bp.tagline)+'</p>'+screens+'</aside>'
+  +'<main><h2 id="title"></h2><div>'+feats+'</div><div class="cards" id="cards"></div>'
+  +'<div class="row"><input id="q" placeholder="Search..."><span id="form"></span><button id="add">Add</button></div>'
+  +'<table><thead id="head"></thead><tbody id="body"></tbody></table>'
+  +'<p style="opacity:.55;font-size:12px">Prototype generated by VibeForge. Data is saved in your browser (localStorage).</p></main></div>'
+  +'<script>var APP='+data+';var KEY="vf_"+APP.name.replace(/\\W+/g,"_");'
+  +'var rows;try{rows=JSON.parse(localStorage.getItem(KEY))||APP.rows}catch(e){rows=APP.rows}'
+  +'function save(){try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){}}'
+  +'function esc(s){return String(s).replace(/[&<>"\']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}[c]})}'
+  +'function render(){document.getElementById("title").textContent=APP.entity+"s";'
+  +'document.getElementById("cards").innerHTML="<div class=card><b>"+rows.length+"</b><span>Total "+esc(APP.entity)+"s</span></div>"'
+  +'+"<div class=card><b>"+APP.fields.length+"</b><span>Fields tracked</span></div>"'
+  +'+"<div class=card><b>"+APP.features.length+"</b><span>Features</span></div>";'
+  +'document.getElementById("head").innerHTML="<tr>"+APP.fields.map(function(f){return "<th>"+esc(f)+"</th>"}).join("")+"<th></th></tr>";'
+  +'var q=document.getElementById("q").value.toLowerCase();'
+  +'document.getElementById("body").innerHTML=rows.map(function(r,i){if(q&&r.join(" ").toLowerCase().indexOf(q)<0)return "";'
+  +'return "<tr>"+r.map(function(c){return "<td>"+esc(c)+"</td>"}).join("")+"<td><button class=del data-i="+i+">Delete</button></td></tr>"}).join("");'
+  +'document.querySelectorAll(".del").forEach(function(b){b.onclick=function(){rows.splice(+b.dataset.i,1);save();render()}})}'
+  +'document.getElementById("form").innerHTML=APP.fields.map(function(f){return "<input placeholder=\\""+esc(f)+"\\" data-f>"}).join(" ");'
+  +'document.getElementById("add").onclick=function(){var v=[].map.call(document.querySelectorAll("[data-f]"),function(i){return i.value||"—"});'
+  +'rows.unshift(v);save();render();document.querySelectorAll("[data-f]").forEach(function(i){i.value=""})};'
+  +'document.getElementById("q").oninput=render;render();<\/script></body></html>';
+}
+var current=null,currentCode='';
+function generate(){
+  var prompt=document.getElementById('prompt').value.trim();
+  if(prompt.length<8){alert('Describe your app in a few more words.');return}
+  current=blueprint(prompt,document.getElementById('theme').value);
+  currentCode=generateCode(current);
+  document.getElementById('frame').srcdoc=currentCode;
+  document.getElementById('appname').textContent=current.name;
+  document.getElementById('file').textContent=current.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html — live preview';
+  document.getElementById('features').innerHTML=current.features.map(function(f){return '<span class="chip">'+esc(f)+'</span>'}).join('');
+  document.getElementById('spec').innerHTML='<li><b>Entity</b> '+esc(current.entity)+'</li>'
+    +'<li><b>Fields</b> '+esc(current.fields.join(', '))+'</li>'
+    +'<li><b>Screens</b> '+esc(current.screens.join(', '))+'</li>'
+    +'<li><b>Sample rows</b> '+current.rows.length+'</li>'
+    +'<li><b>Theme</b> '+esc(current.theme)+'</li>';
+  document.getElementById('result').classList.add('on');
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('gen').addEventListener('submit',function(e){e.preventDefault();generate()});
+function download(name,content,type){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+document.getElementById('download').addEventListener('click',function(){
+  if(current)download(current.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html',currentCode,'text/html');
+});
+document.getElementById('downloadJson').addEventListener('click',function(){
+  if(current)download('blueprint.json',JSON.stringify(current,null,2),'application/json');
+});
+var tpl=document.getElementById('tpl'),ex=document.getElementById('examples');
+TEMPLATES.forEach(function(t,i){
+  var b=document.createElement('button');b.className='card';b.type='button';
+  b.innerHTML='<span class="ticon">'+t[0]+'</span><h3>'+esc(t[1])+'</h3><p>'+esc(t[3])+'</p><p class="muted">'+esc(t[2])+'</p>';
+  b.addEventListener('click',function(){
+    document.getElementById('prompt').value=t[3];
+    document.getElementById('theme').value=t[4];
+    generate();
+  });
+  tpl.appendChild(b);
+  if(i<6){var c=document.createElement('button');c.className='chip';c.type='button';c.textContent=t[0]+' '+t[1];
+    c.addEventListener('click',function(){document.getElementById('prompt').value=t[3];document.getElementById('theme').value=t[4];generate()});
+    ex.appendChild(c);}
+});
+</script>
+</body></html>
