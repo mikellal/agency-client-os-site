@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QueryForge — Search Engine PHP Script · Live Demo</title>
+<meta name="description" content="QueryForge live demo: instant suggestions, smart ranking, sponsored results and image search over a 60-page sample index.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#070b1a;color:#e8ecff;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 15% -10%,rgba(56,189,248,.28),transparent 60%),radial-gradient(800px 500px at 90% 0,rgba(167,139,250,.30),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(245,158,11,.14),transparent 60%);pointer-events:none;z-index:-1}
+a{color:#7dd3fc;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(7,11,26,.75);border-bottom:1px solid rgba(255,255,255,.08);z-index:50}
+.nav{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:#fff;letter-spacing:-.5px}
+.logo .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#38bdf8,#a78bfa 60%,#f59e0b);display:grid;place-items:center;font-size:19px;color:#0b1023}
+.logo em{font-style:normal;background:linear-gradient(90deg,#38bdf8,#a78bfa,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:#c7cdf5;font-weight:600;font-size:15px}
+.btn{display:inline-block;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#081026!important;font-weight:800;padding:11px 20px;border-radius:999px;border:0;cursor:pointer;font-size:15px}
+.btn:hover{filter:brightness(1.1);text-decoration:none}
+.btn.ghost{background:rgba(255,255,255,.07);color:#e8ecff!important;border:1px solid rgba(255,255,255,.16)}
+.btn.amber{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+.hero{text-align:center;padding:74px 0 34px}
+.hero h1{font-size:clamp(42px,7vw,76px);margin:0 0 8px;letter-spacing:-2px;line-height:1.02}
+.hero h1 span{background:linear-gradient(90deg,#38bdf8,#a78bfa,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#aab3e0;font-size:19px;margin:0 auto 30px;max-width:640px}
+.searchbox{position:relative;max-width:760px;margin:0 auto}
+.searchrow{display:flex;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.searchrow input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:10px 18px;min-width:0}
+.searchrow input::placeholder{color:#8b93c4}
+.suggest{position:absolute;left:8px;right:8px;top:calc(100% + 8px);background:#101736;border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.55);display:none;z-index:60}
+.suggest.open{display:block}
+.suggest button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;color:#e8ecff;padding:12px 18px;font-size:16px;cursor:pointer;text-align:left}
+.suggest button:hover,.suggest button.active{background:rgba(56,189,248,.14)}
+.suggest .tag{margin-left:auto;font-size:11px;color:#fbbf24;font-weight:800;letter-spacing:.6px}
+.chips{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:22px auto 0;max-width:820px}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#dbe1ff;padding:8px 15px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+.chip:hover{border-color:#38bdf8;color:#fff}
+.chip b{color:#fbbf24}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:38px 0 8px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 26px;min-width:150px}
+.stat b{font-size:28px;display:block}.stat span{color:#98a2d8;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+section{padding:44px 0}
+h2.sec{font-size:32px;letter-spacing:-1px;margin:0 0 6px}
+p.sub{color:#aab3e0;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px}
+.card h3{margin:10px 0 6px;font-size:18px}.card p{color:#aab3e0;margin:0;font-size:14.5px;line-height:1.55}
+.card .ico{font-size:28px}
+.results-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#c7cdf5;font-weight:700;font-size:14px;background:rgba(255,255,255,.04);cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#38bdf8,#818cf8);color:#081026;border-color:transparent}
+.meta-line{color:#8b93c4;font-size:14px}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start;padding-bottom:60px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.result{padding:20px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.result .site{display:flex;align-items:center;gap:10px;color:#c7cdf5;font-size:14px}
+.fav{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:#0b1023;flex:none}
+.result h3{margin:7px 0 4px;font-size:21px;font-weight:700}
+.result h3 a{color:#93c5fd}
+.result p{margin:0;color:#b9c1ea;line-height:1.6;font-size:15.5px}
+.result p b,.result h3 b{color:#fbbf24}
+.result .url{color:#6ee7a8;font-size:13.5px}
+.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.7px;padding:3px 9px;border-radius:999px;background:rgba(251,191,36,.16);color:#fbbf24;border:1px solid rgba(251,191,36,.45);vertical-align:middle}
+.badge.cat{background:rgba(56,189,248,.13);color:#7dd3fc;border-color:rgba(56,189,248,.4)}
+.sponsored{background:linear-gradient(135deg,rgba(251,191,36,.10),rgba(167,139,250,.08));border:1px solid rgba(251,191,36,.35);border-radius:20px;padding:6px 22px;margin:16px 0}
+.side .card{margin-bottom:16px}
+.side h4{margin:0 0 12px;font-size:15px;letter-spacing:.4px;text-transform:uppercase;color:#98a2d8}
+.side a.row{display:flex;justify-content:space-between;padding:7px 0;color:#dbe1ff;font-size:15px}
+.side a.row span{color:#8b93c4;font-size:13px}
+.didyou{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:14px 18px;margin:16px 0;font-size:16px}
+.imggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:18px}
+.imgcard{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.imgcard .thumb{height:130px;display:grid;place-items:center;font-size:44px;font-weight:900;color:rgba(255,255,255,.92)}
+.imgcard .cap{padding:12px 14px;font-size:13.5px;color:#c7cdf5}
+form.panel{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:22px;padding:26px;max-width:640px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:#c7cdf5}
+input[type=text],input[type=url],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;color:#fff;padding:12px 14px;font-size:15px;outline:0}
+select option{color:#111}
+textarea{min-height:90px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.09);text-align:left;vertical-align:top}
+th{color:#98a2d8;text-transform:uppercase;font-size:12px;letter-spacing:.6px}
+.notice{background:rgba(110,231,168,.12);border:1px solid rgba(110,231,168,.4);color:#bbf7d0;border-radius:14px;padding:13px 17px;margin:16px 0}
+.warn{background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.45);color:#fecdd3}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.price{font-size:44px;font-weight:900}.price small{font-size:15px;color:#98a2d8;font-weight:700}
+footer{border-top:1px solid rgba(255,255,255,.09);padding:34px 0;color:#8b93c4;font-size:14.5px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.kbd{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:12.5px;font-family:inherit}
+.adslot{border:1px dashed rgba(255,255,255,.2);border-radius:16px;padding:18px;text-align:center;color:#8b93c4;font-size:13px;margin:16px 0}
+.pager{display:flex;gap:8px;margin:24px 0;flex-wrap:wrap}
+
+</style></head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="logo" href="#"><span class="mark">⌕</span><span>Query<em>Forge</em></span></a>
+<nav><a href="#search">Search</a><a href="#features">Features</a><a href="#admin">Admin</a><a href="#pricing">Advertise</a>
+<a href="https://www.codester.com/kareemaly/">Codester shop</a></nav></div></header>
+<main class="wrap">
+<section class="hero" id="search">
+<h1>Search, <span>forged</span> for you.</h1>
+<p>Live demo of the exact search experience — try <b>php crawler</b>, a typo like <b>recipies</b>, or press <span class="kbd">/</span> to focus.</p>
+<form class="searchbox" id="searchForm" role="search"><div class="searchrow">
+<input id="q" placeholder="Search the web…" autocomplete="off" aria-label="Search">
+<button class="btn" type="submit">Search</button></div><div class="suggest" id="suggest"></div></form>
+<div class="chips" id="trending"></div>
+<div class="stats">
+<div class="stat"><b id="statPages">60</b><span>Pages indexed</span></div>
+<div class="stat"><b id="statCats">14</b><span>Categories</span></div>
+<div class="stat"><b>&lt;0.1s</b><span>Instant results</span></div>
+<div class="stat"><b>$31</b><span>On Codester</span></div></div>
+</section>
+<section id="resultsWrap" style="padding-top:10px">
+<div class="results-head"><div class="tabs" id="tabs">
+<button class="tab on" data-tab="all">All</button>
+<button class="tab" data-tab="images">Images</button>
+<button class="tab" data-tab="newest">Newest</button></div>
+<span class="meta-line" id="metaLine"></span></div>
+<div id="didYou"></div>
+<div class="layout"><div id="results"></div>
+<aside class="side">
+<div class="card"><h4>Categories</h4><div id="catList"></div></div>
+<div class="card"><h4>Trending searches</h4><div id="trendList"></div></div>
+<div class="card"><h4>Advertise here</h4><p style="color:#aab3e0">Own the top spot for your keyword from $49/month.</p>
+<a class="btn amber" href="#pricing">Book a slot</a></div>
+</aside></div>
+</section>
+<section id="features"><h2 class="sec">Why run your own search engine?</h2>
+<p class="sub">Own the index, own the revenue. Everything below is in the delivered PHP script.</p>
+<div class="grid" id="featureGrid"></div></section>
+<section id="admin"><h2 class="sec">Admin command center</h2>
+<p class="sub">Crawl sites, moderate submissions, sell sponsored slots and read search analytics — no database, one-minute installer.</p>
+<div class="card"><table>
+<tr><th>Module</th><th>What it does</th></tr>
+<tr><td>🕷️ Crawler</td><td>Seed URL → polite BFS crawl, robots.txt respected, titles/headings/body extracted and indexed</td></tr>
+<tr><td>📊 Analytics</td><td>Top queries, zero-result searches, click counts per result</td></tr>
+<tr><td>📥 Submissions</td><td>Public submit-a-site form with moderation queue and duplicate protection</td></tr>
+<tr><td>💰 Sponsored</td><td>Keyword slots pinned first with a gold badge, Stripe/PayPal checkout links</td></tr>
+<tr><td>⚙️ Monetization</td><td>AdSense top/sidebar slots, ads.txt manager, announcement bar</td></tr>
+<tr><td>✍️ Blog</td><td>SEO guides with clean URLs, sitemap.xml and robots.txt generated automatically</td></tr>
+</table></div></section>
+<section id="pricing"><h2 class="sec">Own the top result</h2>
+<p class="sub">Sponsored placements are clearly labeled and pinned above organic results.</p>
+<div class="price-grid">
+<div class="card"><h3>Sponsored keyword</h3><div class="price">$49<small>/month</small></div>
+<p>Pinned first for one keyword, gold Sponsored badge, click tracking included.</p></div>
+<div class="card"><h3>Free listing</h3><div class="price">$0</div>
+<p>Submit a site for crawling and organic indexing.</p>
+<form id="submitForm"><label>Website URL</label><input type="url" required placeholder="https://example.com">
+<p><button class="btn ghost" type="submit">Submit for review</button></p><p class="meta-line" id="submitMsg"></p></form></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 QueryForge · by Karim Ali · PHP 8 · No database · TF-IDF ranking · JSON API · PWA</span>
+<span><a href="https://www.codester.com/kareemaly/">Codester shop</a> · <a href="https://agencyclientos.dpdns.org/portfolio/">Portfolio</a></span></div></footer>
+<script>
+window.QF_DATA={"pages": [{"id": 1, "url": "https://ranklab.example/how-search-engines-rank-pages-a-complete-guide", "title": "How Search Engines Rank Pages: A Complete Guide", "description": "Learn how crawlers discover pages, build an inverted index and rank results with relevance signals, links and freshness.", "body": "Learn how crawlers discover pages, build an inverted index and rank results with relevance signals, links and freshness. crawler indexing ranking relevance tf idf links freshness query intent serp How Search Engines Rank Pages: A Complete Guide", "site": "ranklab.example", "category": "SEO", "date": "2026-12-12", "hue": 0, "clicks": 820, "sample": true}, {"id": 2, "url": "https://devnotes.example/inverted-index-explained-with-examples", "title": "Inverted Index Explained with Examples", "description": "An inverted index maps every term to the documents containing it. Build one in PHP with tokenization, stopwords and stemming.", "body": "An inverted index maps every term to the documents containing it. Build one in PHP with tokenization, stopwords and stemming. inverted index tokenization stemming stopwords php data structure search Inverted Index Explained with Examples", "site": "devnotes.example", "category": "Programming", "date": "2026-12-05", "hue": 47, "clicks": 807, "sample": true}, {"id": 3, "url": "https://phpweekly.example/php-8-performance-tips-for-production-sites", "title": "PHP 8 Performance Tips for Production Sites", "description": "OPcache, preloading, typed properties and JIT: practical PHP 8 tuning that cuts response times on shared hosting.", "body": "OPcache, preloading, typed properties and JIT: practical PHP 8 tuning that cuts response times on shared hosting. php performance opcache jit hosting speed optimization PHP 8 Performance Tips for Production Sites", "site": "phpweekly.example", "category": "Programming", "date": "2026-11-28", "hue": 94, "clicks": 794, "sample": true}, {"id": 4, "url": "https://devnotes.example/build-a-web-crawler-in-php-step-by-step", "title": "Build a Web Crawler in PHP Step by Step", "description": "Fetch pages politely, respect robots.txt, extract titles and links, and store a searchable index without a database.", "body": "Fetch pages politely, respect robots.txt, extract titles and links, and store a searchable index without a database. crawler php robots scraping fetch extract links index Build a Web Crawler in PHP Step by Step", "site": "devnotes.example", "category": "Programming", "date": "2026-11-21", "hue": 141, "clicks": 781, "sample": true}, {"id": 5, "url": "https://ranklab.example/tf-idf-ranking-the-math-behind-search-results", "title": "TF-IDF Ranking: The Math Behind Search Results", "description": "Term frequency and inverse document frequency explained with worked examples you can implement in any language.", "body": "Term frequency and inverse document frequency explained with worked examples you can implement in any language. tfidf ranking math relevance scoring search algorithm TF-IDF Ranking: The Math Behind Search Results", "site": "ranklab.example", "category": "SEO", "date": "2026-11-14", "hue": 188, "clicks": 768, "sample": true}, {"id": 6, "url": "https://uipatterns.example/autocomplete-and-instant-suggestions-ux-patterns", "title": "Autocomplete and Instant Suggestions UX Patterns", "description": "Design search suggestions that feel instant: debouncing, keyboard navigation, highlighting and trending queries.", "body": "Design search suggestions that feel instant: debouncing, keyboard navigation, highlighting and trending queries. autocomplete suggestions ux search box keyboard trending Autocomplete and Instant Suggestions UX Patterns", "site": "uipatterns.example", "category": "Design", "date": "2026-11-07", "hue": 235, "clicks": 755, "sample": true}, {"id": 7, "url": "https://devnotes.example/did-you-mean-spell-correction-with-edit-distance", "title": "Did You Mean: Spell Correction with Edit Distance", "description": "Use Levenshtein distance against your index dictionary to offer friendly spell correction for typos.", "body": "Use Levenshtein distance against your index dictionary to offer friendly spell correction for typos. spell correction levenshtein did you mean typo dictionary Did You Mean: Spell Correction with Edit Distance", "site": "devnotes.example", "category": "Programming", "date": "2026-10-31", "hue": 282, "clicks": 742, "sample": true}, {"id": 8, "url": "https://ranklab.example/keyword-research-for-small-websites", "title": "Keyword Research for Small Websites", "description": "Find low-competition keywords with real search demand, map them to pages and track rankings over time.", "body": "Find low-competition keywords with real search demand, map them to pages and track rankings over time. keyword research seo traffic competition search demand Keyword Research for Small Websites", "site": "ranklab.example", "category": "SEO", "date": "2026-10-24", "hue": 329, "clicks": 729, "sample": true}, {"id": 9, "url": "https://seocheck.example/sitemaps-and-robots-txt-the-practical-handbook", "title": "Sitemaps and Robots.txt: The Practical Handbook", "description": "Generate XML sitemaps, write robots rules and help crawlers find your important pages faster.", "body": "Generate XML sitemaps, write robots rules and help crawlers find your important pages faster. sitemap robots xml crawler indexing seo Sitemaps and Robots.txt: The Practical Handbook", "site": "seocheck.example", "category": "SEO", "date": "2026-10-17", "hue": 16, "clicks": 716, "sample": true}, {"id": 10, "url": "https://monetize.example/adsense-placement-that-does-not-hurt-ux", "title": "AdSense Placement That Does Not Hurt UX", "description": "Place ads above results, in-feed and in the sidebar while keeping pages fast and users happy.", "body": "Place ads above results, in-feed and in the sidebar while keeping pages fast and users happy. adsense ads monetization placement revenue ctr AdSense Placement That Does Not Hurt UX", "site": "monetize.example", "category": "Business", "date": "2026-10-10", "hue": 63, "clicks": 703, "sample": true}, {"id": 11, "url": "https://monetize.example/sell-sponsored-search-results-ethically", "title": "Sell Sponsored Search Results Ethically", "description": "Label sponsored results clearly, price keyword slots and take payment with Stripe or PayPal links.", "body": "Label sponsored results clearly, price keyword slots and take payment with Stripe or PayPal links. sponsored results advertising stripe paypal revenue Sell Sponsored Search Results Ethically", "site": "monetize.example", "category": "Business", "date": "2026-10-03", "hue": 110, "clicks": 690, "sample": true}, {"id": 12, "url": "https://webcraft.example/pwa-basics-manifest-service-worker-offline", "title": "PWA Basics: Manifest, Service Worker, Offline", "description": "Turn any website into an installable progressive web app with a manifest and a caching service worker.", "body": "Turn any website into an installable progressive web app with a manifest and a caching service worker. pwa manifest service worker offline installable PWA Basics: Manifest, Service Worker, Offline", "site": "webcraft.example", "category": "Programming", "date": "2026-09-26", "hue": 157, "clicks": 677, "sample": true}, {"id": 13, "url": "https://uipatterns.example/css-grid-layouts-for-search-results-pages", "title": "CSS Grid Layouts for Search Results Pages", "description": "Two-column results with a knowledge sidebar, sticky filters and responsive cards using modern CSS grid.", "body": "Two-column results with a knowledge sidebar, sticky filters and responsive cards using modern CSS grid. css grid layout responsive design results page CSS Grid Layouts for Search Results Pages", "site": "uipatterns.example", "category": "Design", "date": "2026-09-19", "hue": 204, "clicks": 664, "sample": true}, {"id": 14, "url": "https://uipatterns.example/dark-mode-design-systems-that-scale", "title": "Dark Mode Design Systems That Scale", "description": "Color tokens, contrast ratios and glassmorphism surfaces for a polished dark interface.", "body": "Color tokens, contrast ratios and glassmorphism surfaces for a polished dark interface. dark mode design tokens contrast glass ui Dark Mode Design Systems That Scale", "site": "uipatterns.example", "category": "Design", "date": "2026-09-12", "hue": 251, "clicks": 651, "sample": true}, {"id": 15, "url": "https://webcraft.example/javascript-debounce-and-throttle-explained", "title": "JavaScript Debounce and Throttle Explained", "description": "Control how often functions run during typing and scrolling with debounce and throttle helpers.", "body": "Control how often functions run during typing and scrolling with debounce and throttle helpers. javascript debounce throttle typing events performance JavaScript Debounce and Throttle Explained", "site": "webcraft.example", "category": "Programming", "date": "2026-09-05", "hue": 298, "clicks": 638, "sample": true}, {"id": 16, "url": "https://devnotes.example/json-as-a-database-when-it-works", "title": "JSON as a Database: When It Works", "description": "Flat-file JSON stores with locking and atomic writes can power small apps without MySQL.", "body": "Flat-file JSON stores with locking and atomic writes can power small apps without MySQL. json database flat file storage php locking JSON as a Database: When It Works", "site": "devnotes.example", "category": "Programming", "date": "2026-08-29", "hue": 345, "clicks": 625, "sample": true}, {"id": 17, "url": "https://securephp.example/csrf-protection-in-php-forms", "title": "CSRF Protection in PHP Forms", "description": "Generate tokens, verify them on every POST and stop cross-site request forgery attacks.", "body": "Generate tokens, verify them on every POST and stop cross-site request forgery attacks. csrf security php forms token protection CSRF Protection in PHP Forms", "site": "securephp.example", "category": "Security", "date": "2026-08-22", "hue": 32, "clicks": 612, "sample": true}, {"id": 18, "url": "https://securephp.example/password-hashing-with-password-hash-in-php", "title": "Password Hashing with password_hash in PHP", "description": "Store admin passwords safely with bcrypt, verify logins and regenerate session ids.", "body": "Store admin passwords safely with bcrypt, verify logins and regenerate session ids. password hash bcrypt login security php session Password Hashing with password_hash in PHP", "site": "securephp.example", "category": "Security", "date": "2026-08-15", "hue": 79, "clicks": 599, "sample": true}, {"id": 19, "url": "https://securephp.example/rate-limiting-bots-and-scrapers-politely", "title": "Rate Limiting Bots and Scrapers Politely", "description": "Cooldowns, user-agent checks and robots rules that keep abusive crawlers under control.", "body": "Cooldowns, user-agent checks and robots rules that keep abusive crawlers under control. rate limit bots scraper robots abuse protection Rate Limiting Bots and Scrapers Politely", "site": "securephp.example", "category": "Security", "date": "2026-08-08", "hue": 126, "clicks": 586, "sample": true}, {"id": 20, "url": "https://seocheck.example/open-graph-tags-for-better-sharing", "title": "Open Graph Tags for Better Sharing", "description": "Title, description and image meta tags that make shared links look professional everywhere.", "body": "Title, description and image meta tags that make shared links look professional everywhere. open graph meta tags sharing social seo Open Graph Tags for Better Sharing", "site": "seocheck.example", "category": "SEO", "date": "2026-08-01", "hue": 173, "clicks": 573, "sample": true}, {"id": 21, "url": "https://seocheck.example/structured-data-and-schema-markup-guide", "title": "Structured Data and Schema Markup Guide", "description": "Add WebSite and SearchAction schema so search engines understand your site search.", "body": "Add WebSite and SearchAction schema so search engines understand your site search. schema structured data json ld searchaction seo Structured Data and Schema Markup Guide", "site": "seocheck.example", "category": "SEO", "date": "2026-07-25", "hue": 220, "clicks": 560, "sample": true}, {"id": 22, "url": "https://ranklab.example/image-search-indexing-alt-text-and-captions", "title": "Image Search: Indexing Alt Text and Captions", "description": "Extract images, alt attributes and surrounding captions to power a visual search tab.", "body": "Extract images, alt attributes and surrounding captions to power a visual search tab. image search alt text captions indexing visual Image Search: Indexing Alt Text and Captions", "site": "ranklab.example", "category": "SEO", "date": "2026-07-18", "hue": 267, "clicks": 547, "sample": true}, {"id": 23, "url": "https://monetize.example/trending-searches-surfacing-popular-queries", "title": "Trending Searches: Surfacing Popular Queries", "description": "Log queries, count zero-result searches and turn demand data into new content and products.", "body": "Log queries, count zero-result searches and turn demand data into new content and products. trending popular queries analytics zero results Trending Searches: Surfacing Popular Queries", "site": "monetize.example", "category": "Business", "date": "2026-07-11", "hue": 314, "clicks": 534, "sample": true}, {"id": 24, "url": "https://monetize.example/search-analytics-dashboards-that-matter", "title": "Search Analytics Dashboards That Matter", "description": "Top queries, click-through rate and zero-result reports for a small search engine owner.", "body": "Top queries, click-through rate and zero-result reports for a small search engine owner. analytics dashboard queries ctr reports search Search Analytics Dashboards That Matter", "site": "monetize.example", "category": "Business", "date": "2026-07-04", "hue": 1, "clicks": 521, "sample": true}, {"id": 25, "url": "https://ranklab.example/vertical-search-engines-niche-wins", "title": "Vertical Search Engines: Niche Wins", "description": "Why focused search engines for recipes, jobs or docs beat general engines in their niche.", "body": "Why focused search engines for recipes, jobs or docs beat general engines in their niche. vertical search niche directory specialized engine Vertical Search Engines: Niche Wins", "site": "ranklab.example", "category": "Business", "date": "2026-06-27", "hue": 48, "clicks": 508, "sample": true}, {"id": 26, "url": "https://foodlab.example/recipe-finder-ideas-and-features", "title": "Recipe Finder Ideas and Features", "description": "Ingredient filters, cooking time and diet tags: building a recipe finder people bookmark.", "body": "Ingredient filters, cooking time and diet tags: building a recipe finder people bookmark. recipes cooking ingredients food search filters Recipe Finder Ideas and Features", "site": "foodlab.example", "category": "Food", "date": "2026-06-20", "hue": 95, "clicks": 495, "sample": true}, {"id": 27, "url": "https://careerhub.example/job-board-search-with-salary-filters", "title": "Job Board Search with Salary Filters", "description": "Location, remote and salary-range filters plus saved searches and email alerts.", "body": "Location, remote and salary-range filters plus saved searches and email alerts. jobs careers salary remote filters alerts Job Board Search with Salary Filters", "site": "careerhub.example", "category": "Business", "date": "2026-06-13", "hue": 142, "clicks": 482, "sample": true}, {"id": 28, "url": "https://propview.example/real-estate-search-ux-maps-and-filters", "title": "Real Estate Search UX: Maps and Filters", "description": "Price, beds and map bounds: the filter patterns property portals use to convert.", "body": "Price, beds and map bounds: the filter patterns property portals use to convert. real estate property homes filters map search Real Estate Search UX: Maps and Filters", "site": "propview.example", "category": "Business", "date": "2026-06-06", "hue": 189, "clicks": 469, "sample": true}, {"id": 29, "url": "https://tripwise.example/travel-deals-search-and-price-alerts", "title": "Travel Deals Search and Price Alerts", "description": "Flexible dates, destination inspiration and price-drop alerts for flight search.", "body": "Flexible dates, destination inspiration and price-drop alerts for flight search. travel flights deals price alerts destinations Travel Deals Search and Price Alerts", "site": "tripwise.example", "category": "Travel", "date": "2026-05-30", "hue": 236, "clicks": 456, "sample": true}, {"id": 30, "url": "https://cityguide.example/local-business-directory-search", "title": "Local Business Directory Search", "description": "Categories, opening hours and reviews for a city directory that ranks locally.", "body": "Categories, opening hours and reviews for a city directory that ranks locally. local business directory reviews city listings Local Business Directory Search", "site": "cityguide.example", "category": "Business", "date": "2026-05-23", "hue": 283, "clicks": 443, "sample": true}, {"id": 31, "url": "https://shopcraft.example/e-commerce-product-search-that-converts", "title": "E-commerce Product Search That Converts", "description": "Faceted filters, typo tolerance and merchandising rules for online stores.", "body": "Faceted filters, typo tolerance and merchandising rules for online stores. ecommerce product search filters conversion store E-commerce Product Search That Converts", "site": "shopcraft.example", "category": "Business", "date": "2026-05-16", "hue": 330, "clicks": 430, "sample": true}, {"id": 32, "url": "https://devnotes.example/documentation-search-for-developer-tools", "title": "Documentation Search for Developer Tools", "description": "Instant docs search with section anchors, version switchers and keyboard shortcuts.", "body": "Instant docs search with section anchors, version switchers and keyboard shortcuts. documentation search developer docs instant Documentation Search for Developer Tools", "site": "devnotes.example", "category": "Programming", "date": "2026-05-09", "hue": 17, "clicks": 417, "sample": true}, {"id": 33, "url": "https://scholarhub.example/academic-paper-search-and-citations", "title": "Academic Paper Search and Citations", "description": "Full-text paper search, citation export and author pages for researchers.", "body": "Full-text paper search, citation export and author pages for researchers. academic papers research citations scholar Academic Paper Search and Citations", "site": "scholarhub.example", "category": "Education", "date": "2026-05-02", "hue": 64, "clicks": 404, "sample": true}, {"id": 34, "url": "https://newswire.example/news-search-with-freshness-ranking", "title": "News Search with Freshness Ranking", "description": "Boost recent stories, cluster duplicates and show source diversity in news results.", "body": "Boost recent stories, cluster duplicates and show source diversity in news results. news freshness headlines sources clustering News Search with Freshness Ranking", "site": "newswire.example", "category": "News", "date": "2026-04-25", "hue": 111, "clicks": 391, "sample": true}, {"id": 35, "url": "https://streamlab.example/video-search-thumbnails-and-duration-filters", "title": "Video Search Thumbnails and Duration Filters", "description": "Index video titles, durations and thumbnails for a watch-first search experience.", "body": "Index video titles, durations and thumbnails for a watch-first search experience. video search thumbnails duration streaming Video Search Thumbnails and Duration Filters", "site": "streamlab.example", "category": "Media", "date": "2026-04-18", "hue": 158, "clicks": 378, "sample": true}, {"id": 36, "url": "https://audiolab.example/podcast-discovery-search-features", "title": "Podcast Discovery Search Features", "description": "Episode transcripts, chapter search and topic tags for podcast apps.", "body": "Episode transcripts, chapter search and topic tags for podcast apps. podcast episodes transcripts audio discovery Podcast Discovery Search Features", "site": "audiolab.example", "category": "Media", "date": "2026-04-11", "hue": 205, "clicks": 365, "sample": true}, {"id": 37, "url": "https://audiolab.example/music-search-by-lyrics-and-mood", "title": "Music Search by Lyrics and Mood", "description": "Search songs by lyric fragments, tempo and mood with instant previews.", "body": "Search songs by lyric fragments, tempo and mood with instant previews. music songs lyrics mood search Music Search by Lyrics and Mood", "site": "audiolab.example", "category": "Media", "date": "2026-04-04", "hue": 252, "clicks": 352, "sample": true}, {"id": 38, "url": "https://booknook.example/book-search-with-isbn-and-genre-filters", "title": "Book Search with ISBN and Genre Filters", "description": "Find books by title, author, ISBN or genre with reading-list tools.", "body": "Find books by title, author, ISBN or genre with reading-list tools. books reading isbn author genre library Book Search with ISBN and Genre Filters", "site": "booknook.example", "category": "Education", "date": "2026-03-28", "hue": 299, "clicks": 339, "sample": true}, {"id": 39, "url": "https://learnloop.example/course-search-and-learning-paths", "title": "Course Search and Learning Paths", "description": "Compare courses by level, duration and rating, then follow a guided path.", "body": "Compare courses by level, duration and rating, then follow a guided path. courses learning education skills tutorials Course Search and Learning Paths", "site": "learnloop.example", "category": "Education", "date": "2026-03-21", "hue": 346, "clicks": 326, "sample": true}, {"id": 40, "url": "https://wellguide.example/health-information-search-safely", "title": "Health Information Search Safely", "description": "Trusted sources, clear disclaimers and symptom navigation for health content.", "body": "Trusted sources, clear disclaimers and symptom navigation for health content. health wellness medical information trusted Health Information Search Safely", "site": "wellguide.example", "category": "Health", "date": "2026-03-14", "hue": 33, "clicks": 313, "sample": true}, {"id": 41, "url": "https://wellguide.example/fitness-plans-and-exercise-search", "title": "Fitness Plans and Exercise Search", "description": "Search exercises by muscle group, equipment and difficulty with video demos.", "body": "Search exercises by muscle group, equipment and difficulty with video demos. fitness exercise workout muscle training Fitness Plans and Exercise Search", "site": "wellguide.example", "category": "Health", "date": "2026-03-07", "hue": 80, "clicks": 300, "sample": true}, {"id": 42, "url": "https://moneymap.example/personal-finance-calculators-and-guides", "title": "Personal Finance Calculators and Guides", "description": "Budget, loan and savings calculators with plain-language money guides.", "body": "Budget, loan and savings calculators with plain-language money guides. finance budget loan savings money calculator Personal Finance Calculators and Guides", "site": "moneymap.example", "category": "Finance", "date": "2026-02-28", "hue": 127, "clicks": 287, "sample": true}, {"id": 43, "url": "https://coinwatch.example/crypto-price-search-and-market-data", "title": "Crypto Price Search and Market Data", "description": "Live prices, charts and market cap rankings for digital assets.", "body": "Live prices, charts and market cap rankings for digital assets. crypto bitcoin prices market trading charts Crypto Price Search and Market Data", "site": "coinwatch.example", "category": "Finance", "date": "2026-02-21", "hue": 174, "clicks": 274, "sample": true}, {"id": 44, "url": "https://moneymap.example/stock-screener-search-filters", "title": "Stock Screener Search Filters", "description": "Filter stocks by sector, dividend yield and market cap in seconds.", "body": "Filter stocks by sector, dividend yield and market cap in seconds. stocks investing screener dividend market Stock Screener Search Filters", "site": "moneymap.example", "category": "Finance", "date": "2026-12-11", "hue": 221, "clicks": 261, "sample": true}, {"id": 45, "url": "https://skyreport.example/weather-search-by-city-and-radar", "title": "Weather Search by City and Radar", "description": "Hourly forecasts, radar maps and severe-weather alerts for any city.", "body": "Hourly forecasts, radar maps and severe-weather alerts for any city. weather forecast radar temperature city Weather Search by City and Radar", "site": "skyreport.example", "category": "Travel", "date": "2026-12-04", "hue": 268, "clicks": 248, "sample": true}, {"id": 46, "url": "https://tripwise.example/flight-status-and-airport-search", "title": "Flight Status and Airport Search", "description": "Track flights by number, route or airport with live delay information.", "body": "Track flights by number, route or airport with live delay information. flights airport status delays tracking Flight Status and Airport Search", "site": "tripwise.example", "category": "Travel", "date": "2026-11-27", "hue": 315, "clicks": 235, "sample": true}, {"id": 47, "url": "https://tripwise.example/hotel-search-with-map-and-reviews", "title": "Hotel Search with Map and Reviews", "description": "Compare hotels by price, rating and location with honest guest reviews.", "body": "Compare hotels by price, rating and location with honest guest reviews. hotels booking reviews travel stays Hotel Search with Map and Reviews", "site": "tripwise.example", "category": "Travel", "date": "2026-11-20", "hue": 2, "clicks": 222, "sample": true}, {"id": 48, "url": "https://foodlab.example/restaurant-search-near-me", "title": "Restaurant Search Near Me", "description": "Cuisine, price and rating filters with menus and opening hours.", "body": "Cuisine, price and rating filters with menus and opening hours. restaurants food dining near me menus Restaurant Search Near Me", "site": "foodlab.example", "category": "Food", "date": "2026-11-13", "hue": 49, "clicks": 209, "sample": true}, {"id": 49, "url": "https://shopcraft.example/grocery-price-comparison-search", "title": "Grocery Price Comparison Search", "description": "Compare supermarket prices for your weekly basket and save on staples.", "body": "Compare supermarket prices for your weekly basket and save on staples. grocery prices supermarket compare savings Grocery Price Comparison Search", "site": "shopcraft.example", "category": "Business", "date": "2026-11-06", "hue": 96, "clicks": 196, "sample": true}, {"id": 50, "url": "https://autofinder.example/car-listings-search-and-valuation", "title": "Car Listings Search and Valuation", "description": "Make, model, mileage and price filters plus instant valuation estimates.", "body": "Make, model, mileage and price filters plus instant valuation estimates. cars autos listings valuation price Car Listings Search and Valuation", "site": "autofinder.example", "category": "Business", "date": "2026-10-30", "hue": 143, "clicks": 183, "sample": true}, {"id": 51, "url": "https://pawmatch.example/pet-adoption-search-by-breed-and-age", "title": "Pet Adoption Search by Breed and Age", "description": "Find adoptable dogs and cats near you with temperament filters.", "body": "Find adoptable dogs and cats near you with temperament filters. pets adoption dogs cats animals shelter Pet Adoption Search by Breed and Age", "site": "pawmatch.example", "category": "Lifestyle", "date": "2026-10-23", "hue": 190, "clicks": 170, "sample": true}, {"id": 52, "url": "https://greenpatch.example/home-gardening-plant-search", "title": "Home Gardening Plant Search", "description": "Hardiness zones, sunlight and watering needs for every plant.", "body": "Hardiness zones, sunlight and watering needs for every plant. gardening plants flowers vegetables grow Home Gardening Plant Search", "site": "greenpatch.example", "category": "Lifestyle", "date": "2026-10-16", "hue": 237, "clicks": 157, "sample": true}, {"id": 53, "url": "https://makerlab.example/diy-project-search-and-materials-lists", "title": "DIY Project Search and Materials Lists", "description": "Step-by-step projects with tools, materials and difficulty ratings.", "body": "Step-by-step projects with tools, materials and difficulty ratings. diy projects crafts tools materials home DIY Project Search and Materials Lists", "site": "makerlab.example", "category": "Lifestyle", "date": "2026-10-09", "hue": 284, "clicks": 144, "sample": true}, {"id": 54, "url": "https://lenscraft.example/photography-tutorials-and-gear-search", "title": "Photography Tutorials and Gear Search", "description": "Camera settings, composition guides and lens comparisons for creators.", "body": "Camera settings, composition guides and lens comparisons for creators. photography camera lens tutorials settings Photography Tutorials and Gear Search", "site": "lenscraft.example", "category": "Media", "date": "2026-10-02", "hue": 331, "clicks": 131, "sample": true}, {"id": 55, "url": "https://playforge.example/gaming-guides-and-walkthrough-search", "title": "Gaming Guides and Walkthrough Search", "description": "Boss guides, build planners and patch notes searchable by game.", "body": "Boss guides, build planners and patch notes searchable by game. gaming games guides walkthrough builds Gaming Guides and Walkthrough Search", "site": "playforge.example", "category": "Gaming", "date": "2026-09-25", "hue": 18, "clicks": 118, "sample": true}, {"id": 56, "url": "https://playforge.example/esports-schedules-and-team-search", "title": "Esports Schedules and Team Search", "description": "Match schedules, standings and player stats for major esports titles.", "body": "Match schedules, standings and player stats for major esports titles. esports matches teams schedules tournaments Esports Schedules and Team Search", "site": "playforge.example", "category": "Gaming", "date": "2026-09-18", "hue": 65, "clicks": 105, "sample": true}, {"id": 57, "url": "https://cineguide.example/movie-and-tv-search-with-watchlists", "title": "Movie and TV Search with Watchlists", "description": "Ratings, trailers and where-to-watch info for films and series.", "body": "Ratings, trailers and where-to-watch info for films and series. movies tv shows ratings watchlist trailers Movie and TV Search with Watchlists", "site": "cineguide.example", "category": "Media", "date": "2026-09-11", "hue": 112, "clicks": 92, "sample": true}, {"id": 58, "url": "https://cineguide.example/anime-episode-guide-search", "title": "Anime Episode Guide Search", "description": "Season guides, filler lists and release schedules for anime fans.", "body": "Season guides, filler lists and release schedules for anime fans. anime episodes seasons manga releases Anime Episode Guide Search", "site": "cineguide.example", "category": "Media", "date": "2026-09-04", "hue": 159, "clicks": 79, "sample": true}, {"id": 59, "url": "https://learnloop.example/language-learning-phrase-search", "title": "Language Learning Phrase Search", "description": "Search phrases with audio, examples and spaced-repetition decks.", "body": "Search phrases with audio, examples and spaced-repetition decks. language phrases vocabulary learning translation Language Learning Phrase Search", "site": "learnloop.example", "category": "Education", "date": "2026-08-28", "hue": 206, "clicks": 66, "sample": true}, {"id": 60, "url": "https://learnloop.example/kids-learning-games-search", "title": "Kids Learning Games Search", "description": "Safe, ad-light educational games by age and subject for families.", "body": "Safe, ad-light educational games by age and subject for families. kids children learning games education Kids Learning Games Search", "site": "learnloop.example", "category": "Education", "date": "2026-08-21", "hue": 253, "clicks": 53, "sample": true}], "sponsored": [{"id": 1, "keyword": "search", "title": "QueryForge Pro Hosting \u2014 Launch Your Search Engine", "url": "https://agencyclientos.dpdns.org/portfolio/", "description": "Fast PHP hosting tuned for crawlers and instant search. Sponsored placement demo \u2014 replace in admin.", "active": true}], "trending": ["search engine", "php crawler", "adsense", "dark mode", "recipes", "flights"], "queries": {"search engine": 128, "php": 96, "recipes": 74, "flights": 61, "dark mode": 52, "adsense": 44}};
+
+</script>
+<script>
+// QueryForge demo — same ranking ideas as the PHP script, running in the browser.
+(function () {
+  var D = window.QF_DATA, pages = D.pages;
+  var STOP = {}; 'the a an and or of to in for on with your you how what is are be by at from this that it as can'.split(' ').forEach(function (w) { STOP[w] = 1; });
+  function stem(w) {
+    if (w.length > 5 && w.endsWith('ing')) w = w.slice(0, -3);
+    else if (w.length > 4 && w.endsWith('ed')) w = w.slice(0, -2);
+    else if (w.length > 4 && /(s|x|z|ch|sh)es$/.test(w)) w = w.slice(0, -2);
+    else if (w.length > 3 && w.endsWith('s')) w = w.slice(0, -1);
+    return w;
+  }
+  function tokenize(text) {
+    var m = String(text).toLowerCase().match(/[a-z0-9][a-z0-9-]{1,}/g) || [], out = [];
+    m.forEach(function (w) { w = w.replace(/^-+|-+$/g, ''); if (w && !STOP[w]) out.push(stem(w)); });
+    return out;
+  }
+  var index = {}, df = {};
+  pages.forEach(function (p, i) {
+    var fields = { title: tokenize(p.title), desc: tokenize(p.description), body: tokenize(p.body), cat: tokenize(p.category + ' ' + p.site) };
+    var seen = {};
+    Object.keys(fields).forEach(function (f) {
+      var counts = {};
+      fields[f].forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+      Object.keys(counts).forEach(function (t) {
+        index[t] = index[t] || {}; index[t][i] = index[t][i] || {}; index[t][i][f] = counts[t]; seen[t] = 1;
+      });
+    });
+    Object.keys(seen).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
+  });
+  var W = { title: 6, desc: 3, cat: 2.5, body: 1 };
+  function search(q, cat, sort) {
+    var terms = Array.from(new Set(tokenize(q)));
+    if (!terms.length) {
+      return pages.filter(function (p) { return !cat || p.category === cat; })
+        .slice().sort(function (a, b) { return sort === 'newest' ? b.date.localeCompare(a.date) : b.clicks - a.clicks; });
+    }
+    var scores = {};
+    terms.forEach(function (t) {
+      if (!index[t]) return;
+      var idf = Math.log(1 + pages.length / Math.max(1, df[t] || 1));
+      Object.keys(index[t]).forEach(function (i) {
+        Object.keys(index[t][i]).forEach(function (f) {
+          scores[i] = (scores[i] || 0) + W[f] * (1 + Math.log(1 + index[t][i][f])) * idf;
+        });
+      });
+    });
+    var phrase = q.trim().toLowerCase(), out = [];
+    Object.keys(scores).forEach(function (i) {
+      var p = pages[i], s = scores[i];
+      if (cat && p.category !== cat) return;
+      if (phrase.length > 3) {
+        if (p.title.toLowerCase().includes(phrase)) s += 8;
+        else if (p.description.toLowerCase().includes(phrase)) s += 3;
+      }
+      s += Math.min(2, Math.log(1 + p.clicks) / 4);
+      out.push({ p: p, s: s });
+    });
+    out.sort(function (a, b) { return sort === 'newest' ? b.p.date.localeCompare(a.p.date) : b.s - a.s; });
+    return out.map(function (o) { return o.p; });
+  }
+  function lev(a, b) {
+    var dp = Array.from({ length: a.length + 1 }, function (_, i) { return [i]; });
+    for (var j = 1; j <= b.length; j++) dp[0][j] = j;
+    for (var i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return dp[a.length][b.length];
+  }
+  function didYouMean(q) {
+    var terms = tokenize(q), dict = Object.keys(index), changed = false;
+    var fixed = terms.map(function (t) {
+      if (index[t] || t.length < 4) return t;
+      var best = null, bestD = 3;
+      dict.forEach(function (w) {
+        if (Math.abs(w.length - t.length) > 2) return;
+        var d = lev(t, w); if (d < bestD) { bestD = d; best = w; }
+      });
+      if (best) { changed = true; return best; }
+      return t;
+    });
+    return changed ? fixed.join(' ') : null;
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function hi(text, q) {
+    var out = esc(text);
+    Array.from(new Set(tokenize(q))).forEach(function (t) {
+      out = out.replace(new RegExp('\\b(' + t + '[a-z]*)\\b', 'gi'), '<b>$1</b>');
+    });
+    return out;
+  }
+
+  var input = document.getElementById('q'), box = document.getElementById('suggest');
+  var resultsEl = document.getElementById('results'), meta = document.getElementById('metaLine'), did = document.getElementById('didYou');
+  var state = { q: '', cat: '', tab: 'all' };
+  var cats = Array.from(new Set(pages.map(function (p) { return p.category; }))).sort();
+  document.getElementById('statPages').textContent = pages.length;
+  document.getElementById('statCats').textContent = cats.length;
+  document.getElementById('trending').innerHTML = D.trending.map(function (t) {
+    return '<button class="chip" data-q="' + esc(t) + '"><b>↗</b> ' + esc(t) + '</button>';
+  }).join('');
+  document.getElementById('catList').innerHTML = cats.map(function (c) {
+    var n = pages.filter(function (p) { return p.category === c; }).length;
+    return '<a class="row" href="#" data-cat="' + esc(c) + '">' + esc(c) + '<span>' + n + '</span></a>';
+  }).join('');
+  document.getElementById('trendList').innerHTML = Object.keys(D.queries).map(function (t) {
+    return '<a class="row" href="#" data-q="' + esc(t) + '">' + esc(t) + '<span>' + D.queries[t] + '</span></a>';
+  }).join('');
+  var FEATURES = [
+    ['🕷️', 'Real crawler', 'Seed any site and QueryForge crawls it politely — robots.txt respected, titles, headings and body extracted and indexed.'],
+    ['⚡', 'Instant suggestions', 'Autocomplete from your index and popular queries, with full keyboard navigation.'],
+    ['🎯', 'Smart ranking', 'TF-IDF relevance with title, heading and phrase boosts, plus did-you-mean spell correction.'],
+    ['💰', 'Sponsored results', 'Sell keyword slots with your own Stripe or PayPal links and keep 100% of the revenue.'],
+    ['📊', 'Search analytics', 'Top queries and zero-result reports show exactly what your audience wants next.'],
+    ['📱', 'Installable PWA', 'Manifest and service worker included, fully responsive dark glass design.']
+  ];
+  document.getElementById('featureGrid').innerHTML = FEATURES.map(function (f) {
+    return '<div class="card"><div class="ico">' + f[0] + '</div><h3>' + f[1] + '</h3><p>' + f[2] + '</p></div>';
+  }).join('');
+
+  function render() {
+    var t0 = performance.now();
+    var sort = state.tab === 'newest' ? 'newest' : 'relevance';
+    var res = search(state.q, state.cat, sort);
+    var ms = Math.max(1, Math.round(performance.now() - t0));
+    meta.textContent = res.length + ' results in ' + ms + 'ms' + (state.cat ? ' · ' + state.cat : '') + (state.q ? ' · “' + state.q + '”' : ' · most clicked');
+    did.innerHTML = '';
+    if (state.q && res.length === 0) {
+      var fix = didYouMean(state.q);
+      did.innerHTML = '<div class="didyou">No results for <b>' + esc(state.q) + '</b>.' +
+        (fix ? ' Did you mean <a href="#" data-q="' + esc(fix) + '"><b>' + esc(fix) + '</b></a>?' : ' Try fewer words.') + '</div>';
+    } else if (state.q && res.length < 3) {
+      var fix2 = didYouMean(state.q);
+      if (fix2) did.innerHTML = '<div class="didyou">Did you mean <a href="#" data-q="' + esc(fix2) + '">' + esc(fix2) + '</a>?</div>';
+    }
+    if (state.tab === 'images') {
+      resultsEl.innerHTML = '<div class="imggrid">' + res.slice(0, 24).map(function (r) {
+        return '<a class="imgcard" href="' + esc(r.url) + '"><div class="thumb" style="background:linear-gradient(135deg,hsl(' + r.hue + ',80%,45%),hsl(' + ((r.hue + 70) % 360) + ',85%,30%))">' +
+          esc(r.site.charAt(0).toUpperCase()) + '</div><div class="cap"><b>' + esc(r.title) + '</b><br>' + esc(r.site) + '</div></a>';
+      }).join('') + '</div>';
+      return;
+    }
+    var html = '';
+    if (state.q) D.sponsored.forEach(function (s) {
+      if (s.active && state.q.toLowerCase().includes(s.keyword)) {
+        html += '<div class="sponsored"><div class="result" style="border:0"><span class="badge">SPONSORED</span> <span class="url">' +
+          esc(new URL(s.url).hostname) + '</span><h3><a href="' + esc(s.url) + '">' + esc(s.title) + '</a></h3><p>' + esc(s.description) + '</p></div></div>';
+      }
+    });
+    html += res.slice(0, 10).map(function (r) {
+      return '<article class="result"><div class="site"><span class="fav" style="background:hsl(' + r.hue + ',85%,65%)">' +
+        esc(r.site.charAt(0).toUpperCase()) + '</span><span>' + esc(r.site) + '</span><span class="badge cat">' + esc(r.category) +
+        '</span><span class="meta-line">' + esc(r.date) + '</span></div><h3><a href="' + esc(r.url) + '">' + hi(r.title, state.q) +
+        '</a></h3><div class="url">' + esc(r.url) + '</div><p>' + hi(r.description, state.q) + '</p></article>';
+    }).join('');
+    resultsEl.innerHTML = html || '<p class="meta-line">Nothing here yet.</p>';
+  }
+  function run(q) { state.q = q; input.value = q; render(); }
+  document.getElementById('searchForm').addEventListener('submit', function (ev) { ev.preventDefault(); closeSug(); run(input.value.trim()); });
+  document.getElementById('tabs').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-tab]'); if (!b) return;
+    state.tab = b.dataset.tab;
+    document.querySelectorAll('#tabs .tab').forEach(function (t) { t.classList.toggle('on', t === b); });
+    render();
+  });
+  document.addEventListener('click', function (ev) {
+    var q = ev.target.closest('[data-q]'), c = ev.target.closest('[data-cat]');
+    if (q) { ev.preventDefault(); run(q.dataset.q); document.getElementById('resultsWrap').scrollIntoView({ behavior: 'smooth' }); }
+    if (c) { ev.preventDefault(); state.cat = state.cat === c.dataset.cat ? '' : c.dataset.cat; render(); }
+  });
+  document.getElementById('submitForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    document.getElementById('submitMsg').textContent = 'Thanks! In the full script this lands in the admin moderation queue.';
+    ev.target.reset();
+  });
+
+  // suggestions
+  var items = [], active = -1, timer = null;
+  function closeSug() { box.classList.remove('open'); box.innerHTML = ''; active = -1; }
+  function suggestions(q) {
+    q = q.toLowerCase(); var out = [], seen = {};
+    Object.keys(D.queries).forEach(function (t) { if (t.includes(q)) out.push({ t: t, tag: 'POPULAR' }); });
+    Object.keys(index).forEach(function (t) { if (t.startsWith(stem(q))) out.push({ t: t, tag: '' }); });
+    pages.forEach(function (p) { if (p.title.toLowerCase().includes(q)) out.push({ t: p.title, tag: p.category.toUpperCase() }); });
+    return out.filter(function (o) { var k = o.t.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 8);
+  }
+  function renderSug() {
+    if (!items.length) { closeSug(); return; }
+    box.innerHTML = items.map(function (it, i) {
+      return '<button type="button" data-i="' + i + '" class="' + (i === active ? 'active' : '') + '">⌕ <span>' + esc(it.t) + '</span>' +
+        (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') + '</button>';
+    }).join('');
+    box.classList.add('open');
+    box.querySelectorAll('button').forEach(function (btn) {
+      btn.addEventListener('mousedown', function (ev) { ev.preventDefault(); closeSug(); run(items[+btn.dataset.i].t); });
+    });
+  }
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    var q = input.value.trim();
+    if (q.length < 2) { closeSug(); return; }
+    timer = setTimeout(function () { items = suggestions(q); active = -1; renderSug(); }, 120);
+  });
+  input.addEventListener('keydown', function (ev) {
+    if (!box.classList.contains('open')) return;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      active = (active + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; renderSug();
+    } else if (ev.key === 'Enter' && active >= 0) { ev.preventDefault(); var t = items[active].t; closeSug(); run(t); }
+    else if (ev.key === 'Escape') closeSug();
+  });
+  document.addEventListener('click', function (ev) { if (!box.contains(ev.target) && ev.target !== input) closeSug(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+      ev.preventDefault(); input.focus();
+    }
+  });
+  render();
+})();
+
+</script>
+</body></html>
