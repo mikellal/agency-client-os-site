@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptForge — AI Prompt Marketplace (Demo)</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b0714;color:#f4f1ff}
+a{color:#c4b5fd;text-decoration:none}a:hover{text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 28px;background:rgba(20,12,38,.92);border-bottom:1px solid #2b1d4d;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;color:#fff;display:flex;gap:10px;align-items:center}.logo:hover{text-decoration:none}
+.logo-mark{background:linear-gradient(135deg,var(--brand,#7c3aed),#06b6d4);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav a{color:#e9e4ff;font-weight:600}.who{color:#a99fd0;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+.btn{background:linear-gradient(135deg,var(--brand,#7c3aed),#9333ea);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer;display:inline-block}
+.btn:hover{filter:brightness(1.12);text-decoration:none}.btn.ghost{background:#1d1433;border:1px solid #3b2a66;color:#e9e4ff}.btn.danger{background:#b91c1c}.btn.small{padding:7px 12px;border-radius:9px;font-size:14px}.btn.block{width:100%;text-align:center}
+.inline{display:inline}
+.flash{padding:14px 18px;border-radius:14px;margin-bottom:20px;background:#123524;border:1px solid #1f7a4d}.flash.err{background:#3d1420;border-color:#9f2447}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;background:radial-gradient(700px 320px at 15% 0%,#4c1d95,transparent),linear-gradient(135deg,#1b0f36,#120a26);border:1px solid #33205e;border-radius:26px;padding:38px;margin-bottom:24px}
+.hero h1{font-size:46px;line-height:1.05;margin:8px 0}.eyebrow{letter-spacing:.18em;color:#67e8f9;font-weight:900;font-size:13px}
+.lead{color:#cfc6f2;font-size:18px;line-height:1.55}.searchbar{display:flex;gap:10px;margin:22px 0}.searchbar input{flex:1}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #3b2a66;background:#150d2b;color:#fff;font:inherit}
+label{display:block;margin:12px 0;font-weight:700}label input,label select,label textarea{margin-top:6px;font-weight:400}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap;color:#cfc6f2}.hero-stats strong{color:#fff;font-size:20px}
+.hero-panel{background:rgba(255,255,255,.06);border:1px solid #3b2a66;border-radius:20px;padding:24px}.hero-panel ol{line-height:1.7;color:#e9e4ff}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}.filters select{width:auto;min-width:190px}
+.section-title{margin:22px 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:#160e2e;border:1px solid #2e1f55;border-radius:20px;overflow:hidden}.card-body{padding:18px}.card h3{margin:0 0 8px}.card h3 a{color:#fff}
+.cover{display:block;min-height:170px;padding:18px;color:#fff;position:relative}.cover:hover{text-decoration:none;filter:brightness(1.07)}
+.cover.big{min-height:250px;border-radius:22px;margin-bottom:22px}
+.cover-violet{background:linear-gradient(135deg,#7c3aed,#db2777)}.cover-cyan{background:linear-gradient(135deg,#0891b2,#2563eb)}
+.cover-emerald{background:linear-gradient(135deg,#059669,#0d9488)}.cover-amber{background:linear-gradient(135deg,#d97706,#dc2626)}
+.cover-rose{background:linear-gradient(135deg,#e11d48,#7c3aed)}.cover-blue{background:linear-gradient(135deg,#2563eb,#06b6d4)}
+.cover-title{display:block;font-size:25px;font-weight:900;line-height:1.2;margin-top:52px;max-width:90%}
+.cover.big .cover-title{font-size:36px;margin-top:80px}.cover-cat{display:block;margin-top:8px;opacity:.9;font-weight:700}
+.badge{background:rgba(0,0,0,.35);color:#fff;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900;margin-right:6px}.badge.gold{background:#f59e0b;color:#1c1005}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#bdb1e6;margin:10px 0}.muted{color:#a99fd0}.small{font-size:13px}
+.price{color:#67e8f9;font-size:20px}.big-price{font-size:40px}.star{color:#4b3a78}.star.on{color:#fbbf24}
+.detail{display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:start}
+.buybox,.panel{background:#160e2e;border:1px solid #2e1f55;border-radius:20px;padding:24px;margin-bottom:20px}
+.checklist{line-height:1.9;color:#e9e4ff;padding-left:20px}.seller-card{background:#1d1433;border-radius:14px;padding:14px;margin:16px 0}
+.preview-box,.example-box{background:#0f0a22;border:1px solid #33205e;border-radius:16px;padding:18px;line-height:1.65;color:#e9e4ff;margin-bottom:18px}
+.preview-box.unlocked{border-color:#1f7a4d;background:#0c1f18}.lock{margin-top:14px;color:#fbbf24;font-weight:800}
+.example-box{border-style:dashed}.tag{background:#241747;border:1px solid #3b2a66;border-radius:999px;padding:5px 11px;margin:0 6px 8px 0;display:inline-block;font-size:13px}
+.review{border-bottom:1px solid #2b1d4d;padding:14px 0}.review p{color:#cfc6f2}
+.auth{max-width:520px;margin:30px auto}.demo-box{background:#1d1433;border-radius:14px;padding:16px;margin:18px 0;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:16px;margin:20px 0}
+.stat{background:#160e2e;border:1px solid #2e1f55;border-radius:18px;padding:18px}.stat span{color:#a99fd0;display:block}.stat strong{font-size:28px;display:block;margin:6px 0}.stat small{color:#a99fd0}
+.table-wrap{overflow-x:auto;margin-bottom:28px}table{width:100%;border-collapse:collapse;background:#140c2a;border:1px solid #2e1f55;border-radius:16px;overflow:hidden}
+th,td{padding:13px;text-align:left;border-bottom:1px solid #251847;vertical-align:top}th{color:#c4b5fd;background:#1b1138}
+td select{width:auto;padding:7px}.actions{white-space:nowrap}
+.pill{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900;background:#2b1d4d;color:#e9e4ff;white-space:nowrap}
+.pill-live,.pill-completed,.pill-paid,.pill-active{background:#14532d;color:#bbf7d0}.pill-pending,.pill-pending-payment,.pill-requested{background:#713f12;color:#fde68a}
+.pill-paused,.pill-draft,.pill-cancelled,.pill-refunded,.pill-rejected{background:#4c0519;color:#fecdd3}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.form-grid .wide{grid-column:1/-1}
+.avatar{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:grid;place-items:center;font-size:24px;font-weight:900;margin-bottom:12px}
+.empty{background:#160e2e;border:1px dashed #3b2a66;border-radius:18px;padding:34px;text-align:center;color:#cfc6f2}
+.footer{border-top:1px solid #2b1d4d;padding:26px;text-align:center;color:#a99fd0}
+.danger-zone{border-color:#7f1d2d}
+@media(max-width:860px){.hero,.detail,.two-col,.form-grid{grid-template-columns:1fr}.hero h1{font-size:34px}.topbar{padding:14px 16px}}
+
+.tabbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.tabbar button{background:#1d1433;color:#e9e4ff;border:1px solid #3b2a66;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}.tabbar button.active{background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff}
+.notice{background:#241747;border:1px solid #4c2f8f;border-radius:14px;padding:14px 18px;margin-bottom:20px;color:#e9e4ff}
+</style></head><body>
+<header class="topbar"><a class="logo" href="#" onclick="show('home');return false"><span class="logo-mark">P</span>PromptForge</a>
+<nav><a href="#" onclick="show('home');return false">Marketplace</a><a href="#" onclick="show('seller');return false">Seller Studio</a><a href="#" onclick="show('library');return false">My Library</a><a href="#" onclick="show('admin');return false">Admin</a></nav></header>
+<main class="wrap">
+<div class="notice"><strong>Interactive demo.</strong> Same listings, prices and flows as the PHP package: preview a prompt, buy it (manual payment), confirm payment in Admin, then copy the unlocked prompt from My Library. Demo accounts in the PHP version: admin@promptforge.local, seller@promptforge.local, buyer@promptforge.local — password demo1234.</div>
+<div class="tabbar" id="tabs"></div>
+<div id="app"></div>
+</main>
+<footer class="footer"><strong>PromptForge</strong> — Buy and sell proven AI prompts. Payments are confirmed manually by the marketplace owner (or via your own PayPal / Stripe payment link); prompts unlock after confirmation.</footer>
+<script>
+var commission=20;
+var sellers={2:'Maya Prompt Studio',3:'PixelPrompt Lab',4:'CodePrompt Works'};
+var listings=[
+{id:1,seller:2,title:'Viral Hook Generator for Short-Form Video',cat:'Marketing',model:'ChatGPT',price:19,sales:214,views:5320,color:'violet',featured:1,status:'Live',desc:'Turn any topic into 30 scroll-stopping hooks for Reels, TikTok and Shorts, sorted by angle: curiosity, mistake, story and contrarian.',preview:'Act as a short-form strategist. For the topic [TOPIC] and audience [AUDIENCE], write hooks that... (full framework, scoring rubric and 3 worked examples unlock after purchase)',full:'Act as a short-form video strategist who has written hooks for accounts with 1M+ followers. Topic: [TOPIC]. Audience: [AUDIENCE]. Offer: [OFFER]. Generate 30 hooks in 4 groups (Curiosity, Mistake, Story, Contrarian), max 9 words each. Then score every hook 1-10, mark the top 5, and write a 3-second opening line plus on-screen text for each.',example:'Topic: home coffee. Top hook: "Your coffee tastes bitter for one reason" + opening line and on-screen text included.',tags:'hooks, reels, tiktok, shorts'},
+{id:2,seller:3,title:'Studio Product Photo Prompts — 40 Looks',cat:'Image Generation',model:'Midjourney',price:24,sales:168,views:4110,color:'cyan',featured:1,status:'Live',desc:'Forty copy-paste image prompts for premium product photography: hero shots, lifestyle scenes, flat lays and seasonal campaigns.',preview:'Premium studio product photograph of [PRODUCT] on [SURFACE], soft window light, gentle shadow... (40 scenes unlock after purchase)',full:'Premium studio product photograph of [PRODUCT] on [SURFACE], soft directional window light, gentle realistic shadow, shallow depth of field, 85mm lens look, clean negative space for ad copy --ar 4:5 --style raw. Repeat with the 39 scene variations in the included scene table.',example:'A perfume bottle on wet stone at dusk with a clean reflection and copy space on the right third.',tags:'product photography, ecommerce, ads'},
+{id:3,seller:4,title:'Senior Code Reviewer Prompt Pack',cat:'Coding',model:'Claude',price:29,sales:142,views:3680,color:'emerald',featured:1,status:'Live',desc:'Review code like a staff engineer: bugs, security, performance and readability, with severity labels and concrete patches.',preview:'You are a staff engineer reviewing a pull request. Check correctness, security, performance... (full checklist unlocks after purchase)',full:'You are a staff software engineer reviewing this code: [PASTE CODE]. Stack: [STACK]. Review correctness, security, performance, readability. For every finding give severity, exact line, why it matters, and a minimal corrected snippet. End with a verdict and the top 3 fixes.',example:'Flags an N+1 query as major, shows the eager-loading patch, verdict: request changes.',tags:'code review, debugging, refactoring'},
+{id:4,seller:2,title:'SEO Blog Brief + Outline in One Prompt',cat:'SEO & Content',model:'ChatGPT',price:15,sales:121,views:2990,color:'amber',featured:0,status:'Live',desc:'From one keyword to a publish-ready brief: search intent, H2/H3 outline, entities, internal links and meta copy.',preview:'Act as an SEO strategist. Keyword: [KEYWORD]. First classify search intent, then... (full brief template unlocks after purchase)',full:'Act as an SEO content strategist. Keyword: [KEYWORD]. Niche: [NICHE]. Audience: [AUDIENCE]. Produce search intent, title, meta description, H2/H3 outline, entities, internal-link anchors, FAQ and word-count target.',example:'Keyword "best standing desk" returns intent, outline, entities and FAQ set ready for a writer.',tags:'seo, blog, outline'},
+{id:5,seller:3,title:'Cinematic Portrait Prompt System',cat:'Image Generation',model:'Midjourney',price:21,sales:97,views:2640,color:'rose',featured:0,status:'Live',desc:'Film-still portraits with controlled light, lens, wardrobe and mood. Includes 12 lighting recipes and consistency tips.',preview:'Cinematic film still, [SUBJECT], [LIGHTING RECIPE], shot on 50mm, shallow depth... (12 lighting recipes unlock after purchase)',full:'Cinematic film still portrait of [SUBJECT] wearing [WARDROBE], in [LOCATION], [LIGHTING], 50mm at f/1.8, natural skin texture, muted film grade --ar 3:4 --style raw. Keep the subject description identical across generations for consistency.',example:'A jazz singer under one warm lamp, deep shadows, muted grade, consistent face across 6 scenes.',tags:'portrait, cinematic, photography'},
+{id:6,seller:4,title:'SQL Query Builder & Explainer',cat:'Coding',model:'ChatGPT',price:17,sales:88,views:2215,color:'blue',featured:0,status:'Live',desc:'Describe the report you need, get a correct SQL query with joins, filters and a plain-English explanation.',preview:'You are a senior data analyst. Schema: [TABLES]. Question: [QUESTION]. Write SQL that... (dialect rules unlock after purchase)',full:'You are a senior data analyst. Dialect: [MySQL/PostgreSQL/SQLite]. Schema: [TABLES]. Question: [QUESTION]. Write one read-only query, explain it step by step, note assumptions, suggest one index.',example:'"Top 10 customers by revenue last quarter" returns the query, explanation and an index suggestion.',tags:'sql, data analysis, reporting'},
+{id:7,seller:2,title:'Cold Email That Gets Replies — 12 Angles',cat:'Marketing',model:'Claude',price:23,sales:76,views:1980,color:'violet',featured:0,status:'Live',desc:'Twelve proven cold-email angles with personalization variables, subject lines and follow-up bumps.',preview:'Write a cold email to [ROLE] at [COMPANY TYPE] about [PAIN]. Angle: [ANGLE]. Under 75 words... (12 angles unlock after purchase)',full:'Write a cold email to a [ROLE] at a [COMPANY TYPE]. Pain: [PAIN]. Proof: [PROOF]. Angle: [one of 12]. Under 75 words, one soft CTA, subject under 4 words. Then two follow-up bumps that add a new insight.',example:'A 68-word email to an operations manager with a day-3 insight bump and a 3-word subject line.',tags:'cold email, outreach, sales'},
+{id:8,seller:3,title:'Logo Concept Explorer Prompt',cat:'Design',model:'DALL-E',price:14,sales:0,views:140,color:'cyan',featured:0,status:'Pending',desc:'Explore 20 distinct logo directions from one brand brief before you hire a designer.',preview:'Design a minimal logo concept for [BRAND]... (20 directions unlock after purchase)',full:'Design a minimal logo concept for [BRAND], a [INDUSTRY] company serving [AUDIENCE]. Flat vector, single color on white, no gradients, no mockup.',example:'Twenty single-color directions for a bakery brand, ready to shortlist.',tags:'logo, branding, design'},
+{id:9,seller:4,title:'Resume Tailor for Any Job Post',cat:'Career',model:'ChatGPT',price:12,sales:64,views:1745,color:'emerald',featured:0,status:'Live',desc:'Match your resume to a job description honestly: keyword gaps, stronger bullets and a cover-letter opener.',preview:'Compare my resume [RESUME] with this job post [JOB POST]... (honesty rules and rewrites unlock after purchase)',full:'Compare my resume [PASTE] with this job post [PASTE]. List matches with evidence, honest gaps, rewrite my 6 weakest bullets with real metrics, and write a 3-sentence cover-letter opener.',example:'Shows 9 matched requirements, 3 honest gaps and six rewritten bullets.',tags:'resume, cv, career'}
+];
+var reviews=[
+{id:1,listing:1,name:'Alex Morgan',rating:5,comment:'The scoring rubric alone is worth it. Three hooks from the first run became our best posts this month.'},
+{id:2,listing:2,name:'Samira Holt',rating:5,comment:'Product shots finally look consistent across the whole catalog.'},
+{id:3,listing:3,name:'Alex Morgan',rating:5,comment:'Caught a real security issue in our PR that two humans missed.'},
+{id:4,listing:4,name:'Lena Fischer',rating:4,comment:'Solid briefs. Saves an hour per post.'},
+{id:5,listing:5,name:'Nina Petrova',rating:5,comment:'The lighting recipes are gold. Portraits look like film stills now.'},
+{id:6,listing:6,name:'Omar Haddad',rating:5,comment:'Explains the query too, so I actually learn while using it.'},
+{id:7,listing:7,name:'Chris Dalton',rating:4,comment:'Reply rate doubled on a small list.'},
+{id:8,listing:9,name:'Marta Silva',rating:5,comment:'Honest gap analysis, no invented experience. Got two interviews.'}
+];
+var orders=[
+{id:1,code:'PF-8K2QX',listing:1,seller:2,buyer:'Alex Morgan',price:19,status:'Completed',method:'PayPal (manual)'},
+{id:2,code:'PF-3M7ZA',listing:3,seller:4,buyer:'Alex Morgan',price:29,status:'Completed',method:'Bank transfer (manual)'},
+{id:3,code:'PF-9T4LD',listing:2,seller:3,buyer:'Samira Holt',price:24,status:'Completed',method:'PayPal (manual)'},
+{id:4,code:'PF-5R8WN',listing:1,seller:2,buyer:'Tom Becker',price:19,status:'Pending payment',method:'Bank transfer (manual)'},
+{id:5,code:'PF-2P6KE',listing:4,seller:2,buyer:'Lena Fischer',price:15,status:'Completed',method:'PayPal (manual)'},
+{id:6,code:'PF-7H9VB',listing:6,seller:4,buyer:'Omar Haddad',price:17,status:'Completed',method:'Bank transfer (manual)'},
+{id:7,code:'PF-4D3FS',listing:5,seller:3,buyer:'Nina Petrova',price:21,status:'Pending payment',method:'PayPal (manual)'},
+{id:8,code:'PF-6J1MC',listing:7,seller:2,buyer:'Chris Dalton',price:23,status:'Completed',method:'Bank transfer (manual)'}
+];
+var payouts=[{id:1,seller:2,amount:120,method:'PayPal',status:'Paid'},{id:2,seller:3,amount:86.40,method:'Bank transfer',status:'Requested'}];
+var view='home', currentId=null, query='', cat='';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(v){return '$'+Number(v).toFixed(2)}
+function byId(id){return listings.filter(function(l){return l.id===id})[0]}
+function avg(id){var r=reviews.filter(function(x){return x.listing===id});if(!r.length)return[0,0];var s=0;r.forEach(function(x){s+=x.rating});return[(s/r.length).toFixed(1),r.length]}
+function stars(a){var out='';for(var i=1;i<=5;i++)out+='<span class="star'+(i<=Math.round(a)?' on':'')+'">&#9733;</span>';return out}
+function pill(st){return '<span class="pill pill-'+st.toLowerCase().replace(/ /g,'-')+'">'+st+'</span>'}
+function tabs(){var t=[['home','Marketplace'],['seller','Seller Studio'],['library','My Library'],['admin','Admin']];
+ document.getElementById('tabs').innerHTML=t.map(function(x){return '<button class="'+(view===x[0]?'active':'')+'" onclick="show(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
+function show(v,id){view=v;if(id)currentId=id;tabs();render();window.scrollTo(0,0)}
+function card(l){var a=avg(l.id);return '<article class="card prompt-card"><a class="cover cover-'+l.color+'" href="#" onclick="show(\'detail\','+l.id+');return false"><span class="badge">'+l.model+'</span>'+(l.featured?'<span class="badge gold">Featured</span>':'')+'<span class="cover-title">'+esc(l.title)+'</span><span class="cover-cat">'+l.cat+'</span></a><div class="card-body"><h3><a href="#" onclick="show(\'detail\','+l.id+');return false">'+esc(l.title)+'</a></h3><p class="muted">'+esc(l.desc)+'</p><div class="meta"><span>'+stars(a[0])+' '+(a[1]?a[0]+' ('+a[1]+')':'No reviews yet')+'</span><span>'+l.sales+' sales</span></div><div class="meta"><span>by '+sellers[l.seller]+'</span><strong class="price">'+money(l.price)+'</strong></div></div></article>'}
+function render(){
+ var el=document.getElementById('app');
+ if(view==='home'){
+  var live=listings.filter(function(l){return l.status==='Live'&&(!cat||l.cat===cat)&&(!query||(l.title+' '+l.desc+' '+l.tags+' '+l.cat+' '+l.model).toLowerCase().indexOf(query.toLowerCase())>-1)});
+  live.sort(function(a,b){return (b.featured-a.featured)||(b.sales-a.sales)});
+  var cats=['','Marketing','Image Generation','Coding','SEO & Content','Design','Career'];
+  el.innerHTML='<section class="hero"><div><p class="eyebrow">AI PROMPT MARKETPLACE</p><h1>Buy and sell proven AI prompts</h1><p class="lead">See a real preview and example output before you buy — the full prompt unlocks in your library after payment is confirmed.</p><div class="searchbar"><input id="q" value="'+esc(query)+'" placeholder="Search prompts, tags, categories…"><button class="btn" onclick="query=document.getElementById(\'q\').value;render()">Search</button></div><div class="hero-stats"><span><strong>'+listings.filter(function(l){return l.status==='Live'}).length+'</strong> live prompts</span><span><strong>'+listings.reduce(function(s,l){return s+l.sales},0)+'</strong> sales</span><span><strong>'+commission+'%</strong> marketplace commission</span></div></div><div class="hero-panel"><h3>How buying works</h3><ol><li>Preview the prompt and example output.</li><li>Place an order and pay using the owner\'s manual instructions or payment link.</li><li>Payment is confirmed and the full prompt unlocks with one-click copy.</li></ol><button class="btn" onclick="show(\'seller\')">Open a seller account</button></div></section>'
+  +'<div class="filters"><select onchange="cat=this.value;render()">'+cats.map(function(c){return '<option value="'+c+'"'+(cat===c?' selected':'')+'>'+(c||'All categories')+'</option>'}).join('')+'</select></div>'
+  +'<h2 class="section-title">'+live.length+' prompts</h2><div class="grid">'+live.map(card).join('')+'</div>';
+ }
+ if(view==='detail'){
+  var l=byId(currentId),a=avg(l.id);
+  var rev=reviews.filter(function(r){return r.listing===l.id}).map(function(r){return '<div class="review"><strong>'+esc(r.name)+'</strong> '+stars(r.rating)+'<p>'+esc(r.comment)+'</p></div>'}).join('')||'<p class="muted">No reviews yet.</p>';
+  el.innerHTML='<p><a href="#" onclick="show(\'home\');return false">&larr; Back to marketplace</a></p><div class="detail"><div>'
+  +'<div class="cover big cover-'+l.color+'"><span class="badge">'+l.model+'</span>'+(l.featured?'<span class="badge gold">Featured</span>':'')+'<span class="cover-title">'+esc(l.title)+'</span><span class="cover-cat">'+l.cat+'</span></div>'
+  +'<h1>'+esc(l.title)+'</h1><div class="meta"><span>'+stars(a[0])+' '+(a[1]?a[0]+' ('+a[1]+' reviews)':'No reviews yet')+'</span><span>'+l.sales+' sales</span><span>'+l.views+' views</span></div>'
+  +'<p class="lead">'+esc(l.desc)+'</p><h3>Prompt preview</h3><div class="preview-box">'+esc(l.preview)+'<div class="lock">&#128274; Full prompt unlocks after purchase.</div></div>'
+  +'<h3>Example output</h3><div class="example-box">'+esc(l.example)+'</div><p>'+l.tags.split(',').map(function(t){return '<span class="tag">'+esc(t.trim())+'</span>'}).join('')+'</p>'
+  +'<h3>Ratings &amp; reviews</h3>'+rev
+  +'<div class="panel"><h4>Rate this prompt (buyers only)</h4><label>Rating <select id="rate"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><label>Review <textarea id="rateText" rows="3" placeholder="What result did you get?"></textarea></label><button class="btn" onclick="rate('+l.id+')">Submit review</button></div></div>'
+  +'<aside class="buybox"><div class="price big-price">'+money(l.price)+'</div><ul class="checklist"><li>Full prompt with variables</li><li>Example output included</li><li>Unlocks after payment confirmation</li><li>One-click copy</li></ul><div class="seller-card"><strong>'+sellers[l.seller]+'</strong></div>'
+  +'<label>Your name <input id="buyerName" value="Alex Morgan"></label><label>Payment method <select id="payMethod"><option>Bank transfer (manual)</option><option>PayPal (manual)</option><option>Card via owner payment link</option></select></label>'
+  +'<button class="btn block" onclick="buy('+l.id+')">Buy this prompt</button><p class="muted small">Honest checkout: no built-in card processing. Pay using the owner\'s manual instructions or their own PayPal / Stripe payment link; the prompt unlocks once payment is confirmed.</p></aside></div>';
+ }
+ if(view==='seller'){
+  var mine=listings.filter(function(l){return l.seller===2}), myOrders=orders.filter(function(o){return o.seller===2});
+  var gross=0,net=0,comm=0;myOrders.forEach(function(o){if(o.status==='Completed'){gross+=o.price;comm+=o.price*commission/100;net+=o.price*(1-commission/100)}});
+  el.innerHTML='<h1>Seller Studio</h1><p class="muted">Maya Prompt Studio · Marketplace commission is '+commission+'% — you keep '+(100-commission)+'% of every sale.</p>'
+  +'<div class="stats"><div class="stat"><span>Completed sales</span><strong>'+myOrders.filter(function(o){return o.status==='Completed'}).length+'</strong></div><div class="stat"><span>Gross sales</span><strong>'+money(gross)+'</strong></div><div class="stat"><span>Commission paid</span><strong>'+money(comm)+'</strong></div><div class="stat"><span>Your net earnings</span><strong>'+money(net)+'</strong></div></div>'
+  +'<div class="panel"><h3>Create a prompt listing</h3><label>Title <input id="newTitle" placeholder="e.g. Email Subject Line Machine"></label><label>Price ($) <input id="newPrice" type="number" value="19"></label><label>Public preview <textarea id="newPreview" rows="2"></textarea></label><label>Full prompt (locked) <textarea id="newFull" rows="3"></textarea></label><button class="btn" onclick="createListing()">Submit for admin approval</button></div>'
+  +'<h2>My listings</h2><div class="table-wrap"><table><tr><th>Title</th><th>Price</th><th>Sales</th><th>Status</th></tr>'
+  +mine.map(function(l){return '<tr><td><strong>'+esc(l.title)+'</strong><br><small class="muted">'+l.cat+' / '+l.model+'</small></td><td>'+money(l.price)+'</td><td>'+l.sales+'</td><td>'+pill(l.status)+'</td></tr>'}).join('')+'</table></div>'
+  +'<h2>Orders &amp; commissions</h2><div class="table-wrap"><table><tr><th>Order</th><th>Buyer</th><th>Price</th><th>Commission</th><th>You earn</th><th>Status</th><th></th></tr>'
+  +myOrders.map(function(o){return '<tr><td>'+o.code+'</td><td>'+esc(o.buyer)+'</td><td>'+money(o.price)+'</td><td>'+money(o.price*commission/100)+' ('+commission+'%)</td><td><strong>'+money(o.price*(1-commission/100))+'</strong></td><td>'+pill(o.status)+'</td><td>'+(o.status==='Pending payment'?'<button class="btn small" onclick="confirmOrder('+o.id+')">Confirm payment</button>':'')+'</td></tr>'}).join('')+'</table></div>'
+  +'<div class="panel"><h3>Request a payout</h3><p class="muted">Payouts are sent manually by the marketplace owner.</p><label>Amount <input id="payoutAmt" type="number" value="50"></label><button class="btn" onclick="requestPayout()">Request payout</button>'
+  +payouts.filter(function(p){return p.seller===2}).map(function(p){return '<p>'+money(p.amount)+' via '+p.method+' — '+pill(p.status)+'</p>'}).join('')+'</div>';
+ }
+ if(view==='library'){
+  var mine=orders.filter(function(o){return o.buyer==='Alex Morgan'});
+  el.innerHTML='<h1>My Library</h1><p class="muted">Completed orders show the full prompt with one-click copy.</p>'
+  +mine.map(function(o){var l=byId(o.listing);return '<div class="panel"><div class="meta"><strong>'+esc(l.title)+'</strong>'+pill(o.status)+'</div><p class="muted">Order '+o.code+' · '+money(o.price)+'</p>'+(o.status==='Completed'?'<div class="preview-box unlocked" id="prompt-'+o.id+'">'+esc(l.full)+'</div><button class="btn small" onclick="copyPrompt('+o.id+',this)">Copy prompt</button>':'<p>Pay using the owner\'s instructions with reference <strong>'+o.code+'</strong>. The prompt unlocks after confirmation.</p>')+'</div>'}).join('');
+ }
+ if(view==='admin'){
+  var gmv=0,comm=0;orders.forEach(function(o){if(o.status==='Completed'){gmv+=o.price;comm+=o.price*commission/100}});
+  el.innerHTML='<h1>Admin dashboard</h1><div class="stats"><div class="stat"><span>Gross merchandise value</span><strong>'+money(gmv)+'</strong></div><div class="stat"><span>Commission earned</span><strong>'+money(comm)+'</strong></div><div class="stat"><span>Pending payments</span><strong>'+orders.filter(function(o){return o.status==='Pending payment'}).length+'</strong></div><div class="stat"><span>Awaiting review</span><strong>'+listings.filter(function(l){return l.status==='Pending'}).length+'</strong></div></div>'
+  +'<h2>Listing moderation</h2><div class="table-wrap"><table><tr><th>Title</th><th>Seller</th><th>Price</th><th>Status</th><th>Actions</th></tr>'
+  +listings.map(function(l){return '<tr><td><strong>'+esc(l.title)+'</strong>'+(l.featured?' <span class="badge gold">Featured</span>':'')+'</td><td>'+sellers[l.seller]+'</td><td>'+money(l.price)+'</td><td>'+pill(l.status)+'</td><td><button class="btn small" onclick="moderate('+l.id+',\'Live\')">Approve / Live</button> <button class="btn ghost small" onclick="moderate('+l.id+',\'Paused\')">Pause</button> <button class="btn ghost small" onclick="feature('+l.id+')">'+(l.featured?'Unfeature':'Feature')+'</button></td></tr>'}).join('')+'</table></div>'
+  +'<h2>Orders</h2><div class="table-wrap"><table><tr><th>Order</th><th>Buyer</th><th>Price</th><th>Commission</th><th>Seller net</th><th>Status</th><th></th></tr>'
+  +orders.map(function(o){return '<tr><td>'+o.code+'<br><small class="muted">'+o.method+'</small></td><td>'+esc(o.buyer)+'</td><td>'+money(o.price)+'</td><td>'+money(o.price*commission/100)+'</td><td>'+money(o.price*(1-commission/100))+'</td><td>'+pill(o.status)+'</td><td>'+(o.status==='Pending payment'?'<button class="btn small" onclick="confirmOrder('+o.id+')">Confirm payment</button>':'')+'</td></tr>'}).join('')+'</table></div>'
+  +'<div class="panel"><h3>Marketplace settings</h3><label>Commission percent <input id="commInput" type="number" value="'+commission+'"></label><label>Your PayPal link (optional) <input placeholder="https://paypal.me/yourname"></label><label>Your Stripe payment link (optional) <input placeholder="https://buy.stripe.com/…"></label><p class="muted small">Payments use your own accounts — no built-in card processing and no bundled third-party keys. Orders unlock when you confirm payment.</p><button class="btn" onclick="commission=Number(document.getElementById(\'commInput\').value)||0;render()">Save settings</button></div>'
+  +'<div class="panel"><h3>Seller payout requests</h3>'+payouts.map(function(p){return '<p><strong>'+sellers[p.seller]+'</strong> — '+money(p.amount)+' via '+p.method+' '+pill(p.status)+' <button class="btn small" onclick="payoutStatus('+p.id+')">Mark paid</button></p>'}).join('')+'</div>';
+ }
+}
+function buy(id){var l=byId(id);var code='PF-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ orders.push({id:orders.length+1,code:code,listing:id,seller:l.seller,buyer:document.getElementById('buyerName').value||'Alex Morgan',price:l.price,status:'Pending payment',method:document.getElementById('payMethod').value});
+ alert('Order '+code+' created. Pay using the owner\'s manual instructions with this code as reference. Confirm it in Admin (or Seller Studio) to unlock the prompt.');
+ show('library');}
+function confirmOrder(id){orders.forEach(function(o){if(o.id===id&&o.status==='Pending payment'){o.status='Completed';byId(o.listing).sales++}});render()}
+function moderate(id,st){byId(id).status=st;render()}
+function feature(id){byId(id).featured=byId(id).featured?0:1;render()}
+function payoutStatus(id){payouts.forEach(function(p){if(p.id===id)p.status='Paid'});render()}
+function createListing(){var t=document.getElementById('newTitle').value.trim();if(!t){alert('Add a title first.');return}
+ listings.push({id:listings.length+1,seller:2,title:t,cat:'Marketing',model:'ChatGPT',price:Number(document.getElementById('newPrice').value)||19,sales:0,views:0,color:'violet',featured:0,status:'Pending',desc:'New seller listing awaiting admin approval.',preview:document.getElementById('newPreview').value,full:document.getElementById('newFull').value,example:'',tags:'new'});
+ alert('Listing submitted. Approve it in Admin to make it Live.');render()}
+function requestPayout(){payouts.push({id:payouts.length+1,seller:2,amount:Number(document.getElementById('payoutAmt').value)||0,method:'PayPal',status:'Requested'});render()}
+function rate(id){var owns=orders.some(function(o){return o.listing===id&&o.status==='Completed'&&o.buyer==='Alex Morgan'});
+ if(!owns){alert('Only buyers with a completed order can rate this prompt. Buy it and confirm payment first.');return}
+ reviews.push({id:reviews.length+1,listing:id,name:'Alex Morgan',rating:Number(document.getElementById('rate').value),comment:document.getElementById('rateText').value});render()}
+function copyPrompt(id,btn){var t=document.getElementById('prompt-'+id).innerText;
+ if(navigator.clipboard)navigator.clipboard.writeText(t);btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy prompt'},1800)}
+tabs();render();
+</script></body></html>
