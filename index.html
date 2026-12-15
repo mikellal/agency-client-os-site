@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ForgeLab AI — Digital Products, Courses &amp; Business Systems</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://forgelab-cart.mikellaly1520.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForgeLab AI — Digital Products, Courses &amp; Business Systems</title><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="description" content="ForgeLab AI: premium digital products, AI business bundles, courses, ebooks, website templates and toolkits. Browse all products or Produtos Brasil.">
 <link rel="canonical" href="https://agencyclientos.dpdns.org/">
 <meta property="og:title" content="ForgeLab AI — Digital Products, Courses & Business Systems">
@@ -310,6 +310,13 @@ checkout.onclick=function(){
  if(direct){err.textContent="";window.location.href=direct;return}
  var name=clean(nameInput.value,80);
  if(!cart.length||!name){err.textContent=T.err;return}
+ if(cart.every(function(i){return i.currency==="USD"})){
+  checkout.disabled=true;err.textContent="Preparing secure checkout…";
+  fetch("https://forgelab-cart.mikellaly1520.workers.dev/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(function(i){return{name:i.name,qty:i.qty,price:i.price}})})})
+  .then(function(r){return r.json().then(function(d){if(!r.ok||!d.url)throw new Error(d.error||"Checkout failed");window.location.href=d.url})})
+  .catch(function(e){checkout.disabled=false;err.textContent=e.message||"Checkout failed. Please try again."});
+  return;
+ }
  err.textContent="";
  confirmBox.textContent="";
  confirmBox.appendChild(el("h3","",T.confirmTitle));
@@ -331,4 +338,4 @@ checkout.onclick=function(){
 }
 render();
 })();
-</script></body></html>
+</script><!--seo-internal-nav--><nav aria-label="Explore ForgeLab AI" style="text-align:center;padding:22px 16px;border-top:1px solid rgba(201,162,75,.35);font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase"><a href="/products/" style="color:#e8c87a;text-decoration:none;margin:0 10px">Products</a><a href="/premium/" style="color:#e8c87a;text-decoration:none;margin:0 10px">Premium</a><a href="/guides/" style="color:#e8c87a;text-decoration:none;margin:0 10px">Guides</a><a href="/free-checklist/" style="color:#e8c87a;text-decoration:none;margin:0 10px">Free Checklist</a><a href="/products-br/" style="color:#e8c87a;text-decoration:none;margin:0 10px">Produtos Brasil</a></nav></body></html>
