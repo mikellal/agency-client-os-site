@@ -32,6 +32,16 @@ footer{border-top:1px solid rgba(201,162,75,.3);padding:44px 0;color:#d8cbb2;tex
 @media(max-width:640px){.hero{padding:70px 0 60px}nav{gap:14px}.brand{width:100%;justify-content:center}nav{justify-content:center}}
 :focus-visible{outline:3px solid #e8c87a;outline-offset:3px}.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#e8c87a;color:#171106;padding:10px 16px;z-index:20}
 details{border:1px solid rgba(201,162,75,.3);padding:20px 24px;margin:12px auto;max-width:820px;text-align:left;background:#100c07}summary{cursor:pointer;font-family:"Playfair Display",serif;font-size:20px}details p{color:#d8cbb2}
+
+.sample{border:1px solid rgba(201,162,75,.4);padding:56px 34px;background:radial-gradient(600px 280px at 50% 0,rgba(201,162,75,.16),transparent);max-width:820px;margin:auto}
+.sample form{display:grid;gap:16px;margin-top:32px;text-align:left}
+.sample label{font-weight:600;letter-spacing:.04em}
+.sample input,.sample select,.sample textarea{width:100%;margin-top:6px;padding:14px 16px;background:#100c07;border:1px solid rgba(201,162,75,.45);color:#f3ead8;font:inherit;border-radius:0}
+.sample textarea{min-height:110px;resize:vertical}
+.sample button{border:0;cursor:pointer;font:inherit}
+.sample .fallback{text-align:center;color:#d8cbb2;margin:22px 0 0}
+.sample .fallback a{color:#e8c87a;font-weight:700}
+@media(max-width:640px){.sample{padding:40px 22px}}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><nav>
 <a class="brand" href="/"><img width="44" height="44" src="assets/forgelab-ai-profile.jpg" alt="ForgeLab AI logo">ForgeLab AI</a>
@@ -64,7 +74,26 @@ details{border:1px solid rgba(201,162,75,.3);padding:20px 24px;margin:12px auto;
 <div class="grid">
 <div class="card"><h3>See inside first</h3><p>Screenshots and intro videos on every product, so you know exactly what you get.</p><a href="/products/">Look inside →</a></div>
 <div class="card"><h3>7-day guarantee</h3><p>Hotmart products are covered by a 7-day guarantee. No income promises, ever.</p><a href="/products/">Shop with confidence →</a></div>
-<div class="card"><h3>Free sample</h3><p>Not sure where to start? Ask for a free sample and we will point you to the right product.</p><a href="mailto:support@agencyclientos.dpdns.org?subject=Free%20sample">Request a sample →</a></div>
+<div class="card"><h3>Free sample</h3><p>Not sure where to start? Ask for a free sample and we will point you to the right product.</p><a href="#free-sample">Request a free sample →</a></div>
+</div></div></section>
+<section id="free-sample"><div class="wrap"><div class="sample">
+<div class="eyebrow" style="text-align:center">Free Sample</div><div class="rule"></div><h2>Request a free sample</h2>
+<p class="sub" style="margin-top:16px;text-align:center">Tell us what you are interested in and we will email you a free sample plus the right product to start with.</p>
+<form id="free-sample-form" action="mailto:support@agencyclientos.dpdns.org?subject=Free%20sample%20request%20-%20ForgeLab%20AI" method="post" enctype="text/plain">
+<label>Your name<input name="name" autocomplete="name" required placeholder="Your name"></label>
+<label>Your email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label>I am interested in<select name="interest" required>
+<option value="All-in-One AI Business Bundle">All-in-One AI Business Bundle</option>
+<option value="AI Business Courses Bundle">AI Business Courses Bundle</option>
+<option value="AI Business Club">AI Business Club</option>
+<option value="Agency Client OS">Agency Client OS</option>
+<option value="Produtos Brasil">Produtos Brasil</option>
+<option value="Not sure yet - recommend one">Not sure yet — recommend one</option>
+</select></label>
+<label>Message (optional)<textarea name="message" placeholder="What are you trying to build or sell?"></textarea></label>
+<button class="btn gold" type="submit">Send free sample request</button>
+</form>
+<p class="fallback">Prefer email? Write to <a href="mailto:support@agencyclientos.dpdns.org?subject=Free%20sample%20request%20-%20ForgeLab%20AI&amp;body=Hi%20ForgeLab%20AI%2C%0A%0AI%20would%20like%20a%20free%20sample.%0A%0AName%3A%0AProduct%20I%20am%20interested%20in%3A%0A%0AThank%20you!">support@agencyclientos.dpdns.org</a></p>
 </div></div></section>
 <section><div class="wrap"><div class="eyebrow" style="text-align:center">Before you buy</div><div class="rule"></div><h2>FAQ</h2><p class="sub" style="margin-top:14px;text-align:center">Frequently asked questions</p>
 <div style="margin-top:36px">
@@ -87,4 +116,13 @@ details{border:1px solid rgba(201,162,75,.3);padding:20px 24px;margin:12px auto;
 <p style="font-family:'Playfair Display',serif;font-size:22px;color:#f3ead8">ForgeLab AI</p>
 <p><a href="/products/">All products</a> · <a href="/products-br/">Produtos Brasil</a> · <a href="mailto:support@agencyclientos.dpdns.org">support@agencyclientos.dpdns.org</a></p>
 </div></footer>
+<script>
+document.getElementById('free-sample-form').addEventListener('submit',function(e){
+e.preventDefault();
+var f=new FormData(e.target);
+var subject='Free sample request - ForgeLab AI';
+var body='Hi ForgeLab AI,\n\nI would like a free sample.\n\nName: '+f.get('name')+'\nEmail: '+f.get('email')+'\nInterested in: '+f.get('interest')+'\nMessage: '+(f.get('message')||'-')+'\n\nThank you!';
+window.location.href='mailto:support@agencyclientos.dpdns.org?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+</script>
 </body></html>
