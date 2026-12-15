@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://agencyclientos.dpdns.org/sitemap.xml
