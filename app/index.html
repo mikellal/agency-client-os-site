@@ -24,7 +24,41 @@ table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;
 .gatecard{background:#fff;max-width:460px;width:100%;border-radius:20px;padding:28px}.gatecard h2{margin-top:0}.err{color:var(--bad);font-weight:700;min-height:1.2em}.ok{color:var(--ok);font-weight:800}
 footer{color:var(--mut);padding:30px 0;font-size:.9rem}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}table{font-size:.85rem}}
-</style></head><body>
+</style><style id="fl-mobile-hardening">/* ForgeLab mobile hardening 2026-12-15 */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip}
+img,video,iframe,canvas{max-width:100%}
+img,video{height:auto}
+table{max-width:100%}
+pre{max-width:100%;overflow-x:auto}
+@media(max-width:640px){
+ html{-webkit-text-size-adjust:100%}
+ body{font-size:16px;line-height:1.6}
+ h1{font-size:clamp(30px,9vw,42px)!important;line-height:1.12!important;overflow-wrap:break-word}
+ h2{font-size:clamp(24px,7vw,34px)!important;line-height:1.2!important;overflow-wrap:break-word}
+ h3{overflow-wrap:break-word}
+ p,li,td,th{overflow-wrap:break-word}
+ a,button,input,select,textarea{min-height:44px}
+ input,select,textarea{font-size:16px!important;max-width:100%}
+ .btn,.cta,.chip,.vbtn,button{padding-top:12px;padding-bottom:12px}
+ nav,header .wrap,.topbar .wrap{flex-wrap:wrap;row-gap:10px}
+ section{padding-top:48px;padding-bottom:48px}
+ .wrap,.container{padding-left:18px;padding-right:18px}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .modal,.lightbox{padding:10px}
+ .mbox{max-height:calc(100dvh - 20px);overflow-y:auto}
+ .mclose{width:44px;height:44px}
+ #fl-cart-btn{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px)}
+ #fl-cart-drawer{width:min(430px,100vw)}
+ .fl-x{min-width:44px;min-height:44px}
+ .fl-qty button,.fl-remove{min-width:44px;min-height:44px}
+}
+@media(max-width:480px){
+ .grid{grid-template-columns:1fr!important}
+ .eyebrow{letter-spacing:.22em}
+}
+</style>
+</head><body>
 <header class="top"><div class="wrap toprow">
 <div><div class="brand">Agency Client <span>OS</span></div><div class="sub">Client management software · CRM, marketing &amp; sales KPIs, reports</div></div>
 <div class="row"><span class="pill" id="licPill">Demo mode</span><button class="btn gold" id="activateBtn">Activate license</button></div>
