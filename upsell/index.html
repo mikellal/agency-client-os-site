@@ -1,11 +1,7 @@
-<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='hotmart-sales-funnel';document.querySelector('.widget-box').appendChild(d);checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')});
-</script>
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="One-time upgrade: the All-in-One AI Business Bundle — 3 courses, 3 ebooks, 4 website templates and 8 business toolkits.">
@@ -81,21 +77,18 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 20px 46p
       </div>
       <img class="cover" src="cover.jpg" alt="All-in-One AI Business Bundle cover" width="1200" height="1200">
     </div>
-    <!-- HOTMART UPSELL WIDGET: In Hotmart > Tools > Sales Funnel, create the
-         upsell step using this page as the Buyer page URL. Hotmart then
-         generates the buy/refuse widget code: paste that code inside the
-         div below, replacing the two fallback buttons. Keep the div. -->
-    <div class="widget-box" id="hotmart-widget">
+    <!-- ForgeLab direct cart upsell -->
+    <div class="widget-box" id="direct-widget">
       <h2>Add the All-in-One Bundle to your order?</h2>
       <p>One click adds everything below for $179.99. If not, your original order stays exactly as it is.</p>
-      <a class="btn btn-yes" href="https://pay.hotmart.com/X108962277B?checkoutMode=10">Yes — add the bundle for $179.99</a>
-      <a class="btn btn-no" href="https://hotmart.com/en/marketplace/products/all-in-one-ai-business-bundle/X108962277B">No thanks, I will pass on this upgrade</a>
-      <p class="guarantee">Secure checkout by Hotmart &nbsp;•&nbsp; 7-day money-back guarantee &nbsp;•&nbsp; Instant access</p>
+      <button type="button" class="btn btn-yes fl-add" data-name="All-in-One AI Business Bundle" data-price="179.99" data-currency="USD" data-variant="">Add to Cart — $179.99</button>
+      <a class="btn btn-no" href="/products/">No thanks, I will pass on this upgrade</a>
+      <p class="guarantee">Direct order from ForgeLab AI &nbsp;•&nbsp; 7-day money-back guarantee &nbsp;•&nbsp; Instant access</p>
     </div>
   </div>
   <section>
     <h2 class="sec">Everything inside the bundle</h2>
-    <p class="sec-sub">Four complete collections, delivered together. Courses open in the Hotmart Members Area; templates, ebooks and toolkits arrive as downloadable files.</p>
+    <p class="sec-sub">Four complete collections, delivered together. Access and downloadable files are delivered to your email after payment.</p>
     <div class="cards">
       <div class="card">
         <span class="tag">3 video courses · 78 lessons</span>
@@ -153,19 +146,139 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 20px 46p
   </div>
   <section class="faq">
     <h2 class="sec">Quick questions</h2>
-    <details><summary>How do I get access?</summary><p>Immediately after checkout. The 3 courses open in your Hotmart Members Area, and the ebooks, website templates and toolkits are downloadable files in the same account.</p></details>
+    <details><summary>How do I get access?</summary><p>After payment, access and downloadable files are sent to your delivery email.</p></details>
     <details><summary>Is this a subscription?</summary><p>No. The bundle is a single one-time payment of $179.99, added to the order you are completing now.</p></details>
-    <details><summary>What if it is not for me?</summary><p>Every product in the bundle is covered by a 7-day money-back guarantee through Hotmart.</p></details>
+    <details><summary>What if it is not for me?</summary><p>Every product in the bundle is covered by a 7-day money-back guarantee.</p></details>
     <details><summary>Can I use the website templates for my business?</summary><p>Yes — each template is licensed for one business website. They are front-end HTML templates: edit the content, host them anywhere, and connect your own payment link for checkout. Reselling the templates themselves is not included.</p></details>
   </section>
   <div class="widget-box">
     <h2>Ready when you are</h2>
     <p>Add the complete All-in-One AI Business Bundle to this order for $179.99 — or continue with your original order only.</p>
-    <a class="btn btn-yes" href="https://pay.hotmart.com/X108962277B?checkoutMode=10">Yes — add the bundle for $179.99</a>
-    <a class="btn btn-no" href="https://hotmart.com/en/marketplace/products/all-in-one-ai-business-bundle/X108962277B">No thanks, I will pass on this upgrade</a>
-    <p class="guarantee">Secure checkout by Hotmart &nbsp;•&nbsp; 7-day money-back guarantee &nbsp;•&nbsp; Instant access</p>
+    <button type="button" class="btn btn-yes fl-add" data-name="All-in-One AI Business Bundle" data-price="179.99" data-currency="USD" data-variant="">Add to Cart — $179.99</button>
+    <a class="btn btn-no" href="/products/">No thanks, I will pass on this upgrade</a>
+    <p class="guarantee">Direct order from ForgeLab AI &nbsp;•&nbsp; 7-day money-back guarantee &nbsp;•&nbsp; Instant access</p>
   </div>
 </main>
-<footer>Checkout, delivery and refunds are handled by Hotmart. This page is an optional upgrade offer; declining it does not change your original order.</footer>
-</body>
+<footer>Orders, delivery and refunds are handled directly by ForgeLab AI. This page is an optional upgrade offer; declining it does not change your original order.</footer>
+<style id="fl-cart-css">
+.fl-add{cursor:pointer;border:0;width:100%}
+.fl-variant{width:100%;padding:11px;margin:0 0 10px;background:#171106;color:#f3ead8;border:1px solid #c9a24b;border-radius:6px;font:inherit}
+#fl-cart-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#171106;border:0;border-radius:999px;padding:14px 18px;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer}
+#fl-cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none}
+#fl-cart-overlay.open{display:block}
+#fl-cart-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:#120e07;color:#f3ead8;z-index:10000;transform:translateX(105%);transition:transform .25s;box-shadow:-10px 0 40px rgba(0,0,0,.5);display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif}
+#fl-cart-drawer.open{transform:none}
+.fl-cart-head{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid #3a2d16}
+.fl-cart-head h2{margin:0;font-size:22px}.fl-x{background:none;border:0;color:#f3ead8;font-size:28px;cursor:pointer}
+#fl-cart-items{overflow:auto;padding:14px 18px;flex:1}
+.fl-item{border:1px solid #3a2d16;border-radius:10px;padding:12px;margin-bottom:12px;background:#1b1409}
+.fl-item-name{font-weight:700;line-height:1.35}.fl-item-var{color:#d8cbb2;font-size:13px;margin-top:3px}
+.fl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.fl-qty{display:flex;align-items:center;gap:8px}.fl-qty button,.fl-remove{background:#2a1f0e;color:#f3ead8;border:1px solid #c9a24b;border-radius:6px;padding:6px 10px;cursor:pointer}
+.fl-cart-foot{padding:16px 18px;border-top:1px solid #3a2d16}
+.fl-total{font-size:19px;font-weight:800;margin:6px 0}
+.fl-cart-foot label{display:block;font-size:13px;color:#d8cbb2;margin-top:10px}
+.fl-cart-foot input{width:100%;box-sizing:border-box;padding:12px;margin-top:5px;background:#fff;color:#111;border:1px solid #c9a24b;border-radius:6px;font:inherit}
+#fl-checkout{width:100%;margin-top:14px;padding:15px;border:0;border-radius:8px;background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#171106;font-weight:900;cursor:pointer}
+#fl-checkout:disabled{opacity:.45;cursor:not-allowed}
+.fl-note{font-size:12px;color:#d8cbb2;line-height:1.5;margin-top:10px}.fl-err{color:#ffb4a2;font-size:13px;min-height:18px;margin-top:8px}
+@media(max-width:520px){#fl-cart-btn{right:12px;bottom:12px;padding:13px 16px}}
+</style><script id="fl-cart-js">
+(function(){
+"use strict";
+var KEY="forgelab_cart_v1", SUPPORT="support@agencyclientos.dpdns.org";
+var pt=document.documentElement.lang&&document.documentElement.lang.toLowerCase().indexOf("pt")===0;
+var T=pt?{cart:"Carrinho",empty:"Seu carrinho está vazio.",remove:"Remover",total:"Total",name:"Seu nome",email:"E-mail para entrega",checkout:"Enviar pedido por e-mail",note:"Ao enviar, seu aplicativo de e-mail abrirá com o pedido preenchido. Depois enviaremos o link de pagamento seguro.",err:"Preencha nome e um e-mail válido.",subject:"Pedido ForgeLab AI",hello:"Olá ForgeLab AI, quero comprar:",added:"Adicionado ✓"}:
+{cart:"Your cart",empty:"Your cart is empty.",remove:"Remove",total:"Total",name:"Your name",email:"Delivery email",checkout:"Send order by email",note:"Your email app will open with the order prefilled. We then reply with the secure payment link and delivery details.",err:"Please enter your name and a valid email.",subject:"ForgeLab AI order",hello:"Hi ForgeLab AI, I want to order:",added:"Added ✓"};
+function clean(s,n){return String(s==null?"":s).replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,n||140)}
+function validItem(x){
+ if(!x||typeof x!=="object")return null;
+ var name=clean(x.name,140), variant=clean(x.variant,60), cur=x.currency==="BRL"?"BRL":"USD";
+ var price=Number(x.price), qty=Math.floor(Number(x.qty));
+ if(!name||!isFinite(price)||price<0||price>100000||!isFinite(qty))return null;
+ qty=Math.max(1,Math.min(99,qty));
+ return {id:clean(x.id,180)||(name+"|"+variant+"|"+cur+"|"+price),name:name,variant:variant,currency:cur,price:Math.round(price*100)/100,qty:qty};
+}
+function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(a))return[];return a.map(validItem).filter(Boolean).slice(0,100)}catch(e){return[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
+var cart=load();
+function money(cur,v){return cur==="BRL"?"R$ "+v.toFixed(2):"$"+v.toFixed(2)}
+function totals(){var t={};cart.forEach(function(i){t[i.currency]=(t[i.currency]||0)+i.price*i.qty});return t}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+var btn=el("button","","🛒 "+T.cart+" (0)");btn.id="fl-cart-btn";btn.type="button";btn.setAttribute("aria-label",T.cart);
+var overlay=el("div");overlay.id="fl-cart-overlay";
+var drawer=el("aside");drawer.id="fl-cart-drawer";drawer.setAttribute("aria-label",T.cart);
+var head=el("div","fl-cart-head");head.appendChild(el("h2","",T.cart));
+var x=el("button","fl-x","×");x.type="button";x.setAttribute("aria-label","Close");head.appendChild(x);
+var items=el("div");items.id="fl-cart-items";
+var foot=el("div","fl-cart-foot");
+var totalsBox=el("div");foot.appendChild(totalsBox);
+var nameLabel=el("label","",T.name), nameInput=document.createElement("input");
+nameInput.type="text";nameInput.maxLength=80;nameInput.autocomplete="name";nameInput.required=true;nameLabel.appendChild(nameInput);foot.appendChild(nameLabel);
+var emailLabel=el("label","",T.email), emailInput=document.createElement("input");
+emailInput.type="email";emailInput.maxLength=120;emailInput.autocomplete="email";emailInput.required=true;emailLabel.appendChild(emailInput);foot.appendChild(emailLabel);
+var err=el("div","fl-err");foot.appendChild(err);
+var checkout=el("button","",T.checkout);checkout.id="fl-checkout";checkout.type="button";foot.appendChild(checkout);
+foot.appendChild(el("div","fl-note",T.note));
+drawer.appendChild(head);drawer.appendChild(items);drawer.appendChild(foot);
+document.body.appendChild(btn);document.body.appendChild(overlay);document.body.appendChild(drawer);
+function open(){drawer.classList.add("open");overlay.classList.add("open")}
+function close(){drawer.classList.remove("open");overlay.classList.remove("open")}
+btn.onclick=open;overlay.onclick=close;x.onclick=close;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+function render(){
+ var count=cart.reduce(function(a,i){return a+i.qty},0);
+ btn.textContent="🛒 "+T.cart+" ("+count+")";
+ items.textContent="";
+ if(!cart.length)items.appendChild(el("p","",T.empty));
+ cart.forEach(function(item,idx){
+  var box=el("div","fl-item");
+  box.appendChild(el("div","fl-item-name",item.name));
+  if(item.variant)box.appendChild(el("div","fl-item-var",item.variant));
+  var row=el("div","fl-row"), qty=el("div","fl-qty");
+  var minus=el("button","","−");minus.type="button";minus.setAttribute("aria-label","Decrease quantity");
+  var q=el("span","",String(item.qty));
+  var plus=el("button","","+");plus.type="button";plus.setAttribute("aria-label","Increase quantity");
+  minus.onclick=function(){item.qty--;if(item.qty<1)cart.splice(idx,1);save();render()};
+  plus.onclick=function(){item.qty=Math.min(99,item.qty+1);save();render()};
+  qty.appendChild(minus);qty.appendChild(q);qty.appendChild(plus);row.appendChild(qty);
+  row.appendChild(el("strong","",money(item.currency,item.price*item.qty)));
+  var rem=el("button","fl-remove",T.remove);rem.type="button";
+  rem.onclick=function(){cart.splice(idx,1);save();render()};
+  row.appendChild(rem);box.appendChild(row);items.appendChild(box);
+ });
+ totalsBox.textContent="";
+ var t=totals(), curs=Object.keys(t);
+ if(!curs.length)totalsBox.appendChild(el("div","fl-total",T.total+": $0.00"));
+ curs.forEach(function(cur){totalsBox.appendChild(el("div","fl-total",T.total+": "+money(cur,t[cur])))});
+ checkout.disabled=!cart.length;
+}
+document.querySelectorAll(".fl-add").forEach(function(b){
+ b.addEventListener("click",function(){
+  var variant=clean(b.dataset.variant,60), price=Number(b.dataset.price), cur=b.dataset.currency==="BRL"?"BRL":"USD";
+  var sel=b.parentElement?b.parentElement.querySelector(".fl-variant"):null;
+  if(sel){var o=sel.options[sel.selectedIndex];price=Number(o.value);variant=clean(o.dataset.label,60)}
+  var item=validItem({name:b.dataset.name,variant:variant,currency:cur,price:price,qty:1});
+  if(!item)return;
+  var found=cart.find(function(i){return i.id===item.id});
+  if(found)found.qty=Math.min(99,found.qty+1);else cart.push(item);
+  save();render();open();
+  var old=b.textContent;b.textContent=T.added;setTimeout(function(){b.textContent=old},1200);
+ });
+});
+checkout.onclick=function(){
+ var name=clean(nameInput.value,80), email=clean(emailInput.value,120);
+ if(!cart.length||!name||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent=T.err;return}
+ err.textContent="";
+ var lines=[T.hello,""];
+ cart.forEach(function(i){lines.push("- "+i.name+(i.variant?" ("+i.variant+")":"")+" x"+i.qty+" — "+money(i.currency,i.price*i.qty))});
+ lines.push("");
+ var t=totals();Object.keys(t).forEach(function(cur){lines.push(T.total+": "+money(cur,t[cur]))});
+ lines.push("",T.name+": "+name,T.email+": "+email,"","Thank you!");
+ var subject=T.subject+" — "+cart.reduce(function(a,i){return a+i.qty},0)+" item(s)";
+ window.location.href="mailto:"+SUPPORT+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
+};
+render();
+})();
+</script></body>
 </html>
