@@ -164,18 +164,22 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 20px 46p
 .fl-add{cursor:pointer;border:0;width:100%}
 .fl-variant{width:100%;padding:11px;margin:0 0 10px;background:#171106;color:#f3ead8;border:1px solid #c9a24b;border-radius:6px;font:inherit}
 #fl-cart-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#171106;border:0;border-radius:999px;padding:14px 18px;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer}
-#fl-cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none}
+html.fl-cart-open,body.fl-cart-open{overflow:hidden!important;overscroll-behavior:none}
+body.fl-cart-open{position:fixed;left:0;right:0;width:100%}
+#fl-cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none;touch-action:none;overscroll-behavior:contain}
 #fl-cart-overlay.open{display:block}
-#fl-cart-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:#120e07;color:#f3ead8;z-index:10000;transform:translateX(105%);transition:transform .25s;box-shadow:-10px 0 40px rgba(0,0,0,.5);display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif}
+#fl-cart-drawer{position:fixed;top:0;right:0;height:100vh;height:100dvh;max-height:100dvh;overflow:hidden;width:min(430px,100vw);background:#120e07;color:#f3ead8;z-index:10000;transform:translateX(105%);transition:transform .25s;box-shadow:-10px 0 40px rgba(0,0,0,.5);display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif}
 #fl-cart-drawer.open{transform:none}
-.fl-cart-head{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid #3a2d16}
+.fl-cart-head{flex:0 0 auto;position:sticky;top:0;z-index:3;background:#120e07;display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid #3a2d16}
 .fl-cart-head h2{margin:0;font-size:22px}.fl-x{background:none;border:0;color:#f3ead8;font-size:28px;cursor:pointer}
-#fl-cart-items{overflow:auto;padding:14px 18px;flex:1}
+#fl-cart-items{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:14px 18px;flex:1 1 auto;min-height:0}
 .fl-item{border:1px solid #3a2d16;border-radius:10px;padding:12px;margin-bottom:12px;background:#1b1409}
 .fl-item-name{font-weight:700;line-height:1.35}.fl-item-var{color:#d8cbb2;font-size:13px;margin-top:3px}
 .fl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .fl-qty{display:flex;align-items:center;gap:8px}.fl-qty button,.fl-remove{background:#2a1f0e;color:#f3ead8;border:1px solid #c9a24b;border-radius:6px;padding:6px 10px;cursor:pointer}
-.fl-cart-foot{padding:16px 18px;border-top:1px solid #3a2d16}
+.fl-cart-foot{flex:0 1 auto;min-height:0;max-height:72dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid #3a2d16;background:#120e07}
+.fl-cart-foot.fl-confirming .fl-cart-form{display:none}
+.fl-pay{position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 24px rgba(0,0,0,.45)}
 .fl-total{font-size:19px;font-weight:800;margin:6px 0}
 .fl-cart-foot label{display:block;font-size:13px;color:#d8cbb2;margin-top:10px}
 .fl-cart-foot input{width:100%;box-sizing:border-box;padding:12px;margin-top:5px;background:#fff;color:#111;border:1px solid #c9a24b;border-radius:6px;font:inherit}
@@ -238,16 +242,18 @@ var x=el("button","fl-x","×");x.type="button";x.setAttribute("aria-label","Clos
 var items=el("div");items.id="fl-cart-items";
 var foot=el("div","fl-cart-foot");
 var totalsBox=el("div");foot.appendChild(totalsBox);
-var nameLabel=el("label","",T.name), nameInput=document.createElement("input");
+var nameLabel=el("label","fl-cart-form",T.name), nameInput=document.createElement("input");
 nameInput.type="text";nameInput.maxLength=80;nameInput.autocomplete="name";nameInput.required=true;nameLabel.appendChild(nameInput);foot.appendChild(nameLabel);
-var err=el("div","fl-err");foot.appendChild(err);
-var checkout=el("button","",T.checkout);checkout.id="fl-checkout";checkout.type="button";foot.appendChild(checkout);
-foot.appendChild(el("div","fl-note",T.note));
+var err=el("div","fl-err fl-cart-form");foot.appendChild(err);
+var checkout=el("button","",T.checkout);checkout.id="fl-checkout";checkout.type="button";checkout.className="fl-cart-form";foot.appendChild(checkout);
+foot.appendChild(el("div","fl-note fl-cart-form",T.note));
 var confirmBox=el("div","fl-confirm");confirmBox.hidden=true;foot.appendChild(confirmBox);
 drawer.appendChild(head);drawer.appendChild(items);drawer.appendChild(foot);
 document.body.appendChild(btn);document.body.appendChild(overlay);document.body.appendChild(drawer);
-function open(){drawer.classList.add("open");overlay.classList.add("open")}
-function close(){drawer.classList.remove("open");overlay.classList.remove("open")}
+var savedScrollY=0,isOpen=false;
+function open(){if(isOpen)return;isOpen=true;savedScrollY=window.scrollY||window.pageYOffset||0;document.documentElement.classList.add("fl-cart-open");document.body.classList.add("fl-cart-open");document.body.style.top=(-savedScrollY)+"px";drawer.classList.add("open");overlay.classList.add("open")}
+function close(){if(!isOpen)return;isOpen=false;drawer.classList.remove("open");overlay.classList.remove("open");document.documentElement.classList.remove("fl-cart-open");document.body.classList.remove("fl-cart-open");document.body.style.top="";window.scrollTo(0,savedScrollY)}
+overlay.addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});
 btn.onclick=open;overlay.onclick=close;x.onclick=close;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 function render(){
@@ -310,10 +316,9 @@ checkout.onclick=function(){
  var pay=el("a","fl-pay",T.pay);pay.href="https://forgelabai.pocketsflow.com/forgelab-cart-checkout";pay.rel="noopener noreferrer";
  confirmBox.appendChild(pay);
  var back=el("button","fl-secondary",T.back);back.type="button";
- back.onclick=function(){confirmBox.hidden=true};
+ back.onclick=function(){confirmBox.hidden=true;foot.classList.remove("fl-confirming");foot.scrollTop=0};
  confirmBox.appendChild(back);
- confirmBox.hidden=false;
- confirmBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+ confirmBox.hidden=false;foot.classList.add("fl-confirming");requestAnimationFrame(function(){foot.scrollTo({top:foot.scrollHeight,behavior:"smooth"});pay.focus({preventScroll:true})});
 }
 render();
 })();
