@@ -100,7 +100,7 @@ details{border:1px solid rgba(201,162,75,.3);padding:20px 24px;margin:12px auto;
 <details open><summary>Where can I see what is inside each product?</summary><p>Every product on the <a href="/products/" style="color:#e8c87a">Products page</a> shows screenshots and an intro video before you buy.</p></details>
 <details open><summary>Is there a guarantee?</summary><p>Eligible ForgeLab AI digital products include a 7-day guarantee — ask us before ordering and we will confirm it for your product.</p></details>
 <details open><summary>How do I get support?</summary><p>Email <a href="mailto:support@agencyclientos.dpdns.org" style="color:#e8c87a">support@agencyclientos.dpdns.org</a> with the product name.</p></details>
-<details open><summary>How do I receive my product after buying?</summary><p>You order directly from ForgeLab AI on this site. Email us the product name and we reply with secure payment and delivery details; access is sent to your email after payment.</p></details>
+<details open><summary>How do I receive my product after buying?</summary><p>Add the product to your cart and check out securely on this site. Access is sent to your email after payment.</p></details>
 <details open><summary>Can I promote ForgeLab AI products as an affiliate?</summary><p>Yes — selected products pay up to 70% commission per sale through your own tracked affiliate link. Email <a href="mailto:support@agencyclientos.dpdns.org" style="color:#e8c87a">support@agencyclientos.dpdns.org</a> for materials.</p></details>
 </div>
 <div class="btns"><a class="btn gold" href="/products/">Browse all products</a></div>
@@ -161,8 +161,8 @@ window.location.href='mailto:support@agencyclientos.dpdns.org?subject='+encodeUR
 "use strict";
 var KEY="forgelab_cart_v1", SUPPORT="support@agencyclientos.dpdns.org";
 var pt=document.documentElement.lang&&document.documentElement.lang.toLowerCase().indexOf("pt")===0;
-var T=pt?{cart:"Carrinho",empty:"Seu carrinho está vazio.",remove:"Remover",total:"Total",name:"Seu nome",email:"E-mail para entrega",checkout:"Finalizar — pagar com segurança",note:"Pagamento seguro via Pocketsflow. Na página de pagamento, insira o total exato do carrinho mostrado aqui e, no campo Name (nome), escreva seu nome + os nomes dos produtos.",err:"Preencha seu nome.",pay:"Continuar para o pagamento seguro",back:"Voltar ao carrinho",confirmTitle:"Antes de pagar",enterTotal:"Na página de pagamento, insira este total exato:",nameField:"No campo Name (nome), escreva exatamente:",copy:"Copiar",copied:"Copiado ✓",subject:"Pedido ForgeLab AI",hello:"Olá ForgeLab AI, quero comprar:",added:"Adicionado ✓"}:
-{cart:"Your cart",empty:"Your cart is empty.",remove:"Remove",total:"Total",name:"Your name",email:"Delivery email",checkout:"Checkout — pay securely",note:"Secure checkout via Pocketsflow. On the payment page, enter the exact cart total shown here, and in the Name field write your name + the product names.",err:"Please enter your name.",pay:"Continue to secure payment",back:"Back to cart",confirmTitle:"Before you pay",enterTotal:"On the payment page, enter this exact total:",nameField:"In the Name field, write exactly:",copy:"Copy",copied:"Copied ✓",subject:"ForgeLab AI order",hello:"Hi ForgeLab AI, I want to order:",added:"Added ✓"};
+var T=pt?{cart:"Carrinho",empty:"Seu carrinho está vazio.",remove:"Remover",total:"Total",name:"Seu nome",email:"E-mail para entrega",checkout:"Finalizar — pagar com segurança",note:"Pagamento seguro via Pocketsflow. Produtos com preço exato abrem seu próprio checkout pelo preço listado; pedidos combinados mostram o total exato antes do pagamento.",err:"Preencha seu nome.",pay:"Continuar para o pagamento seguro",back:"Voltar ao carrinho",confirmTitle:"Antes de pagar",enterTotal:"Na página de pagamento, insira este total exato:",nameField:"No campo Name (nome), escreva exatamente:",copy:"Copiar",copied:"Copiado ✓",subject:"Pedido ForgeLab AI",hello:"Olá ForgeLab AI, quero comprar:",added:"Adicionado ✓"}:
+{cart:"Your cart",empty:"Your cart is empty.",remove:"Remove",total:"Total",name:"Your name",email:"Delivery email",checkout:"Checkout — pay securely",note:"Secure checkout via Pocketsflow. Exact-price products open their own checkout at the listed price; combined orders show the exact total before payment.",err:"Please enter your name.",pay:"Continue to secure payment",back:"Back to cart",confirmTitle:"Before you pay",enterTotal:"On the payment page, enter this exact total:",nameField:"In the Name field, write exactly:",copy:"Copy",copied:"Copied ✓",subject:"ForgeLab AI order",hello:"Hi ForgeLab AI, I want to order:",added:"Added ✓"};
 function clean(s,n){return String(s==null?"":s).replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,n||140)}
 function validItem(x){
  if(!x||typeof x!=="object")return null;
@@ -177,6 +177,25 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
 var cart=load();
 function money(cur,v){return cur==="BRL"?"R$ "+v.toFixed(2):"$"+v.toFixed(2)}
 function totals(){var t={};cart.forEach(function(i){t[i.currency]=(t[i.currency]||0)+i.price*i.qty});return t}
+var FIXED_CHECKOUTS=[
+ {names:["all-in-one ai business bundle"],price:179.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b0b25b65026bf701f85a"},
+ {names:["ai business courses bundle"],price:49.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b0ea5b65026bf7020491"},
+ {names:["ai ebooks bundle"],price:29.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b0fa5b65026bf7020b6e"},
+ {names:["luxury website templates bundle"],price:149.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b1095b65026bf7020f36"},
+ {names:["agency client os"],price:49,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b1265b65026bf702176f"},
+ {names:["agency client os"],price:79,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b1385b65026bf7021d5a"},
+ {names:["first sale sprint","first sale sprint: 50 ai prompts + templates to sell your digital product this week"],price:9,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b1485b65026bf70220f7"},
+ {names:["ai business club","ai business club \u2014 monthly subscription","ai business club - monthly subscription"],price:19,url:"https://forgelabai.pocketsflow.com/checkout?subscriptionId=6b21b1605b65026bf7022d44"}
+];
+function fixedCheckout(){
+ if(cart.length!==1||cart[0].qty!==1||cart[0].currency!=="USD")return "";
+ var item=cart[0],name=item.name.toLowerCase();
+ for(var i=0;i<FIXED_CHECKOUTS.length;i++){
+  var f=FIXED_CHECKOUTS[i];
+  if(Math.round(item.price*100)===Math.round(f.price*100)&&f.names.indexOf(name)!==-1)return f.url;
+ }
+ return "";
+}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 var btn=el("button","","🛒 "+T.cart+" (0)");btn.id="fl-cart-btn";btn.type="button";btn.setAttribute("aria-label",T.cart);
 var overlay=el("div");overlay.id="fl-cart-overlay";
@@ -239,6 +258,8 @@ document.querySelectorAll(".fl-add").forEach(function(b){
  });
 });
 checkout.onclick=function(){
+ var direct=fixedCheckout();
+ if(direct){err.textContent="";window.location.href=direct;return}
  var name=clean(nameInput.value,80);
  if(!cart.length||!name){err.textContent=T.err;return}
  err.textContent="";
