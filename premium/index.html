@@ -27,21 +27,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0906;color:#f3ead8;line-height:1.7}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0906;color:#f3ead8;line-height:1.7;overflow-x:hidden}
 a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:rgba(11,9,6,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,75,.35);z-index:5}
+header{position:sticky;top:0;background:#0b0906;border-bottom:1px solid rgba(201,162,75,.45);z-index:50}
 nav{display:flex;align-items:center;gap:24px;padding:14px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;font-family:"Playfair Display",serif;font-size:23px;letter-spacing:.04em;text-decoration:none;margin-right:auto}
 .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid #c9a24b}
 nav a{text-decoration:none;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
 .btn{display:inline-block;background:#c9a24b;color:#171106!important;font-weight:800;padding:15px 30px;border-radius:4px;text-decoration:none;letter-spacing:.03em;border:1px solid #c9a24b;margin:6px}
 .btn:hover{background:#e8c87a}.btn.ghost{background:transparent;color:#e8c87a!important}
-.hero{padding:84px 0 64px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.16),transparent 62%)}
-.eyebrow{color:#e8c87a;letter-spacing:.28em;text-transform:uppercase;font-size:12px;font-weight:700}
-h1{font-family:"Playfair Display",serif;font-size:clamp(38px,6vw,66px);line-height:1.12;margin:18px auto;max-width:880px}
-h1 em{color:#e8c87a;font-style:normal}
-.sub{max-width:720px;margin:0 auto 30px;color:#d8cbb0;font-size:18px}
+.hero{padding:84px 0 64px;text-align:center;background:#0b0906;position:relative}
+.eyebrow{color:#f0d48a;letter-spacing:.28em;text-transform:uppercase;font-size:12px;font-weight:700}
+h1{font-family:"Playfair Display",serif;font-size:clamp(38px,6vw,66px);line-height:1.15;margin:18px auto;max-width:880px;color:#fff8e7;overflow-wrap:break-word}
+h1 em{color:#f0d48a;font-style:normal}
+.sub{max-width:720px;margin:0 auto 30px;color:#e6d9bd;font-size:18px}
 .price-line{font-size:20px;margin:26px 0 8px}.price-line s{color:#9a8a68}.price-line strong{color:#e8c87a;font-size:34px}
 .small{color:#b7a888;font-size:14px}
 section{padding:64px 0;border-top:1px solid rgba(201,162,75,.18)}
@@ -61,11 +61,26 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap}
 .total td{font-weight:800;color:#e8c87a;font-size:18px}
 .faq details{background:#120e07;border:1px solid rgba(201,162,75,.25);border-radius:6px;padding:18px 22px;margin:14px 0}
 .faq summary{cursor:pointer;font-weight:700;color:#e8c87a}
-.final{text-align:center;padding:84px 0;background:radial-gradient(ellipse at 50% 100%,rgba(201,162,75,.18),transparent 62%)}
+.final{text-align:center;padding:84px 0;background:#0b0906}
 footer{padding:34px 0;border-top:1px solid rgba(201,162,75,.25);color:#b7a888;font-size:14px}
 footer .wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
 footer a{text-decoration:none}footer .sp{margin-right:auto}
-@media(max-width:640px){.hero{padding:56px 0 44px}section{padding:46px 0}.btn{display:block;text-align:center;margin:10px 0}nav{gap:14px}td,th{padding:11px 10px}}
+@media(max-width:640px){
+.wrap{padding:0 18px}
+header{background:#0b0906}
+nav{gap:10px 14px;padding:10px 0}
+.brand{font-size:19px;flex:1 1 100%}
+.brand img{width:34px;height:34px}
+nav a{font-size:11px}
+.hero{padding:40px 0 44px;background:#0b0906;text-align:left}
+.eyebrow{letter-spacing:.18em;font-size:11px;line-height:1.6}
+h1{font-size:36px;line-height:1.18;margin:14px 0;color:#fff8e7}
+.sub{font-size:16px;color:#e6d9bd;margin:0 0 24px}
+.price-line{font-size:17px}.price-line strong{font-size:30px}
+section{padding:46px 0}.btn{display:block;text-align:center;margin:10px 0;padding:15px 18px}
+td,th{padding:11px 10px}
+table{display:block;overflow-x:auto}
+}
 </style>
 </head>
 <body>
