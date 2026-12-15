@@ -1,0 +1,24 @@
+{
+  "name": "forgelab-delivery",
+  "main": "delivery-worker.js",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "kv_namespaces": [
+    {
+      "binding": "CART_CACHE",
+      "id": "f0dbc25f915e42c2a141abeec7b43a25"
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
