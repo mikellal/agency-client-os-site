@@ -1,1 +1,47 @@
-{"name":"Unzip products upload","on":{"push":{"paths":["products-upload.zip","zip.zip","zip1.zip","zip2.zip","zip3.zip","zip4.zip"]},"workflow_dispatch":{}},"permissions":{"contents":"write"},"concurrency":{"group":"unzip-uploads","cancel-in-progress":false},"jobs":{"unzip":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"name":"Extract uploaded zips","run":"for f in products-upload.zip zip.zip zip1.zip zip2.zip zip3.zip zip4.zip; do if [ -f \"$f\" ]; then unzip -o \"$f\" && rm \"$f\"; fi; done; for d in products-upload zip zip1 zip2 zip3 zip4; do if [ -d \"$d\" ] && [ -n \"$(ls -A \"$d\")\" ]; then cp -r \"$d/.\" .; rm -rf \"$d\"; fi; done; git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add -A && git status --short && (git diff --cached --quiet || git commit -m 'Extract uploaded zip files') && git pull --rebase origin main && git push origin HEAD:main"}]}}}
+name: Unzip products upload
+on:
+  push:
+    paths:
+      - "products-upload.zip"
+      - "zip.zip"
+      - "zip1.zip"
+      - "zip2.zip"
+      - "zip3.zip"
+      - "zip4.zip"
+      - "zip5.zip"
+      - "zip6.zip"
+      - "zip7.zip"
+      - "zip8.zip"
+      - "zip9.zip"
+      - "zip10.zip"
+permissions:
+  contents: write
+concurrency:
+  group: unzip-products
+  cancel-in-progress: false
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip into repo root and remove zip
+        run: |
+          set -e
+          for f in products-upload.zip zip.zip zip1.zip zip2.zip zip3.zip zip4.zip zip5.zip zip6.zip zip7.zip zip8.zip zip9.zip zip10.zip; do
+            if [ -f "$f" ]; then
+              unzip -o "$f" -d .
+              rm -f "$f"
+            fi
+          done
+          for d in zip1 zip2 zip3 zip4 zip5 zip6 zip7 zip8 zip9 zip10; do
+            if [ -d "$d" ]; then
+              cp -a "$d"/. ./
+              rm -rf "$d"
+            fi
+          done
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "Unzip products upload" || echo "No changes"
+          git push
+
