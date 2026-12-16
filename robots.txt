@@ -32,4 +32,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://agencyclientos.dpdns.org/sitemap.xml
+Sitemap: https://forgelabai.tech/sitemap.xml
