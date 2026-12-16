@@ -181,7 +181,7 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
 
 <section id="apply" style="scroll-margin-top:90px"><div class="wrap" style="text-align:center">
 <h2>Start Setup</h2>
-<p class="lead" style="margin:0 auto">Fill this in and press send — your email app or Gmail will open with everything ready. written scope, delivery timeline, cancellation/refund terms, contract and invoice are sent for your review before any deposit/payment.</p>
+<p class="lead" style="margin:0 auto">Fill this in and press send — your application is submitted from this page. No email app will open. written scope, delivery timeline, cancellation/refund terms, contract and invoice are sent for your review before any deposit/payment.</p>
 <form class="apply-box" id="apply-form" novalidate>
 <label for="af-name">Your name</label><input id="af-name" name="name" autocomplete="name" required placeholder="Your name">
 <label for="af-email">Your email</label><input id="af-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
@@ -194,30 +194,40 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
 <a class="btn" href="#apply">Apply — Get Scope &amp; Invoice First</a>
 <p class="deposit-note">Setup is $499 after you accept the written scope/contract/invoice; $79/month starts after launch and can be cancelled anytime. Cancel before setup starts for a full refund; after setup starts, completed work may be retained and undelivered scope refunded.</p>
 </div>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<label style="display:flex;gap:10px;align-items:flex-start;text-align:left;font-weight:500"><input type="checkbox" name="privacy_consent" value="yes" required style="width:auto;margin-top:4px"> <span>I agree that ForgeLab AI may use these details to review my application and reply by email, as described in the <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
 <div class="apply-actions">
 <button class="btn ghost" type="submit">Send Application</button>
-<a class="btn ghost" id="apply-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@forgelabai.tech&amp;su=AI%20Receptionist%20—%20$499%20Setup%20+%20$79/month" target="_blank" rel="noopener">Send via Gmail</a>
 </div>
-<div class="apply-done" id="apply-done" role="status">Your email should open now. If nothing opened, email us directly at <a href="mailto:support@forgelabai.tech"><b>support@forgelabai.tech</b></a> — or use the Gmail button above.</div>
+<div class="apply-done" id="apply-done" role="status" aria-live="polite"></div>
 <p class="apply-note">Prefer email? Write to <a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a>. We reply with fit, demo review, written scope, delivery timeline, cancellation/refund terms, contract and invoice are sent for your review before any deposit/payment.</p>
 </form>
 </div></section>
 <script>
 (function(){
 var f=document.getElementById('apply-form');if(!f)return;
-function body(){var v=function(id){return document.getElementById(id).value.trim();};
-return 'Name: '+v('af-name')+'\nEmail: '+v('af-email')+'\nBusiness: '+v('af-business')+'\nCurrent website/store: '+v('af-site')+'\n\nWhat I want built:\n'+v('af-msg');}
-function gmail(){document.getElementById('apply-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to=support@forgelabai.tech&su='+encodeURIComponent('AI Receptionist — $499 Setup + $79/month'+' - I want to start')+'&body='+encodeURIComponent(body());}
-f.addEventListener('input',gmail);gmail();
+var done=document.getElementById('apply-done');
 f.addEventListener('submit',function(e){e.preventDefault();
 if(!f.checkValidity()){f.reportValidity();return;}
-gmail();document.getElementById('apply-done').style.display='block';
-window.location.href='mailto:support@forgelabai.tech?subject='+encodeURIComponent('AI Receptionist — $499 Setup + $79/month'+' - I want to start')+'&body='+encodeURIComponent(body());
+var buttons=f.querySelectorAll('button[type="submit"]');
+buttons.forEach(function(b){b.disabled=true;b.dataset.label=b.textContent;b.textContent='Sending application…';});
+done.style.display='block';done.textContent='Sending your application securely from this page…';
+var data=new FormData(f);
+data.append('_subject','AI Receptionist — $499 setup + $79/month application');
+data.append('_template','table');
+data.append('_captcha','false');
+data.append('offer','AI Receptionist — $499 setup + $79/month application');
+data.append('source_page',location.href);
+fetch('https://formsubmit.co/ajax/support@forgelabai.tech',{method:'POST',body:data,headers:{'Accept':'application/json'}})
+.then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!(j.success===true||j.success==='true'))throw new Error('send failed');return j;});})
+.then(function(){f.reset();done.innerHTML='<strong>Application received.</strong> Thank you — ForgeLab AI will reply by email with fit, the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit.';done.scrollIntoView({behavior:'smooth',block:'center'});})
+.catch(function(){done.innerHTML='<strong>Your application was not sent.</strong> Please try again, or email <a href="mailto:support@forgelabai.tech"><b>support@forgelabai.tech</b></a> directly.';})
+.finally(function(){buttons.forEach(function(b){b.disabled=false;b.textContent=b.dataset.label;});});
 });
 })();
 </script>
 </main><footer><div class="wrap"><span>ForgeLab AI — AI tools, templates &amp; systems to grow your business.</span>
-<a href="/products/">Products</a><a href="/premium/">Premium</a><a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a></div></footer>
+<a href="/products/">Products</a><a href="/premium/">Premium</a><a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a><a href="/privacy/">Privacy Policy</a></div></footer>
 <div class="premium-sticky"><b>Premium Growth System<span>Receptionist + website + content + client system · $1,499</span></b><a href="https://forgelabai.tech/premium/#apply">Apply</a></div><script src="/ask-forgelab.js" defer></script><style>.fl-watch{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}.fl-watch a{flex:1 1 150px;max-width:230px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:999px;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer}.fl-demo{background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#171106!important;border:1px solid #e8c87a}@media(max-width:520px){.fl-watch a{flex-basis:calc(50% - 5px);padding:12px 8px;font-size:12px}}</style><style id="fl-mobile-fix">
 /* Mobile fix 2026-12-16: header scrolls away + compact; one slim bottom bar,
    Ask (left) and Cart (right) on one row above it — nothing overlaps. */

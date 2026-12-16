@@ -223,7 +223,7 @@ pre{max-width:100%;overflow-x:auto}
 
 <section id="apply" style="scroll-margin-top:90px"><div class="wrap" style="text-align:center">
 <h2>Apply for Your Build</h2>
-<p class="lead" style="margin:0 auto">Fill this in and press send — your email app or Gmail will open with everything ready. We reply with fit, the written scope, contract and invoice. Review them first; only then do you pay the $749.50 deposit.</p>
+<p class="lead" style="margin:0 auto">Fill this in and press send — your application is submitted from this page. No email app will open. We reply with fit, the written scope, contract and invoice. Review them first; only then do you pay the $749.50 deposit.</p>
 <form class="apply-box" id="apply-form" novalidate>
 <label for="af-name">Your name</label><input id="af-name" name="name" autocomplete="name" required placeholder="Your name">
 <label for="af-email">Your email</label><input id="af-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
@@ -236,25 +236,35 @@ pre{max-width:100%;overflow-x:auto}
 <button class="btn" type="submit">Send Application — Get Contract &amp; Invoice First</button>
 <p class="deposit-note">Total $1,499: $749.50 deposit after you accept the contract, then $749.50 after you review the delivered work and before final handover. Cancel before work starts for a full deposit refund. After work starts, payment for completed work may be retained and any amount for undelivered scope is refunded. If we cannot deliver an agreed part, that part is refunded.</p>
 </div>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<label style="display:flex;gap:10px;align-items:flex-start;text-align:left;font-weight:500"><input type="checkbox" name="privacy_consent" value="yes" required style="width:auto;margin-top:4px"> <span>I agree that ForgeLab AI may use these details to review my application and reply by email, as described in the <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
 <div class="apply-actions">
 <button class="btn ghost" type="submit">Send Application</button>
-<a class="btn ghost" id="apply-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@forgelabai.tech&amp;su=ForgeLab%20Premium%20Growth%20System%20—%20$1,499" target="_blank" rel="noopener">Send via Gmail</a>
 </div>
-<div class="apply-done" id="apply-done" role="status">Your email should open now. If nothing opened, email us directly at <a href="mailto:support@forgelabai.tech"><b>support@forgelabai.tech</b></a> — or use the Gmail button above.</div>
+<div class="apply-done" id="apply-done" role="status" aria-live="polite"></div>
 <p class="apply-note">Prefer email? Write to <a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a>. We reply with fit, demo review, written scope, contract and invoice — all before any deposit.</p>
 </form>
 </div></section>
 <script>
 (function(){
 var f=document.getElementById('apply-form');if(!f)return;
-function body(){var v=function(id){return document.getElementById(id).value.trim();};
-return 'Name: '+v('af-name')+'\nEmail: '+v('af-email')+'\nBusiness: '+v('af-business')+'\nCurrent website/store: '+v('af-site')+'\n\nWhat I want built:\n'+v('af-msg');}
-function gmail(){document.getElementById('apply-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to=support@forgelabai.tech&su='+encodeURIComponent('ForgeLab Premium Growth System — $1,499'+' - I want to start')+'&body='+encodeURIComponent(body());}
-f.addEventListener('input',gmail);gmail();
+var done=document.getElementById('apply-done');
 f.addEventListener('submit',function(e){e.preventDefault();
 if(!f.checkValidity()){f.reportValidity();return;}
-gmail();document.getElementById('apply-done').style.display='block';
-window.location.href='mailto:support@forgelabai.tech?subject='+encodeURIComponent('ForgeLab Premium Growth System — $1,499'+' - I want to start')+'&body='+encodeURIComponent(body());
+var buttons=f.querySelectorAll('button[type="submit"]');
+buttons.forEach(function(b){b.disabled=true;b.dataset.label=b.textContent;b.textContent='Sending application…';});
+done.style.display='block';done.textContent='Sending your application securely from this page…';
+var data=new FormData(f);
+data.append('_subject','ForgeLab Premium Growth System — $1,499 application');
+data.append('_template','table');
+data.append('_captcha','false');
+data.append('offer','ForgeLab Premium Growth System — $1,499 application');
+data.append('source_page',location.href);
+fetch('https://formsubmit.co/ajax/support@forgelabai.tech',{method:'POST',body:data,headers:{'Accept':'application/json'}})
+.then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!(j.success===true||j.success==='true'))throw new Error('send failed');return j;});})
+.then(function(){f.reset();done.innerHTML='<strong>Application received.</strong> Thank you — ForgeLab AI will reply by email with fit, the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit.';done.scrollIntoView({behavior:'smooth',block:'center'});})
+.catch(function(){done.innerHTML='<strong>Your application was not sent.</strong> Please try again, or email <a href="mailto:support@forgelabai.tech"><b>support@forgelabai.tech</b></a> directly.';})
+.finally(function(){buttons.forEach(function(b){b.disabled=false;b.textContent=b.dataset.label;});});
 });
 })();
 </script>
