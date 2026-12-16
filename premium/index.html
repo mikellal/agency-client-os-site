@@ -117,25 +117,31 @@ pre{max-width:100%;overflow-x:auto}
  .eyebrow{letter-spacing:.22em}
 }
 </style>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-</head>
+<style>
+.apply-box{scroll-margin-top:90px;max-width:760px;margin:30px auto 0;text-align:left;background:#151009;border:1px solid rgba(201,162,75,.45);border-radius:10px;padding:28px}
+.apply-box label{display:block;font-weight:700;color:#e8c87a;margin:16px 0 6px}
+.apply-box input,.apply-box textarea{width:100%;padding:14px;border-radius:6px;border:1px solid rgba(201,162,75,.4);background:#0b0906;color:#f3ead8;font:inherit}
+.apply-box textarea{min-height:110px;resize:vertical}
+.apply-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.apply-actions .btn{flex:1 1 220px;text-align:center;cursor:pointer;font:inherit}
+.apply-note{color:#b7a888;font-size:14px;margin-top:14px}
+.apply-done{display:none;margin-top:18px;padding:16px;border:1px solid #c9a24b;border-radius:8px;background:#120e07;color:#f3ead8}
+@media(max-width:640px){.apply-box{scroll-margin-top:90px;padding:20px}.apply-actions .btn{display:block;width:100%}}
+</style></head>
 <body>
 <header><div class="wrap"><nav>
 <a class="brand" href="/"><img src="/assets/forgelab-ai-profile.jpg" alt="ForgeLab AI logo">ForgeLab AI</a>
 <a href="/products/">Products</a>
 <a href="/guides/">Guides</a>
 <a href="/free-checklist/">Free Checklist</a>
-<a href="mailto:support@agencyclientos.dpdns.org?subject=ForgeLab%20Premium%20Growth%20System">Apply</a>
+<a href="#apply">Apply</a>
 </nav></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <div class="eyebrow">Done-For-You · One Complete System</div>
 <h1>A website that sells, content that brings buyers, and a system that <em>keeps the money</em>.</h1>
 <p class="sub">Most businesses lose sales in three places: a site visitors don't trust, content that never turns into buyers, and leads that slip away with no follow-up. The ForgeLab Premium Growth System fixes all three — built for you, launched with you.</p>
-<a class="btn" href="mailto:support@agencyclientos.dpdns.org?subject=ForgeLab%20Premium%20Growth%20System%20-%20I%20want%20to%20start&amp;body=My%20business%3A%0AWhat%20I%20sell%3A%0AMy%20current%20website%20or%20store%3A%0A">Start Your Build — $1,499</a>
+<a class="btn" href="#apply">Start Your Build — $1,499</a>
 <a class="btn ghost" href="/products/">See What's Inside First</a>
 <p class="price-line"><s>$4,039.97 if bought separately</s> &nbsp;<strong>$1,499</strong> total — 50% to start, 50% after delivery</p>
 <p class="small">See the demos first. Contract and invoice before any payment: $749.50 to start, $749.50 after delivery. Delivered in 5–7 days. Limited builds per month.</p>
@@ -193,9 +199,41 @@ pre{max-width:100%;overflow-x:auto}
 <div class="final"><div class="wrap">
 <h2>Your competitors are one good system ahead.</h2>
 <p class="lead" style="margin:0 auto 28px">Close the gap with a site, content engine and client system built to turn attention into revenue.</p>
-<a class="btn" href="mailto:support@agencyclientos.dpdns.org?subject=ForgeLab%20Premium%20Growth%20System%20-%20I%20want%20to%20start&amp;body=My%20business%3A%0AWhat%20I%20sell%3A%0AMy%20current%20website%20or%20store%3A%0A">Apply for Your Build — $1,499</a>
+<a class="btn" href="#apply">Apply for Your Build — $1,499</a>
 <p class="small">Questions first? Email support@agencyclientos.dpdns.org</p>
 </div></div>
+
+<section id="apply" style="scroll-margin-top:90px"><div class="wrap" style="text-align:center">
+<h2>Apply for Your Build</h2>
+<p class="lead" style="margin:0 auto">Fill this in and press send — your email app or Gmail will open with everything ready. No payment now: demo first, then contract and invoice.</p>
+<form class="apply-box" id="apply-form" novalidate>
+<label for="af-name">Your name</label><input id="af-name" name="name" autocomplete="name" required placeholder="Your name">
+<label for="af-email">Your email</label><input id="af-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+<label for="af-business">Your business</label><input id="af-business" name="business" required placeholder="Business name / what you sell">
+<label for="af-site">Current website or store (optional)</label><input id="af-site" name="site" type="url" placeholder="https://">
+<label for="af-msg">What do you want built?</label><textarea id="af-msg" name="message" placeholder="Tell us about your business and your goal"></textarea>
+<div class="apply-actions">
+<button class="btn" type="submit">Send Application</button>
+<a class="btn ghost" id="apply-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@agencyclientos.dpdns.org&amp;su=ForgeLab%20Premium%20Growth%20System%20—%20$1,499" target="_blank" rel="noopener">Send via Gmail</a>
+</div>
+<div class="apply-done" id="apply-done" role="status">Your email should open now. If nothing opened, email us directly at <a href="mailto:support@agencyclientos.dpdns.org"><b>support@agencyclientos.dpdns.org</b></a> — or use the Gmail button above.</div>
+<p class="apply-note">Prefer email? Write to <a href="mailto:support@agencyclientos.dpdns.org">support@agencyclientos.dpdns.org</a>. We reply with fit, demo review, contract and invoice before any payment.</p>
+</form>
+</div></section>
+<script>
+(function(){
+var f=document.getElementById('apply-form');if(!f)return;
+function body(){var v=function(id){return document.getElementById(id).value.trim();};
+return 'Name: '+v('af-name')+'\nEmail: '+v('af-email')+'\nBusiness: '+v('af-business')+'\nCurrent website/store: '+v('af-site')+'\n\nWhat I want built:\n'+v('af-msg');}
+function gmail(){document.getElementById('apply-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to=support@agencyclientos.dpdns.org&su='+encodeURIComponent('ForgeLab Premium Growth System — $1,499'+' - I want to start')+'&body='+encodeURIComponent(body());}
+f.addEventListener('input',gmail);gmail();
+f.addEventListener('submit',function(e){e.preventDefault();
+if(!f.checkValidity()){f.reportValidity();return;}
+gmail();document.getElementById('apply-done').style.display='block';
+window.location.href='mailto:support@agencyclientos.dpdns.org?subject='+encodeURIComponent('ForgeLab Premium Growth System — $1,499'+' - I want to start')+'&body='+encodeURIComponent(body());
+});
+})();
+</script>
 </main>
 <footer><div class="wrap">
 <span class="sp">ForgeLab AI — AI tools, templates &amp; systems to grow your business.</span>
