@@ -104,7 +104,7 @@ function answer(raw){var q=" "+raw.toLowerCase()+" ";
  if(has("template","shopify","woocommerce","wordpress","landing")){var c=catalogSearch(raw);if(c)return c+"\n\nFull catalog: [Products](/products/)";}
  if(has("product","catalog","price list","prices","what do you sell","show")){lastTopic="Products";
   return "Start here:\n• Premium Growth System — $1,499 (done for you)\n• GEO Audit — $297 · Fix $497 · Monitoring $99/mo\n• AI Receptionist — $499 + $79/mo\n• Bundles from $29.99 · Courses $24.99 · Templates from $59 · Toolkits from $14 · Web apps from $20\n\n84 products with screenshots and intro videos: [Products & prices](/products/)\nAsk me about any product by name.";}
- if(has("refund","guarantee"))return "For Premium/GEO/Receptionist builds: if agreed scope cannot be delivered, you're refunded for the undelivered part. Digital products follow their marketplace guarantee terms. We don't guarantee sales or AI recommendations — no honest builder can.";
+ if(has("refund","guarantee"))return "For Premium/GEO/Receptionist builds: if agreed scope cannot be delivered, you're refunded for the undelivered part. Digital products marked “✓ 7-day money-back guarantee” on the Products page are covered for 7 days from purchase; free items and services are not covered by that guarantee. We don't guarantee sales or AI recommendations — no honest builder can.";
  if(has("hello","hi ","hey"))return "Hi! Ask me about Premium ($1,499 done-for-you system), GEO Audit ($297), AI Receptionist ($499 + $79/mo), or any of our 84 products and prices.";
  var found=catalogSearch(raw);if(found)return found+"\n\nWant details by email? Share your email and we'll send them.";
  awaitingEmail=true;
