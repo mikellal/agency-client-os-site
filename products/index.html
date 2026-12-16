@@ -166,10 +166,10 @@ body.fl-cart-open{position:fixed;left:0;right:0;width:100%}
 <script id="fl-cart-js">
 (function(){
 "use strict";
-var KEY="forgelab_cart_v1", SUPPORT="support@forgelabai.tech";
+var KEY="forgelab_cart_v1", SUPPORT="support@forgelabai.tech", BRL_PER_USD=5.78;
 var pt=document.documentElement.lang&&document.documentElement.lang.toLowerCase().indexOf("pt")===0;
-var T=pt?{cart:"Carrinho",empty:"Seu carrinho está vazio.",remove:"Remover",total:"Total",name:"Seu nome",email:"E-mail para entrega",checkout:"Finalizar — pagar com segurança",note:"Pagamento seguro via Pocketsflow. Produtos com preço exato abrem seu próprio checkout pelo preço listado; pedidos combinados mostram o total exato antes do pagamento.",err:"Preencha seu nome.",pay:"Continuar para o pagamento seguro",back:"Voltar ao carrinho",confirmTitle:"Antes de pagar",enterTotal:"Na página de pagamento, insira este total exato:",nameField:"No campo Name (nome), escreva exatamente:",copy:"Copiar",copied:"Copiado ✓",subject:"Pedido ForgeLab AI",hello:"Olá ForgeLab AI, quero comprar:",added:"Adicionado ✓"}:
-{cart:"Your cart",empty:"Your cart is empty.",remove:"Remove",total:"Total",name:"Your name",email:"Delivery email",checkout:"Checkout — pay securely",note:"Secure checkout via Pocketsflow. Exact-price products open their own checkout at the listed price; combined orders show the exact total before payment.",err:"Please enter your name.",pay:"Continue to secure payment",back:"Back to cart",confirmTitle:"Before you pay",enterTotal:"On the payment page, enter this exact total:",nameField:"In the Name field, write exactly:",copy:"Copy",copied:"Copied ✓",subject:"ForgeLab AI order",hello:"Hi ForgeLab AI, I want to order:",added:"Added ✓"};
+var T=pt?{cart:"Carrinho",empty:"Seu carrinho está vazio.",remove:"Remover",total:"Total",name:"Seu nome",email:"E-mail para entrega",checkout:"Finalizar — pagar com segurança",note:"Pagamento seguro via Pocketsflow em USD. Preços em reais são convertidos a US$ 1 = R$ 5,78 e o total exato em USD é mostrado antes do pagamento.",err:"Preencha seu nome.",pay:"Continuar para o pagamento seguro",back:"Voltar ao carrinho",confirmTitle:"Antes de pagar",enterTotal:"Na página de pagamento, insira este total exato:",nameField:"No campo Name (nome), escreva exatamente:",copy:"Copiar",copied:"Copiado ✓",subject:"Pedido ForgeLab AI",hello:"Olá ForgeLab AI, quero comprar:",added:"Adicionado ✓",brlTotal:"Total em reais:",checkoutUSD:"Total no checkout (USD):",enterUSD:"Na página de pagamento, insira este total exato em dólares americanos (USD):",doNotEnterBRL:"Não insira o valor em reais no campo em USD.",rateNote:"Conversão fixa desta loja: US$ 1 = R$ 5,78. Seu banco/cartão pode aplicar a própria conversão e taxas, então o valor final em reais pode variar um pouco."}:
+{cart:"Your cart",empty:"Your cart is empty.",remove:"Remove",total:"Total",name:"Your name",email:"Delivery email",checkout:"Checkout — pay securely",note:"Secure checkout via Pocketsflow in USD. BRL prices convert at US$1 = R$5.78 and the exact USD total is shown before payment.",err:"Please enter your name.",pay:"Continue to secure payment",back:"Back to cart",confirmTitle:"Before you pay",enterTotal:"On the payment page, enter this exact total:",nameField:"In the Name field, write exactly:",copy:"Copy",copied:"Copied ✓",subject:"ForgeLab AI order",hello:"Hi ForgeLab AI, I want to order:",added:"Added ✓",brlTotal:"Total in Brazilian reais:",checkoutUSD:"Checkout total (USD):",enterUSD:"On the payment page, enter this exact total in US dollars (USD):",doNotEnterBRL:"Do not enter the BRL amount in the USD field.",rateNote:"Store conversion: US$1 = R$5.78. Your bank/card may apply its own conversion and fees, so the final BRL amount may vary slightly."};
 function clean(s,n){return String(s==null?"":s).replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,n||140)}
 function validItem(x){
  if(!x||typeof x!=="object")return null;
@@ -184,6 +184,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
 var cart=load();
 function money(cur,v){return cur==="BRL"?"R$ "+v.toFixed(2):"$"+v.toFixed(2)}
 function totals(){var t={};cart.forEach(function(i){t[i.currency]=(t[i.currency]||0)+i.price*i.qty});return t}
+function checkoutUSD(t){return Math.round(((t.USD||0)+((t.BRL||0)/BRL_PER_USD))*100)/100}
 var FIXED_CHECKOUTS=[
  {names:["all-in-one ai business bundle"],price:179.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b0b25b65026bf701f85a"},
  {names:["ai business courses bundle"],price:49.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b0ea5b65026bf7020491"},
@@ -259,6 +260,7 @@ function render(){
  var t=totals(), curs=Object.keys(t);
  if(!curs.length)totalsBox.appendChild(el("div","fl-total",T.total+": $0.00"));
  curs.forEach(function(cur){totalsBox.appendChild(el("div","fl-total",T.total+": "+money(cur,t[cur])))});
+ if(t.BRL)totalsBox.appendChild(el("div","fl-total",T.checkoutUSD+" $"+checkoutUSD(t).toFixed(2)));
  checkout.disabled=!cart.length;
 }
 document.querySelectorAll(".fl-add").forEach(function(b){
@@ -289,9 +291,9 @@ checkout.onclick=function(){
  err.textContent="";
  confirmBox.textContent="";
  confirmBox.appendChild(el("h3","",T.confirmTitle));
- confirmBox.appendChild(el("p","",T.enterTotal));
  var t=totals();
- Object.keys(t).forEach(function(cur){confirmBox.appendChild(el("div","fl-big",money(cur,t[cur])))});
+ if(t.BRL){confirmBox.appendChild(el("p","",T.brlTotal+" "+money("BRL",t.BRL)));confirmBox.appendChild(el("p","",T.enterUSD));confirmBox.appendChild(el("div","fl-big","$"+checkoutUSD(t).toFixed(2)+" USD"));confirmBox.appendChild(el("p","",T.doNotEnterBRL));confirmBox.appendChild(el("p","",T.rateNote))}
+ else{confirmBox.appendChild(el("p","",T.enterTotal));Object.keys(t).forEach(function(cur){confirmBox.appendChild(el("div","fl-big",money(cur,t[cur])))})}
  confirmBox.appendChild(el("p","",T.nameField));
  var nameText=(name+" \u2014 "+cart.map(function(i){return i.name+(i.variant?" ("+i.variant+")":"")+" x"+i.qty}).join(", ")).slice(0,300);
  confirmBox.appendChild(el("div","fl-namefield",nameText));
