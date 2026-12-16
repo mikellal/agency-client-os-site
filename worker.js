@@ -713,7 +713,7 @@ export async function createCheckout(env,input,fetchImpl){
     const product=await (fetchImpl||pf)(env,"/products",{
       name:("ForgeLab Cart — "+summary).slice(0,120),
       price:cart.totalCents/100,
-      description:"ForgeLab AI order: "+summary+". Support: support@agencyclientos.dpdns.org",
+      description:"ForgeLab AI order: "+summary+". Support: support@forgelabai.tech",
       published:true, hasProductPage:"no", payWant:false,
       slug:"forgelab-cart-"+hash,
     });
@@ -723,8 +723,8 @@ export async function createCheckout(env,input,fetchImpl){
   }
   const session=await (fetchImpl||pf)(env,"/checkout/sessions",{
     productId,
-    successUrl:env.SUCCESS_URL||"https://agencyclientos.dpdns.org/products/?paid=1",
-    cancelUrl:env.CANCEL_URL||"https://agencyclientos.dpdns.org/products/",
+    successUrl:env.SUCCESS_URL||"https://forgelabai.tech/products/?paid=1",
+    cancelUrl:env.CANCEL_URL||"https://forgelabai.tech/products/",
     ...(input.customerEmail?{customerEmail:String(input.customerEmail).slice(0,254)}:{}),
     clientReferenceId:"cart-"+hash,
     metadata:{cartHash:hash,items:summary.slice(0,500),totalCents:String(cart.totalCents)},
@@ -747,7 +747,7 @@ export async function verifyWebhook(secret,header,rawBody,nowSec=Math.floor(Date
 }
 
 function cors(env,req){
-  const allowed=(env.ALLOWED_ORIGINS||"https://agencyclientos.dpdns.org").split(",").map(s=>s.trim());
+  const allowed=(env.ALLOWED_ORIGINS||"https://forgelabai.tech,https://www.forgelabai.tech").split(",").map(s=>s.trim());
   const origin=req.headers.get("Origin")||"";
   return allowed.includes(origin)?{"Access-Control-Allow-Origin":origin,"Vary":"Origin"}:null;
 }

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="One-time upgrade: the All-in-One AI Business Bundle — 3 courses, 3 ebooks, 4 website templates and 8 business toolkits.">
 <link rel="icon" href="data:,">
-<title>Wait — Upgrade to the All-in-One AI Business Bundle</title><link rel="canonical" href="https://forgelabai.tech/upsell/">
+<title>Wait — Upgrade to the All-in-One AI Business Bundle</title>
 <style>
 :root{--teal:#0a2f3a;--gold:#f5b731;--gold-d:#d99a12;--bg:#f4f7f7;--surface:#ffffff;--ink:#12262d;--muted:#52666e;--line:#d9e4e6;--chip:#e7f0f1;--good:#177245;--shadow:0 18px 44px rgba(10,47,58,.13);--r:18px}
 *{box-sizing:border-box}
@@ -233,7 +233,7 @@ body.fl-cart-open{position:fixed;left:0;right:0;width:100%}
 </style><script id="fl-cart-js">
 (function(){
 "use strict";
-var KEY="forgelab_cart_v1", SUPPORT="support@forgelabai.tech";
+var KEY="forgelab_cart_v1", SUPPORT="support@agencyclientos.dpdns.org";
 var pt=document.documentElement.lang&&document.documentElement.lang.toLowerCase().indexOf("pt")===0;
 var T=pt?{cart:"Carrinho",empty:"Seu carrinho está vazio.",remove:"Remover",total:"Total",name:"Seu nome",email:"E-mail para entrega",checkout:"Finalizar — pagar com segurança",note:"Pagamento seguro via Pocketsflow. Produtos com preço exato abrem seu próprio checkout pelo preço listado; pedidos combinados mostram o total exato antes do pagamento.",err:"Preencha seu nome.",pay:"Continuar para o pagamento seguro",back:"Voltar ao carrinho",confirmTitle:"Antes de pagar",enterTotal:"Na página de pagamento, insira este total exato:",nameField:"No campo Name (nome), escreva exatamente:",copy:"Copiar",copied:"Copiado ✓",subject:"Pedido ForgeLab AI",hello:"Olá ForgeLab AI, quero comprar:",added:"Adicionado ✓"}:
 {cart:"Your cart",empty:"Your cart is empty.",remove:"Remove",total:"Total",name:"Your name",email:"Delivery email",checkout:"Checkout — pay securely",note:"Secure checkout via Pocketsflow. Exact-price products open their own checkout at the listed price; combined orders show the exact total before payment.",err:"Please enter your name.",pay:"Continue to secure payment",back:"Back to cart",confirmTitle:"Before you pay",enterTotal:"On the payment page, enter this exact total:",nameField:"In the Name field, write exactly:",copy:"Copy",copied:"Copied ✓",subject:"ForgeLab AI order",hello:"Hi ForgeLab AI, I want to order:",added:"Added ✓"};
@@ -350,7 +350,7 @@ checkout.onclick=function(){
   checkout.disabled=true;err.textContent="Preparing secure checkout…";
   fetch("https://forgelab-cart.mikellaly1520.workers.dev/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(function(i){return{name:i.name,qty:i.qty,price:i.price}})})})
   .then(function(r){return r.json().then(function(d){if(!r.ok||!d.url)throw new Error(d.error||"Checkout failed");window.location.href=d.url})})
-  .catch(function(e){checkout.disabled=false;err.textContent=e.message||"Checkout failed. Please try again."});
+  .catch(function(e){checkout.disabled=false;err.textContent="Checkout could not load. Please try again or email support@forgelabai.tech."});
   return;
  }
  err.textContent="";
