@@ -58,7 +58,7 @@ var css="#af-btn{position:fixed;right:16px;bottom:88px;z-index:99999;background:
 +"#af-form{display:flex;gap:8px;padding:12px;border-top:1px solid #3a3222}"
 +"#af-input{flex:1;min-width:0;background:#1d1a14;color:#fff;border:1px solid #55482a;border-radius:12px;padding:11px;font:15px system-ui}"
 +"#af-send{background:#e8c87a;color:#111;border:0;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer}"
-+"@media(max-width:640px){#af-btn{right:12px;bottom:84px}#af-panel{right:12px;left:12px;width:auto;bottom:142px}}";
++"@media(max-width:760px){#af-btn{left:8px;right:auto;bottom:calc(74px + env(safe-area-inset-bottom));padding:9px 12px;font-size:13px;min-height:40px;max-width:calc(50vw - 12px)}#af-panel{right:8px;left:8px;width:auto;bottom:calc(122px + env(safe-area-inset-bottom));height:min(520px,calc(100dvh - 140px))}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var btn=document.createElement("button");btn.id="af-btn";btn.textContent="● Ask ForgeLab";btn.setAttribute("aria-label","Ask ForgeLab chat");
 var panel=document.createElement("div");panel.id="af-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Ask ForgeLab");

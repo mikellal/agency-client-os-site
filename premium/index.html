@@ -277,5 +277,25 @@ window.location.href='mailto:support@forgelabai.tech?subject='+encodeURIComponen
 <a href="/ai-receptionist/">AI Receptionist</a>
 <a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a>
 </div></footer>
-<div class="premium-sticky"><b>Premium Growth System<span>$1,499 · $749.50 to start · 5–7 days</span></b><a href="#apply">Apply</a></div><script src="/ask-forgelab.js" defer></script><style>.fl-watch{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}.fl-watch a{flex:1 1 150px;max-width:230px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:999px;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer}.fl-demo{background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#171106!important;border:1px solid #e8c87a}@media(max-width:520px){.fl-watch a{flex-basis:calc(50% - 5px);padding:12px 8px;font-size:12px}}</style></body>
+<div class="premium-sticky"><b>Premium Growth System<span>$1,499 · $749.50 to start · 5–7 days</span></b><a href="#apply">Apply</a></div><script src="/ask-forgelab.js" defer></script><style>.fl-watch{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}.fl-watch a{flex:1 1 150px;max-width:230px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:999px;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer}.fl-demo{background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#171106!important;border:1px solid #e8c87a}@media(max-width:520px){.fl-watch a{flex-basis:calc(50% - 5px);padding:12px 8px;font-size:12px}}</style><style id="fl-mobile-fix">
+/* Mobile fix 2026-12-16: header scrolls away + compact; one slim bottom bar,
+   Ask (left) and Cart (right) on one row above it — nothing overlaps. */
+@media(max-width:760px){
+ header{position:static!important;backdrop-filter:none}
+ header .wrap{padding-left:14px!important;padding-right:14px!important}
+ header nav{flex-wrap:wrap;justify-content:flex-start;gap:2px 16px;padding:10px 0 8px}
+ header .brand{width:auto;flex:0 1 auto;margin-right:auto;justify-content:flex-start;font-size:19px;gap:8px;min-height:36px}
+ header .brand img{width:32px;height:32px}
+ header nav a{font-size:11px;letter-spacing:.05em;min-height:36px;display:inline-flex;align-items:center}
+ /* duplicates of the always-visible bottom bar / footer — drop on mobile */
+ header nav a.cta,header nav a[href="#apply"],header nav a[href^="mailto:"]{display:none!important}
+ body{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
+ .premium-sticky{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));padding:7px 8px 7px 12px;gap:10px;border-radius:12px}
+ .premium-sticky b{font-size:12px;line-height:1.3}
+ .premium-sticky span{font-size:10.5px}
+ .premium-sticky a{padding:9px 16px;min-height:40px;font-size:12px;border-radius:8px}
+ #fl-cart-btn{right:8px!important;bottom:calc(74px + env(safe-area-inset-bottom))!important;padding:9px 12px!important;font-size:13px;min-height:40px;max-width:calc(50vw - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #fl-cart-toast{bottom:calc(126px + env(safe-area-inset-bottom))}
+}
+</style></body>
 </html>
