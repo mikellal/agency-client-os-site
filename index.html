@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://forgelab-cart.mikellaly1520.workers.dev https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://forgelab-cart.mikellaly1520.workers.dev https://forgelab-leads.mikellaly1520.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ForgeLab Premium Growth System — Done-For-You Website, Store & AI Sales System | ForgeLab AI</title><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="description" content="ForgeLab AI builds done-for-you growth systems: Premium website/store, GEO Audit & Fix, and AI Receptionist. See live demos first.">
 <link rel="canonical" href="https://forgelabai.tech/">
@@ -173,8 +173,8 @@ pre{max-width:100%;overflow-x:auto}
 document.getElementById('free-sample-form').addEventListener('submit',function(e){e.preventDefault();var form=e.target;if(!form.checkValidity()){form.reportValidity();return;}
 var done=document.getElementById('free-sample-done'),btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Sending…';done.style.display='block';done.textContent='Sending your request from this page…';
 var data=new FormData(form);data.append('_subject','Free sample request - ForgeLab AI');data.append('_template','table');data.append('_captcha','false');data.append('source_page',location.href);
-fetch('https://formsubmit.co/ajax/support@forgelabai.tech',{method:'POST',body:data,headers:{'Accept':'application/json'}})
-.then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!(j.success===true||j.success==='true'))throw 0;});})
+fetch('https://forgelab-leads.mikellaly1520.workers.dev/application',{method:'POST',body:data,headers:{'Accept':'application/json'}})
+.then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!(j.ok===true))throw 0;});})
 .then(function(){form.reset();done.innerHTML='<strong>Request received.</strong> We will email your free sample and the right next step.';})
 .catch(function(){done.innerHTML='<strong>Your request was not sent.</strong> Please try again, or email <a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a>.';})
 .finally(function(){btn.disabled=false;btn.textContent='Send free sample request';});});

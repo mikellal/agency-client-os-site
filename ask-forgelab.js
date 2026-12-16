@@ -1,6 +1,6 @@
 /* Ask ForgeLab — free on-site assistant. Rule-based, no paid API.
    Answers only from published ForgeLab AI site content. Lead capture via
-   FormSubmit free endpoint to support@forgelabai.tech, mailto fallback. */
+   ForgeLab Cloudflare Worker endpoint; records in KV and emails the team. */
 (function(){
 "use strict";
 if(window.__askForgeLab)return;window.__askForgeLab=1;
@@ -113,7 +113,7 @@ function sendLead(email){add("Sending…","bot");
  var body=new FormData();body.append("email",email);body.append("topic",lastTopic);
  body.append("message","Ask ForgeLab lead — topic: "+lastTopic+" — page: "+location.href);
  body.append("_subject","Ask ForgeLab lead: "+lastTopic);body.append("_captcha","false");
- fetch("https://formsubmit.co/ajax/"+SUPPORT,{method:"POST",body:body,headers:{"Accept":"application/json"}})
+ fetch("https://forgelab-leads.mikellaly1520.workers.dev/application",{method:"POST",body:body,headers:{"Accept":"application/json"}})
  .then(function(r){if(!r.ok)throw 0;return r.json();})
  .then(function(){add("Done — we'll email you at "+email+" from "+SUPPORT+". Anything else? Ask about Premium, GEO or products.");chips(MAIN);})
  .catch(function(){add("I couldn't send that automatically. Tap to email us directly: [Email "+SUPPORT+"](mailto:"+SUPPORT+"?subject="+encodeURIComponent("Ask ForgeLab: "+lastTopic)+"&body="+encodeURIComponent("Hi ForgeLab, my email is "+email+". I'm interested in: "+lastTopic))});}

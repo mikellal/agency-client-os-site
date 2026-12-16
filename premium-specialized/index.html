@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://forgelab-leads.mikellaly1520.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ForgeLab Premium Specialized — Clinics, Real Estate, Restaurants & Coaches | ForgeLab AI</title><meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="description" content="The $1,499 done-for-you growth system specialized for clinics, real estate, restaurants and coaches: industry website, 30-day AI content, client system and launch support in 5–7 business days after deposit + assets/access."><link rel="canonical" href="https://forgelabai.tech/premium-specialized/">
@@ -131,8 +131,8 @@ data.append('_template','table');
 data.append('_captcha','false');
 data.append('offer','Premium Specialized — $1,499 application');
 data.append('source_page',location.href);
-fetch('https://formsubmit.co/ajax/support@forgelabai.tech',{method:'POST',body:data,headers:{'Accept':'application/json'}})
-.then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!(j.success===true||j.success==='true'))throw new Error('send failed');return j;});})
+fetch('https://forgelab-leads.mikellaly1520.workers.dev/application',{method:'POST',body:data,headers:{'Accept':'application/json'}})
+.then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!(j.ok===true))throw new Error('send failed');return j;});})
 .then(function(){f.reset();done.innerHTML='<strong>Application received.</strong> Thank you — ForgeLab AI will reply by email with fit, the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit.';done.scrollIntoView({behavior:'smooth',block:'center'});})
 .catch(function(){done.innerHTML='<strong>Your application was not sent.</strong> Please try again, or email <a href="mailto:support@forgelabai.tech"><b>support@forgelabai.tech</b></a> directly.';})
 .finally(function(){buttons.forEach(function(b){b.disabled=false;b.textContent=b.dataset.label;});});
