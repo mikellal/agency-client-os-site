@@ -113,7 +113,10 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function f(){const term=norm(q.value.trim());let shown=0;document.querySelectorAll('.card').forEach(c=>{const ok=norm(c.dataset.name).includes(term);c.style.display=ok?'':'none';if(ok)shown++});document.querySelectorAll('main section').forEach(s=>{s.style.display=[...s.querySelectorAll('.card')].some(c=>c.style.display!='none')?'':'none'});countEl.textContent=shown+(shown==1?' produto':' produtos');emptyEl.hidden=shown>0}
 q.oninput=f;document.getElementById('reset').onclick=()=>{q.value='';f()};f();</script>
 <style id="fl-cart-css">
-.fl-add{cursor:pointer;border:0;width:100%}
+button.fl-add{-webkit-appearance:none;appearance:none;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:auto;padding:14px 18px;background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#171106;border:1px solid #c9a24b;border-radius:0;box-shadow:none;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;line-height:1.25;text-align:center;text-decoration:none;text-transform:uppercase;cursor:pointer;transition:filter .15s ease,transform .15s ease,background .15s ease,color .15s ease}
+button.fl-add:hover{background:linear-gradient(135deg,#f0d48c,#d4ae55);color:#171106;filter:brightness(1.05)}
+button.fl-add:focus-visible{outline:3px solid #e8c87a;outline-offset:3px}
+button.fl-add:active{transform:translateY(1px);filter:brightness(.97)}
 .fl-variant{width:100%;padding:11px;margin:0 0 10px;background:#171106;color:#f3ead8;border:1px solid #c9a24b;border-radius:6px;font:inherit}
 #fl-cart-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#171106;border:0;border-radius:999px;padding:14px 18px;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer}
 html.fl-cart-open,body.fl-cart-open{overflow:hidden!important;overscroll-behavior:none}
