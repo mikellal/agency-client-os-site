@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Northwind Store — ForgeLab AI Demo</title>
-<meta name="description" content="Sample ecommerce demo by ForgeLab AI. Fictional store, sample prices.">
+<title>Verdant Timepieces — ForgeLab AI Demo</title>
+<meta name="description" content="Sample luxury ecommerce demo by ForgeLab AI. Fictional store, sample prices.">
 <style>
-*{box-sizing:border-box;margin:0}body{background:#0d0c0a;color:#f6f1e7;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;margin:0}body{background:#070908;color:#f4ecd9;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font-family:inherit}
 .bar{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;color:#fff;mix-blend-mode:difference;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
 .bar b{font-size:13px;letter-spacing:.28em}.bar span{opacity:.72;text-align:right}
@@ -26,98 +26,109 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(4
 .meter small{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:.72}.meter strong{font-family:Georgia,serif;font-size:32px;font-weight:400;font-variant-numeric:tabular-nums}
 .caption{position:absolute;z-index:8;left:20px;right:20px;bottom:calc(32px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.82)}
 .dots{display:flex;gap:7px;flex:none}.dots i{width:22px;height:2px;background:rgba(255,255,255,.28);display:block}.dots i.on{background:#e6cfa3}
-section.shop{padding:88px 20px 104px;background:#f4efe6;color:#1b1712;position:relative;z-index:10}
-.wrap{max-width:920px;margin:auto}.shop .kicker{color:#9a7b4f}
+section.shop{padding:88px 20px 104px;background:radial-gradient(120% 60% at 50% 0,#123528 0,#0a0f0c 55%);color:#f4ecd9;position:relative;z-index:10}
+.wrap{max-width:920px;margin:auto}.shop .kicker{color:#c9a45c}
 .shop h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(38px,9vw,62px);line-height:1.02;letter-spacing:-.015em}
-.shop .lede{color:#5d554a;line-height:1.7;margin:18px 0 34px;max-width:52ch;font-size:16px}
-.card{background:#fffdf8;border:1px solid #e5dccb;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(60,45,20,.14);display:grid}
+.shop .lede{color:rgba(244,236,217,.72);line-height:1.7;margin:18px 0 34px;max-width:52ch;font-size:16px}
+.card{background:#101512;border:1px solid rgba(201,164,92,.35);border-radius:28px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.65);display:grid}
 .card .media{position:relative;background:#141210;min-height:340px}
 .card .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
 .card .tag{position:absolute;left:16px;top:16px;background:rgba(20,18,16,.55);color:#f6f1e7;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 12px;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
 .card .body{padding:26px 24px 28px}
-.card .brandline{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#9a7b4f}
+.card .brandline{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#c9a45c}
 .card h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:34px;line-height:1.08;margin:8px 0 6px}
-.card .desc{color:#6a6053;line-height:1.65;font-size:15px}
+.card .desc{color:rgba(244,236,217,.68);line-height:1.65;font-size:15px}
 .price-row{display:flex;align-items:baseline;gap:12px;margin:20px 0 4px}
 .price{font-family:Georgia,serif;font-size:40px;font-variant-numeric:tabular-nums}
-.price-note{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a7b4f}
-.opt-label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8a7c66;margin:24px 0 12px}
-.opt-label b{color:#1b1712;letter-spacing:.08em;text-transform:none;font-size:13px}
+.price-note{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9a45c}
+.opt-label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,236,217,.55);margin:24px 0 12px}
+.opt-label b{color:#f4ecd9;letter-spacing:.08em;text-transform:none;font-size:13px}
 .swatches{display:flex;gap:12px;flex-wrap:wrap}
-.swatch{width:46px;height:46px;border-radius:50%;border:1px solid #d8cdb6;cursor:pointer;padding:3px;background:#fff}
+.swatch{width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,164,92,.5);cursor:pointer;padding:3px;background:#101512}
 .swatch i{display:block;width:100%;height:100%;border-radius:50%}
-.swatch.sel{border-color:#1b1712;box-shadow:0 0 0 2px #fffdf8,0 0 0 4px #1b1712}
-.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-.size{border:1px solid #ddd2bd;background:#fff;border-radius:14px;padding:13px 4px;font-size:15px;font-weight:600;cursor:pointer;color:#1b1712;font-variant-numeric:tabular-nums}
-.size.sel{background:#1b1712;color:#f6f1e7;border-color:#1b1712}
+.swatch.sel{border-color:#c9a45c;box-shadow:0 0 0 2px #101512,0 0 0 4px #c9a45c}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.size{border:1px solid rgba(201,164,92,.4);background:#171d19;border-radius:14px;padding:15px 4px;font-size:15px;font-weight:600;cursor:pointer;color:#f4ecd9;font-variant-numeric:tabular-nums}
+.size.sel{background:#c9a45c;color:#12100a;border-color:#c9a45c}
 .size:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
 .qty-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
-.qty{display:inline-flex;align-items:center;border:1px solid #ddd2bd;border-radius:999px;overflow:hidden;background:#fff}
-.qty button{width:44px;height:44px;border:0;background:transparent;font-size:19px;cursor:pointer;color:#1b1712}
+.qty{display:inline-flex;align-items:center;border:1px solid rgba(201,164,92,.4);border-radius:999px;overflow:hidden;background:#171d19}
+.qty button{width:44px;height:44px;border:0;background:transparent;font-size:19px;cursor:pointer;color:#f4ecd9}
 .qty span{min-width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-.addon{display:flex;gap:12px;align-items:flex-start;border:1px solid #e5dccb;border-radius:18px;padding:16px;margin-top:20px;cursor:pointer;background:#fff}
-.addon input{width:20px;height:20px;accent-color:#1b1712;margin-top:1px;flex:none}
-.addon b{font-size:15px}.addon small{display:block;color:#6a6053;line-height:1.55;margin-top:2px}
+.addon{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(201,164,92,.3);border-radius:18px;padding:16px;margin-top:20px;cursor:pointer;background:#171d19}
+.addon input{width:20px;height:20px;accent-color:#c9a45c;margin-top:1px;flex:none}
+.addon b{font-size:15px}.addon small{display:block;color:rgba(244,236,217,.62);line-height:1.55;margin-top:2px}
 .addon .amt{margin-left:auto;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.lines{margin-top:24px;border-top:1px solid #e9e0cd;padding-top:16px;display:grid;gap:8px;font-size:14px;color:#5d554a}
+.lines{margin-top:24px;border-top:1px solid rgba(201,164,92,.25);padding-top:16px;display:grid;gap:8px;font-size:14px;color:rgba(244,236,217,.7)}
 .lines div{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
-.lines .total{border-top:1px solid #e9e0cd;padding-top:12px;margin-top:4px;color:#1b1712;font-size:17px;font-weight:700}
-.big{width:100%;background:#1b1712;color:#f6f1e7;border:0;border-radius:999px;padding:19px;font-size:16px;font-weight:700;cursor:pointer;margin-top:22px}
+.lines .total{border-top:1px solid rgba(201,164,92,.25);padding-top:12px;margin-top:4px;color:#f4ecd9;font-size:17px;font-weight:700}
+.big{width:100%;background:linear-gradient(135deg,#e3c078,#b98d3e);color:#161208;border:0;border-radius:999px;padding:19px;font-size:16px;font-weight:700;cursor:pointer;margin-top:22px}
 .big:active{transform:scale(.99)}
-.cart{display:none;margin-top:18px;border:1px solid #cdbfa3;background:#f8f2e4;border-radius:18px;padding:18px;line-height:1.65;font-size:15px}
+.cart{display:none;margin-top:18px;border:1px solid rgba(201,164,92,.5);background:#1a241d;border-radius:18px;padding:18px;line-height:1.65;font-size:15px}
 .cart.show{display:block}.cart b{font-variant-numeric:tabular-nums}
-.fine{font-size:13px;color:#8a7c66;line-height:1.65;margin-top:16px}
-.replay{margin-top:30px;background:transparent;color:#1b1712;border:1px solid #c9b995;border-radius:999px;padding:15px 22px;font-size:15px;font-weight:600;cursor:pointer}
-.foot{padding:36px 20px calc(54px + env(safe-area-inset-bottom));text-align:center;color:rgba(246,241,231,.55);font-size:13px;line-height:1.9;position:relative;z-index:10;background:#0d0c0a}
+.fine{font-size:13px;color:rgba(244,236,217,.5);line-height:1.65;margin-top:16px}
+.replay{margin-top:30px;background:transparent;color:#f4ecd9;border:1px solid rgba(201,164,92,.6);border-radius:999px;padding:15px 22px;font-size:15px;font-weight:600;cursor:pointer}
+.foot{padding:36px 20px calc(54px + env(safe-area-inset-bottom));text-align:center;color:rgba(244,236,217,.5);font-size:13px;line-height:1.9;position:relative;z-index:10;background:#070908}
 .foot a{text-decoration-color:rgba(230,207,163,.5);text-underline-offset:4px}
-@media(min-width:760px){.copy{left:6vw;bottom:14vh}.caption{left:6vw;right:6vw}.meter{right:6vw;top:96px}.card{grid-template-columns:1fr 1.05fr}.card .media{min-height:100%}}
+@media(min-width:760px){.coll{grid-template-columns:repeat(3,1fr)}.copy{left:6vw;bottom:14vh}.caption{left:6vw;right:6vw}.meter{right:6vw;top:96px}.card{grid-template-columns:1fr 1.05fr}.card .media{min-height:100%}}
 @media(prefers-reduced-motion:reduce){.grain{animation:none}.journey{height:460vh}}
 </style></head><body>
-<header class="bar"><b>Northwind</b><span>Store · Sample demo</span></header>
+<header class="bar"><b>Verdant</b><span>Timepieces · Sample demo</span></header>
 <main class="journey" id="journey"><div class="stage" id="stage">
-<img class="photo" id="ph0" src="assets/hero.webp" alt="Unbranded cream knit sneaker floating above a dark stone pedestal" fetchpriority="high">
-<img class="photo" id="ph1" src="assets/material.webp" alt="Extreme macro of knit fabric and stitching" loading="lazy">
-<img class="photo" id="ph2" src="assets/lifestyle.webp" alt="Cream knit sneaker worn on foot crossing a city street at golden hour" loading="lazy">
-<img class="photo" id="ph3" src="assets/unbox.webp" alt="Hands lifting the sneaker from tissue paper in its box" loading="lazy">
+<img class="photo" id="ph0" src="assets/hero.webp" alt="Emerald dial luxury automatic watch floating above black marble" fetchpriority="high">
+<img class="photo" id="ph1" src="assets/movement.webp" alt="Extreme macro of gold automatic watch movement with ruby jewels" loading="lazy">
+<img class="photo" id="ph2" src="assets/wrist.webp" alt="Emerald dial watch worn with a tailored suit in a dark hotel bar" loading="lazy">
+<img class="photo" id="ph3" src="assets/box.webp" alt="Emerald dial watch in a black lacquer presentation box with emerald velvet" loading="lazy">
 <div class="tunnel" id="tun1"></div><div class="tunnel warm" id="tun2"></div>
 <div class="iris" id="iris"></div><canvas id="air"></canvas>
 <div class="shade"></div><div class="grain"></div>
 <div class="meter"><small>Zoom</small><strong id="zoom">1.0×</strong></div>
-<div class="copy" id="copy"><div class="kicker">Northwind Store</div>
-<h1 id="headline">See it up close.<br>Then closer.</h1>
-<p class="sub" id="sub">One shoe, examined the way a store window never lets you — from the silhouette down to a single stitch, and back out to your doorstep.</p>
-<button class="cta" id="ride">Zoom into it <span aria-hidden="true">↓</span></button></div>
-<div class="caption"><span id="cap">01 — The silhouette</span><span class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
+<div class="copy" id="copy"><div class="kicker">Verdant Timepieces</div>
+<h1 id="headline">Time,<br>cut in emerald.</h1>
+<p class="sub" id="sub">One watch, examined the way a boutique never lets you — from the dial, through the movement, to the wrist it was made for.</p>
+<button class="cta" id="ride">Enter the movement <span aria-hidden="true">↓</span></button></div>
+<div class="caption"><span id="cap">01 — The dial</span><span class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
 </div></main>
 <section class="shop" id="shop"><div class="wrap">
-<div class="kicker">Northwind Store</div><h2>Choose your pair.</h2>
-<p class="lede">Colour and size, chosen right on the product card — the exact total updates as you decide, before anything goes in the cart. Sample demo only: fictional store, sample prices, built by ForgeLab AI.</p>
+<div class="kicker">Verdant Timepieces</div><h2>Make it yours.</h2>
+<p class="lede">Strap and case size, chosen right on the product card — the exact total updates as you decide, before anything goes in the cart. Sample demo only: fictional store, sample prices, built by ForgeLab AI.</p>
 <div class="card">
-<div class="media"><img src="assets/hero.webp" alt="Northwind Knit Runner in Bone, studio product photo"><span class="tag">Sample product</span></div>
+<div class="media"><img src="assets/hero.webp" alt="Verdant Emerald Automatic, studio product photo"><span class="tag">Sample product</span></div>
 <div class="body">
-<div class="brandline">Northwind</div><h3>Knit Runner</h3>
-<p class="desc">Engineered knit upper, cushioned sole, gum outsole. The pair you just flew through — now in your size.</p>
-<div class="price-row"><span class="price" id="unitPrice">$148</span><span class="price-note">Sample price</span></div>
-<div class="opt-label">Colour — <b id="colorName">Bone</b></div>
+<div class="brandline">Verdant</div><h3>Emerald Automatic</h3>
+<p class="desc">Brushed black titanium, emerald sunburst dial, gold hands, sapphire caseback. The watch you just flew through — now on your wrist.</p>
+<div class="price-row"><span class="price" id="unitPrice">$2,490</span><span class="price-note">Sample price</span></div>
+<div class="opt-label">Strap — <b id="colorName">Noir Leather</b></div>
 <div class="swatches" id="swatches" role="group" aria-label="Colour"></div>
-<div class="opt-label">Size (US) — <b id="sizeName">9</b></div>
+<div class="opt-label">Case size — <b id="sizeName">40mm</b></div>
 <div class="sizes" id="sizes" role="group" aria-label="Size"></div>
 <div class="qty-row"><span class="opt-label" style="margin:0">Quantity</span><span class="qty"><button id="qMinus" aria-label="Decrease quantity">−</button><span id="qty">1</span><button id="qPlus" aria-label="Increase quantity">+</button></span></div>
-<label class="addon"><input type="checkbox" id="care"><span><b>Knit care kit</b><small>Brush, protector spray and spare laces, boxed with your pair.</small></span><span class="amt">+$18</span></label>
+<label class="addon"><input type="checkbox" id="care"><span><b>Caseback engraving</b><small>Your initials, hand-finished on the sapphire caseback rim.</small></span><span class="amt">+$120</span></label>
 <div class="lines" id="lines"></div>
 <button class="big" id="add">Add to cart</button>
 <div class="cart" id="cart" role="status" aria-live="polite"></div>
-<p class="fine">Free sample shipping over $150 · 30-day sample returns. Nothing is sold or shipped from this demo.</p>
+<p class="fine">Insured sample delivery · 30-day sample returns · 5-year sample warranty. Nothing is sold or shipped from this demo.</p>
 </div></div>
-<button class="replay" id="replay">Replay the zoom ↑</button>
+<div class="kicker" style="margin-top:72px">The collection</div><h2 style="font-size:clamp(32px,7vw,48px)">Three ways to wear emerald.</h2>
+<div style="display:grid;gap:16px;margin-top:28px" class="coll">
+<article style="border:1px solid rgba(201,164,92,.3);border-radius:24px;overflow:hidden;background:#101512"><img src="assets/movement.webp" alt="Gold movement macro" style="width:100%;height:280px;object-fit:cover;display:block"><div style="padding:20px"><div class="brandline" style="color:#c9a45c;font-size:11px;letter-spacing:.3em">SKELETON</div><h3 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:6px 0">Movement, Exposed</h3><p style="color:rgba(244,236,217,.65);line-height:1.6;font-size:15px">Sapphire front and back. Nothing between you and the machine.</p><p style="margin-top:12px;font-family:Georgia,serif;font-size:24px">$3,190 <span style="font-size:11px;letter-spacing:.2em;color:#c9a45c">SAMPLE</span></p></div></article>
+<article style="border:1px solid rgba(201,164,92,.3);border-radius:24px;overflow:hidden;background:#101512"><img src="assets/wrist.webp" alt="Watch on wrist in hotel bar" style="width:100%;height:280px;object-fit:cover;display:block"><div style="padding:20px"><div class="brandline" style="color:#c9a45c;font-size:11px;letter-spacing:.3em">EVENING</div><h3 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:6px 0">After Dark</h3><p style="color:rgba(244,236,217,.65);line-height:1.6;font-size:15px">Black titanium that disappears — until the emerald catches light.</p><p style="margin-top:12px;font-family:Georgia,serif;font-size:24px">$2,690 <span style="font-size:11px;letter-spacing:.2em;color:#c9a45c">SAMPLE</span></p></div></article>
+<article style="border:1px solid rgba(201,164,92,.3);border-radius:24px;overflow:hidden;background:#101512"><img src="assets/box.webp" alt="Watch in presentation box" style="width:100%;height:280px;object-fit:cover;display:block"><div style="padding:20px"><div class="brandline" style="color:#c9a45c;font-size:11px;letter-spacing:.3em">PRESENTATION</div><h3 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:6px 0">The Ceremony Set</h3><p style="color:rgba(244,236,217,.65);line-height:1.6;font-size:15px">Lacquer box, emerald velvet, spare strap and travel case.</p><p style="margin-top:12px;font-family:Georgia,serif;font-size:24px">$2,890 <span style="font-size:11px;letter-spacing:.2em;color:#c9a45c">SAMPLE</span></p></div></article>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;text-align:center">
+<div style="border:1px solid rgba(201,164,92,.25);border-radius:18px;padding:18px 8px"><strong style="font-family:Georgia,serif;font-size:24px;font-weight:400">72h</strong><small style="display:block;color:rgba(244,236,217,.55);letter-spacing:.18em;font-size:10px;margin-top:6px">POWER RESERVE</small></div>
+<div style="border:1px solid rgba(201,164,92,.25);border-radius:18px;padding:18px 8px"><strong style="font-family:Georgia,serif;font-size:24px;font-weight:400">5 ATM</strong><small style="display:block;color:rgba(244,236,217,.55);letter-spacing:.18em;font-size:10px;margin-top:6px">WATER RESISTANCE</small></div>
+<div style="border:1px solid rgba(201,164,92,.25);border-radius:18px;padding:18px 8px"><strong style="font-family:Georgia,serif;font-size:24px;font-weight:400">5 yr</strong><small style="display:block;color:rgba(244,236,217,.55);letter-spacing:.18em;font-size:10px;margin-top:6px">SAMPLE WARRANTY</small></div>
+</div>
+<button class="replay" id="replay">Replay the journey ↑</button>
 </div></section>
 <footer class="foot">Sample demo · fictional store · sample prices<br><a href="../../premium/">Built with ForgeLab Premium — $1,499</a> · <a href="../">All demos</a></footer>
 <script>
 const $=id=>document.getElementById(id);
 const photos=[0,1,2,3].map(i=>$('ph'+i)),dots=[...document.querySelectorAll('#dots i')];
-const caps=['01 — The silhouette','02 — Down to the stitch','03 — Worn, in motion','04 — Yours, unboxed'];
-const heads=['See it up close.<br>Then closer.','Every thread,<br>on purpose.','Made to move.<br>Proven on foot.','Arrives<br>like this.'];
-const subs=['One shoe, examined the way a store window never lets you — from the silhouette down to a single stitch, and back out to your doorstep.','The camera dives into the knit itself: thousands of loops, one seam, nothing decorative that does not work.','Pull back out and it is already on the street — cushioning you can see compress with every step.','Burst back through the light to the moment it lands in your hands. Then choose your pair below.'];
+const caps=['01 — The dial','02 — Inside the movement','03 — On the wrist','04 — Yours, presented'];
+const heads=['Time,<br>cut in emerald.','Gold gears.<br>Ruby heart.','Worn where<br>decisions happen.','Arrives<br>like a ceremony.'];
+const subs=['One watch, examined the way a boutique never lets you — from the dial, through the movement, to the wrist it was made for.','The camera dives through the sapphire into gold gears and ruby jewels — every part finished by hand, nothing hidden.','Pull back out and it is already at the table — emerald catching candlelight with every gesture.','Burst back through the light to the lacquer box it arrives in. Then make it yours below.'];
 const KEYS=[
 [[0,1.04,0,0,0,1],[.38,1.18,-1,0,0,.98],[.72,1.95,-3,-.6,1,.9],[1,3.7,-6,-1.4,6,.55]],
 [[0,3.6,4,1.2,6,.55],[.34,1.22,1,.3,1,.97],[.52,1.14,0,0,0,1],[.78,1.95,-1,-.5,1,.9],[1,4.0,-3,-1.2,7,.5]],
@@ -164,24 +175,24 @@ const step=t=>{const k=clamp((t-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;s
 if(k<1)auto=requestAnimationFrame(step);else auto=null;};auto=requestAnimationFrame(step);};
 ['touchstart','wheel','pointerdown'].forEach(ev=>addEventListener(ev,e=>{if(e.target!==ride)stopAuto();},{passive:true}));
 $('replay').onclick=()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'});
-const COLORS=[{name:'Bone',price:148,css:'linear-gradient(135deg,#f3ead9,#d9c6a5)'},{name:'Sand',price:153,css:'linear-gradient(135deg,#e3c298,#b98d5e)'},{name:'Charcoal',price:158,css:'linear-gradient(135deg,#4a4a4e,#17171a)'},{name:'Olive',price:153,css:'linear-gradient(135deg,#8a916b,#4c543a)'}];
-const SIZES=[7,7.5,8,8.5,9,9.5,10,10.5,11,12,13],SOLD_OUT=[7.5,12],CARE=18,SHIP_FREE_OVER=150,SHIP=9;
-let selColor=0,selSize=9,qty=1;
-const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
+const COLORS=[{name:'Noir Leather',price:2490,css:'linear-gradient(135deg,#3a3a3a,#0c0c0c)'},{name:'Emerald Alligator',price:2740,css:'linear-gradient(135deg,#14684a,#062e20)'},{name:'Cognac Calf',price:2590,css:'linear-gradient(135deg,#b06a35,#5f3416)'},{name:'Gold Bracelet',price:3290,css:'linear-gradient(135deg,#f0d28a,#a87c2e)'}];
+const SIZES=[38,40,42],SOLD_OUT=[],CARE=120,SHIP_FREE_OVER=3000,SHIP=45;
+let selColor=0,selSize=40,qty=1;
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
 function totals(){const unit=COLORS[selColor].price,subtotal=unit*qty+($('care').checked?CARE:0),shipping=subtotal>=SHIP_FREE_OVER?0:SHIP;return{unit,subtotal,shipping,total:subtotal+shipping};}
 function paint(){
 $('swatches').innerHTML=COLORS.map((c,i)=>'<button class="swatch '+(i===selColor?'sel':'')+'" data-i="'+i+'" aria-label="'+c.name+'" aria-pressed="'+(i===selColor)+'"><i style="background:'+c.css+'"></i></button>').join('');
 $('swatches').querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{selColor=+b.dataset.i;paint();});
-$('sizes').innerHTML=SIZES.map(s=>{const out=SOLD_OUT.includes(s);return '<button class="size '+(s===selSize?'sel':'')+'" data-s="'+s+'" '+(out?'disabled aria-label="US '+s+' sold out"':'aria-pressed="'+(s===selSize)+'"')+'>'+s+'</button>';}).join('');
+$('sizes').innerHTML=SIZES.map(s=>{const out=SOLD_OUT.includes(s);return '<button class="size '+(s===selSize?'sel':'')+'" data-s="'+s+'" '+(out?'disabled aria-label="US '+s+' sold out"':'aria-pressed="'+(s===selSize)+'"')+'>'+s+'mm</button>';}).join('');
 $('sizes').querySelectorAll('.size:not(:disabled)').forEach(b=>b.onclick=()=>{selSize=+b.dataset.s;paint();});
-const t=totals();$('colorName').textContent=COLORS[selColor].name;$('sizeName').textContent=selSize;$('qty').textContent=qty;$('unitPrice').textContent=money(t.unit);
-$('lines').innerHTML='<div><span>Knit Runner · '+COLORS[selColor].name+' · US '+selSize+' × '+qty+'</span><span>'+money(t.unit*qty)+'</span></div>'+($('care').checked?'<div><span>Knit care kit</span><span>'+money(CARE)+'</span></div>':'')+'<div><span>Shipping</span><span>'+(t.shipping===0?'Free':money(t.shipping))+'</span></div><div class="total"><span>Total</span><span>'+money(t.total)+'</span></div>';
+const t=totals();$('colorName').textContent=COLORS[selColor].name;$('sizeName').textContent=selSize+'mm';$('qty').textContent=qty;$('unitPrice').textContent=money(t.unit);
+$('lines').innerHTML='<div><span>Emerald Automatic · '+COLORS[selColor].name+' · '+selSize+'mm × '+qty+'</span><span>'+money(t.unit*qty)+'</span></div>'+($('care').checked?'<div><span>Caseback engraving</span><span>'+money(CARE)+'</span></div>':'')+'<div><span>Shipping</span><span>'+(t.shipping===0?'Insured · Free':money(t.shipping))+'</span></div><div class="total"><span>Total</span><span>'+money(t.total)+'</span></div>';
 $('add').textContent='Add to cart — '+money(t.total);}
 $('qMinus').onclick=()=>{qty=Math.max(1,qty-1);paint();};
 $('qPlus').onclick=()=>{qty=Math.min(5,qty+1);paint();};
 $('care').onchange=paint;
 $('add').onclick=()=>{const t=totals(),cart=$('cart');
-cart.innerHTML='Added to cart: <b>Knit Runner · '+COLORS[selColor].name+' · US '+selSize+' × '+qty+($('care').checked?' + care kit':'')+'</b><br>Exact total <b>'+money(t.total)+'</b> ('+money(t.subtotal)+' + '+(t.shipping===0?'free shipping':money(t.shipping)+' shipping')+'). Demo only — no checkout, nothing was charged.';
+cart.innerHTML='Added to cart: <b>Emerald Automatic · '+COLORS[selColor].name+' · '+selSize+'mm × '+qty+($('care').checked?' + engraving':'')+'</b><br>Exact total <b>'+money(t.total)+'</b> ('+money(t.subtotal)+' + '+(t.shipping===0?'free insured delivery':money(t.shipping)+' shipping')+'). Demo only — no checkout, nothing was charged.';
 cart.classList.add('show');};
 paint();
 </script></body></html>
