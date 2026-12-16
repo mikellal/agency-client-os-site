@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember & Oak — ForgeLab AI Demo</title><meta name="description" content="Interactive sample demo by ForgeLab AI. Sample business, sample prices.">
+<style>:root{--bg:#160b08;--card:#2a1710;--ink:#fdf1e7;--mut:#d3ab93;--acc:#ff7a3c;--glow:#6e2c0e}
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit}.top{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff22}
+.logo{font-weight:900;letter-spacing:.04em}.logo b{color:var(--acc)}.cta{background:var(--acc);color:#111;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none}
+.hero{min-height:92svh;display:grid;place-items:center;text-align:center;padding:70px 20px;background:radial-gradient(900px 500px at 50% -10%,var(--glow),transparent),var(--bg)}
+.hero h1{font-size:clamp(2.6rem,9vw,6rem);line-height:.98;letter-spacing:-.03em;max-width:900px}.hero h1 em{color:var(--acc);font-style:normal}
+.hero p{max-width:640px;margin:22px auto;color:var(--mut);font-size:1.15rem}.tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tag{border:1px solid #ffffff33;border-radius:999px;padding:8px 14px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.sec{max-width:1100px;margin:auto;padding:80px 20px}.sec h2{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.02em;margin-bottom:14px}
+.sec .sub{color:var(--mut);max-width:640px;margin-bottom:34px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid #ffffff1c;border-radius:22px;padding:26px}.card h3{margin-bottom:8px}.card p{color:var(--mut)}
+.price{font-size:1.8rem;font-weight:900;color:var(--acc)}
+.reveal{opacity:0;transform:translateY(36px);transition:all .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.panel{background:var(--card);border:1px solid #ffffff1c;border-radius:26px;padding:28px}
+label{display:block;font-weight:700;margin:16px 0 6px}input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#00000033;color:var(--ink);font-size:1rem}
+input[type=range]{accent-color:var(--acc)}.out{font-size:2.2rem;font-weight:900;color:var(--acc);margin-top:18px}
+.btn{display:inline-block;background:var(--acc);color:#111;border:0;padding:14px 26px;border-radius:999px;font-weight:900;cursor:pointer;font-size:1rem;margin-top:18px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.chip{border:1px solid #ffffff3a;background:transparent;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+.chip.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.ba{position:relative;border-radius:26px;overflow:hidden;height:340px}.ba>div{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(2rem,7vw,4rem);font-weight:900}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}.ba input{position:absolute;bottom:16px;left:5%;width:90%}
+.foot{text-align:center;padding:50px 20px;color:var(--mut);border-top:1px solid #ffffff1c}.foot a{color:var(--acc);font-weight:800}
+.sample{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:640px){.sec{padding:56px 16px}.hero{min-height:86svh}}
+</style></head><body><header class="top"><div class="logo">EMBER <b>&amp;</b> OAK</div><a class="cta" href="#book">Reserve a table</a></header>
+<section class="hero"><div><p class="sample reveal">Interactive demo — scroll &amp; play</p><h1 class="reveal">Build your order. <em>Taste it</em> before you arrive.</h1><p class="reveal">Tap dishes to build a live order total, then reserve in two taps.</p>
+<div class="tags reveal"><span class="tag">Live order builder</span><span class="tag">2-tap reservations</span><span class="tag">Daily specials</span></div></div></section>
+<section class="sec reveal"><h2>Tonight's menu</h2><p class="sub">Tap + to add. Watch your total build.</p>
+<div class="grid" id="menu"></div>
+<div class="panel" style="margin-top:20px"><h3>Your order</h3><p id="items" style="color:var(--mut)">Nothing yet — tap a dish.</p>
+<div class="out" id="rtotal">$0</div><button class="btn" onclick="this.textContent='✓ Sent to kitchen (demo)'">Send order</button></div></section>
+<section class="sec reveal"><h2>Guests keep coming back</h2><div class="grid">
+<div class="card"><div class="price">4.8★</div><h3>Review requests</h3><p>Sent automatically after every visit.</p></div>
+<div class="card"><div class="price">2 taps</div><h3>Reservations</h3><p>No phone queue, instant confirmation.</p></div>
+<div class="card"><div class="price">Daily</div><h3>Specials posts</h3><p>Menu updates posted for you, every day.</p></div></div></section>
+<section class="sec reveal" id="book"><h2>Reserve</h2><div class="panel">
+<label>Party size</label><select><option>2 guests</option><option>4 guests</option><option>6+ guests</option></select>
+<label>Time</label><select><option>Tonight 7:00 PM</option><option>Tonight 8:30 PM</option><option>Tomorrow 7:00 PM</option></select>
+<button class="btn" onclick="this.textContent='✓ Table held (demo)'">Hold my table</button></div></section>
+<footer class="foot"><p class="sample">Sample demo · fictional business · sample prices</p>
+<p style="margin-top:10px">Built by <a href="https://forgelabai.tech/premium/">ForgeLab AI Premium</a> · <a href="../">All demos</a> · <a href="https://forgelabai.tech/products/">Products</a></p></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.ba input').forEach(r=>r.oninput=()=>r.parentElement.style.setProperty('--x',r.value+'%'));
+function chips(id,cb){const w=document.getElementById(id);if(!w)return;w.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{w.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');cb(c.dataset.v)})}
+const $=id=>document.getElementById(id),fmt=n=>'$'+Math.round(n).toLocaleString();
+</script><script>const dishes=[['Charred Octopus',24],['Smoked Short Rib',38],['Truffle Arancini',16],['Ember Chicken',29],['Burrata & Peach',18],['Burnt Honey Cheesecake',13]];
+let cart={};$('menu').innerHTML=dishes.map((d,i)=>`<div class="card"><div class="price">${fmt(d[1])}</div><h3>${d[0]}</h3><button class="chip" onclick="add(${i})">+ Add</button></div>`).join('');
+window.add=i=>{cart[i]=(cart[i]||0)+1;const t=Object.entries(cart).reduce((s,[k,v])=>s+dishes[k][1]*v,0);
+$('items').textContent=Object.entries(cart).map(([k,v])=>v+'× '+dishes[k][0]).join(' · ');$('rtotal').textContent=fmt(t)};</script></body></html>
