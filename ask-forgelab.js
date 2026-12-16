@@ -1,0 +1,133 @@
+/* Ask ForgeLab — free on-site assistant. Rule-based, no paid API.
+   Answers only from published ForgeLab AI site content. Lead capture via
+   FormSubmit free endpoint to support@forgelabai.tech, mailto fallback. */
+(function(){
+"use strict";
+if(window.__askForgeLab)return;window.__askForgeLab=1;
+var SUPPORT="support@forgelabai.tech";
+var CATALOG=[
+["ForgeLab Premium Growth System","$1,499","Done-for-you website/store + 30-day AI content + client & lead system + full library + launch support. $749.50 to start, $749.50 after delivery, 5–7 days.","/premium/"],
+["Premium Specialized (Clinics, Real Estate, Restaurants, Coaches)","$1,499","Same complete system specialized for your industry. 50% to start, 50% after delivery, 5–7 days.","/premium-specialized/"],
+["GEO Audit & Fix Pack","$297","Audit $297 · Fix Pack $497 · Monitoring $99/mo. Audit delivered in 3 business days.","/geo-audit/"],
+["AI Receptionist","$499 setup + $79/mo","Answers on WhatsApp, Instagram and your website 24/7, books appointments, sends payment links. Live in 3–5 days. Cancel anytime.","/ai-receptionist/"],
+["All-in-One AI Business Bundle","$179.99","Bundle","/products/"],["Luxury Website Templates Bundle","$149.99","Bundle","/products/"],
+["AI Business Courses Bundle","$49.99","Bundle","/products/"],["AI eBooks Bundle","$29.99","Bundle","/products/"],
+["AI Business Club — Monthly Subscription","$19/mo","Subscription","/products/"],["AI Automation Mega Bundle","$69.99","Bundle","/products/"],
+["Content Creator Growth Bundle","$59.99","Bundle","/products/"],["Ecommerce Seller Bundle","$69.99","Bundle","/products/"],
+["Freelancer Agency Bundle","$59.99","Bundle","/products/"],["Digital Product Creator Bundle","$79.99","Bundle","/products/"],
+["ChatGPT & AI Agents Automation (course)","$24.99","Course","/products/"],["AI Digital Marketing & Content Systems (course)","$24.99","Course","/products/"],
+["Build & Sell Digital Products with AI Tools (course)","$24.99","Course","/products/"],
+["Launch Your First Digital Product in 14 Days (eBook)","$19","eBook","/products/"],["Shopify Store That Sells (eBook)","$19","eBook","/products/"],
+["AI Content System (eBook)","$14","eBook","/products/"],
+["NOIR Luxury Perfume Website Template","$79","Template","/products/"],["VELAIRE Luxury Fashion Website Template","$79","Template","/products/"],
+["NOVARIS Agency Website Template","$59","Template","/products/"],["SAFFRON Restaurant Website Template","$59","Template","/products/"],
+["AI Prompts for Business","$19","Toolkit","/products/"],["Instagram Content System","$19","Toolkit","/products/"],
+["Freelancer Client System","$39","Toolkit","/products/"],["Excel Business Dashboard","$39","Toolkit","/products/"],
+["Shopify Conversion Checklist","$19","Toolkit","/products/"],["Social Media Templates","$29","Toolkit","/products/"],
+["AI Video Shorts System","$29","Toolkit","/products/"],["Digital Product Launch Kit","$49","Toolkit","/products/"],
+["AI Email Marketing Toolkit","$19","Toolkit","/products/"],["AI Sales Scripts Toolkit","$19","Toolkit","/products/"],
+["AI SEO Content Toolkit","$24","Toolkit","/products/"],["AI Customer Support Toolkit","$19","Toolkit","/products/"],
+["AI Productivity Planner Toolkit","$14","Toolkit","/products/"],
+["AgencyLaunch Theme","$59","Web app/theme","/products/"],["AdPulse","$39","Web app","/products/"],["ArcadeForge","$24","Web app","/products/"],
+["AurumBank","$39","Web app","/products/"],["BlockRealm","$25","Web app","/products/"],["CampusCore","$39","Web app","/products/"],
+["CardForge","$28","Web app","/products/"],["CertForge — Certificate Generator","$28","Web app","/products/"],["ChatForge","$39","Web app","/products/"],
+["CineForge","$29","Web app","/products/"],["CitePulse","$29","Web app","/products/"],["DepotDash","$49","Web app","/products/"],
+["DocuForge","$29","Web app","/products/"],["EventForge","$28","Web app","/products/"],["Bookora (Flutter Booking)","$28","App","/products/"],
+["Fixora (Flutter Home Services)","$28","App","/products/"],["Loyalty Wallet + QR Scanner","$28","App","/products/"],
+["PocketTill (Flutter POS)","$28","App","/products/"],["ImportForge — WooCommerce Importer + AI SEO","$28","Plugin","/products/"],
+["LoyaltyForge","$28","Web app","/products/"],["MailPulse","$29","Web app","/products/"],["MediCore","$39","Web app","/products/"],
+["PageForge","$24","Web app","/products/"],["PinForge","$28","Web app","/products/"],["PostForge","$20","Web app","/products/"],
+["PromptForge","$28","Web app","/products/"],["QRFork","$39","Web app","/products/"],["QueryForge","$31","Web app","/products/"],
+["RankForge","$28","Web app","/products/"],["ReplayForge","$28","Web app","/products/"],["ResumeForge","$28","Web app","/products/"],
+["SignForge","$20","Web app","/products/"],["SlideForge","$29","Web app","/products/"],["TelegramForge","$28","Web app","/products/"],
+["TillForge","$39","Web app","/products/"],["ToolNova","$29","Web app","/products/"],["UptimeForge","$28","Web app","/products/"],
+["VibeForge","$29","Web app","/products/"],["VoiceForge","$28","Web app","/products/"],["Agency Client OS","$49","System","/products/"],
+["Luxury Shopify Store Design (service)","$80","Service","/products/"],["Shopify Theme Customization (service)","$80","Service","/products/"],
+["WooCommerce / WordPress Store (service)","$80","Service","/products/"],["Landing Page / Website Redesign (service)","$50","Service","/products/"]
+];
+var css="#af-btn{position:fixed;right:16px;bottom:88px;z-index:99999;background:#111;color:#e8c87a;border:1px solid #e8c87a;border-radius:999px;padding:12px 18px;font:600 15px system-ui;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.45)}"
++"#af-panel{position:fixed;right:16px;bottom:148px;z-index:99999;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 170px));background:#101010;color:#f5f0e6;border:1px solid #e8c87a;border-radius:18px;display:none;flex-direction:column;overflow:hidden;font:15px/1.45 system-ui;box-shadow:0 18px 50px rgba(0,0,0,.55)}"
++"#af-head{padding:14px 16px;background:#171410;border-bottom:1px solid #3a3222;display:flex;justify-content:space-between;align-items:center}"
++"#af-head b{color:#e8c87a}#af-close{background:none;border:0;color:#f5f0e6;font-size:20px;cursor:pointer}"
++"#af-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}"
++".af-m{max-width:88%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;word-break:break-word}"
++".af-bot{background:#1d1a14;align-self:flex-start}.af-user{background:#e8c87a;color:#111;align-self:flex-end}"
++".af-m a{color:#e8c87a}.af-user a{color:#111}"
++"#af-quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 10px}"
++"#af-quick button{background:#1d1a14;color:#e8c87a;border:1px solid #55482a;border-radius:999px;padding:7px 11px;cursor:pointer;font:13px system-ui}"
++"#af-form{display:flex;gap:8px;padding:12px;border-top:1px solid #3a3222}"
++"#af-input{flex:1;min-width:0;background:#1d1a14;color:#fff;border:1px solid #55482a;border-radius:12px;padding:11px;font:15px system-ui}"
++"#af-send{background:#e8c87a;color:#111;border:0;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer}"
++"@media(max-width:640px){#af-btn{right:12px;bottom:84px}#af-panel{right:12px;left:12px;width:auto;bottom:142px}}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+var btn=document.createElement("button");btn.id="af-btn";btn.textContent="● Ask ForgeLab";btn.setAttribute("aria-label","Ask ForgeLab chat");
+var panel=document.createElement("div");panel.id="af-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Ask ForgeLab");
+panel.innerHTML='<div id="af-head"><b>Ask ForgeLab</b><button id="af-close" aria-label="Close">×</button></div>'
++'<div id="af-msgs"></div><div id="af-quick"></div>'
++'<form id="af-form"><input id="af-input" placeholder="Ask about Premium, prices, products…" autocomplete="off"><button id="af-send">Send</button></form>';
+document.body.appendChild(btn);document.body.appendChild(panel);
+var msgs=panel.querySelector("#af-msgs"),input=panel.querySelector("#af-input"),quick=panel.querySelector("#af-quick");
+var awaitingEmail=false,lastTopic="General enquiry",greeted=false;
+function add(text,who){var d=document.createElement("div");d.className="af-m "+(who==="user"?"af-user":"af-bot");
+ d.innerHTML=text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\[(.+?)\]\((https?:[^)\s]+|\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+ msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function chips(list){quick.innerHTML="";list.forEach(function(q){var b=document.createElement("button");b.textContent=q;
+ b.onclick=function(){handle(q)};quick.appendChild(b);});}
+var MAIN=["Premium $1,499 — what's included?","Show products & prices","GEO Audit $297","AI Receptionist $499","Talk to the team"];
+function catalogSearch(q){var words=q.toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>2});
+ var hits=CATALOG.map(function(p){var s=0,name=p[0].toLowerCase();
+  words.forEach(function(w){if(name.indexOf(w)>-1)s+=2;else if(p[2].toLowerCase().indexOf(w)>-1)s+=1;});return[p,s];})
+  .filter(function(x){return x[1]>1}).sort(function(a,b){return b[1]-a[1]}).slice(0,5).map(function(x){return x[0];});
+ if(!hits.length)return null;
+ return hits.map(function(p){return "• "+p[0]+" — "+p[1]+"\n"+p[2]+" [View]("+p[3]+")";}).join("\n\n");}
+function answer(raw){var q=" "+raw.toLowerCase()+" ";
+ function has(){for(var i=0;i<arguments.length;i++)if(q.indexOf(arguments[i])>-1)return true;return false;}
+ if(has("talk to","contact","human","team","email you","support")){awaitingEmail=true;lastTopic="Contact request";
+  return "Happy to connect you. What's your email? We'll reply from "+SUPPORT+" — no calls needed, everything by email.";}
+ if(has("premium specialized","clinic","dental","real estate","restaurant","coach")){lastTopic="Premium Specialized";
+  return "Premium Specialized is $1,499 for clinics, real estate, restaurants and coaches/creators: industry website/store, 30-day content engine, client & lead system and the full ForgeLab library. $749.50 to start, $749.50 after delivery, delivered in 5–7 days after your assets/access arrive. [See Premium Specialized](/premium-specialized/)";}
+ if(has("premium","done for you","done-for-you","growth system")){lastTopic="Premium Growth System";
+  if(has("price","cost","how much","pay","payment","deposit"))return "Premium is $1,499 total: $749.50 to start and $749.50 only after delivery. A written contract and invoice are provided. If agreed scope cannot be delivered, you're refunded for the undelivered part. [Apply for Premium](/premium/#apply)";
+  if(has("long","days","delivery","timeline","when"))return "Premium is delivered in 5–7 days after the deposit and after we receive your brand assets, product details and access. Final mobile + desktop checks and a walkthrough are included.";
+  if(has("guarantee","sales","results","refund"))return "No honest builder can guarantee your sales. What's guaranteed is the delivered system described on the Premium page — built, checked on mobile and desktop, handed over with a walkthrough. If agreed scope cannot be delivered, you're refunded for the undelivered part.";
+  if(has("start","apply","begin","order","buy")){awaitingEmail=true;return "To start: apply on the Premium page, review the demos, and pay $749.50 to reserve your build — the remaining $749.50 is due only after delivery. [Apply here](/premium/#apply)\n\nWant us to email you the details first? Drop your email here.";}
+  return "The Premium Growth System ($1,499, value $4,039.97 separately) includes:\n1) Done-for-you website/store\n2) 30-day AI content system\n3) Client & lead system with dashboard\n4) Full ForgeLab library (courses, templates, toolkits)\n5) Sales copy polish\n6) Launch support + walkthrough\n\n$749.50 to start, $749.50 after delivery, 5–7 days. [See Premium](/premium/)";}
+ if(has("geo","chatgpt recommend","ai recommend","llms","schema","generative engine")){lastTopic="GEO Audit & Fix";
+  return "GEO Audit is $297 (delivered in 3 business days): buyer-prompt tests across AI answers, mention/citation scores, competitor comparison and a prioritized fix list.\nFix Pack is $497 (audit fee credited) — schema, llms.txt, answer-ready pages, FAQ and citation signals.\nMonitoring is $99/mo, cancel anytime. No one can guarantee AI answers; we install the proven signals and measure monthly. [GEO Audit & Fix](/geo-audit/)";}
+ if(has("receptionist","whatsapp","instagram dm","booking","answer customers","24/7")){lastTopic="AI Receptionist";
+  return "AI Receptionist: $499 setup + $79/mo, cancel anytime. It answers in seconds on WhatsApp, Instagram DMs and your website — prices, hours, bookings and payment links — trained on your business, with instant human handover for anything sensitive. Live in 3–5 days after your details arrive. Monthly care covers hosting, monitoring, updates and a monthly report. [AI Receptionist](/ai-receptionist/)";}
+ if(has("affiliate","commission","partner","resell","earn")){lastTopic="Partner / affiliate";
+  return "Partners earn $750 per Premium sale, plus a $1,000 bonus for 15 Premium sales in one calendar month. Commission is paid after the client receives delivery, pays in full, and the refund window passes. Want the partner details by email? Share your email here.";}
+ if(has("free checklist","checklist","free sample","free"))return "You can get the free checklist here: [Free Checklist](/free-checklist/) — and browse real screenshots and intro videos for every product on the [Products page](/products/).";
+ if(has("bundle"))return "Bundles:\n"+CATALOG.filter(function(p){return p[2]==="Bundle"}).map(function(p){return "• "+p[0]+" — "+p[1]}).join("\n")+"\n[See all products](/products/)";
+ if(has("course"))return "Courses ($24.99 each):\n• ChatGPT & AI Agents Automation\n• AI Digital Marketing & Content Systems\n• Build & Sell Digital Products with AI Tools\nBundle of courses: $49.99. [See products](/products/)";
+ if(has("template","shopify","woocommerce","wordpress","landing")){var c=catalogSearch(raw);if(c)return c+"\n\nFull catalog: [Products](/products/)";}
+ if(has("product","catalog","price list","prices","what do you sell","show")){lastTopic="Products";
+  return "Start here:\n• Premium Growth System — $1,499 (done for you)\n• GEO Audit — $297 · Fix $497 · Monitoring $99/mo\n• AI Receptionist — $499 + $79/mo\n• Bundles from $29.99 · Courses $24.99 · Templates from $59 · Toolkits from $14 · Web apps from $20\n\n84 products with screenshots and intro videos: [Products & prices](/products/)\nAsk me about any product by name.";}
+ if(has("refund","guarantee"))return "For Premium/GEO/Receptionist builds: if agreed scope cannot be delivered, you're refunded for the undelivered part. Digital products follow their marketplace guarantee terms. We don't guarantee sales or AI recommendations — no honest builder can.";
+ if(has("hello","hi ","hey"))return "Hi! Ask me about Premium ($1,499 done-for-you system), GEO Audit ($297), AI Receptionist ($499 + $79/mo), or any of our 84 products and prices.";
+ var found=catalogSearch(raw);if(found)return found+"\n\nWant details by email? Share your email and we'll send them.";
+ awaitingEmail=true;
+ return "I don't want to guess on that. Leave your email and the team will reply from "+SUPPORT+" — or ask me about Premium, GEO, AI Receptionist, or a product by name.";}
+function sendLead(email){add("Sending…","bot");
+ var body=new FormData();body.append("email",email);body.append("topic",lastTopic);
+ body.append("message","Ask ForgeLab lead — topic: "+lastTopic+" — page: "+location.href);
+ body.append("_subject","Ask ForgeLab lead: "+lastTopic);body.append("_captcha","false");
+ fetch("https://formsubmit.co/ajax/"+SUPPORT,{method:"POST",body:body,headers:{"Accept":"application/json"}})
+ .then(function(r){if(!r.ok)throw 0;return r.json();})
+ .then(function(){add("Done — we'll email you at "+email+" from "+SUPPORT+". Anything else? Ask about Premium, GEO or products.");chips(MAIN);})
+ .catch(function(){add("I couldn't send that automatically. Tap to email us directly: [Email "+SUPPORT+"](mailto:"+SUPPORT+"?subject="+encodeURIComponent("Ask ForgeLab: "+lastTopic)+"&body="+encodeURIComponent("Hi ForgeLab, my email is "+email+". I'm interested in: "+lastTopic))});}
+function handle(text){text=(text||"").trim();if(!text)return;add(text,"user");input.value="";
+ setTimeout(function(){
+  if(awaitingEmail){var m=text.match(/[^\s@]+@[^\s@]+\.[^\s@]+/);
+   if(m){awaitingEmail=false;sendLead(m[0]);return;}
+   if(!/^(no|later|skip)/i.test(text)){add("That doesn't look like an email — mind checking it? Or tap a topic below.");chips(MAIN);return;}
+   awaitingEmail=false;}
+  add(answer(text),"bot");chips(MAIN);
+ },250);}
+btn.onclick=function(){var open=panel.style.display==="flex";panel.style.display=open?"none":"flex";
+ if(!open&&!greeted){greeted=true;add("Hi, I'm Ask ForgeLab. Premium is our done-for-you system ($1,499, $749.50 to start, 5–7 days). Ask me anything — prices, products, GEO, AI Receptionist — or tap below.");chips(MAIN);}
+ if(!open)input.focus();};
+panel.querySelector("#af-close").onclick=function(){panel.style.display="none";};
+panel.querySelector("#af-form").onsubmit=function(e){e.preventDefault();handle(input.value);};
+})();
