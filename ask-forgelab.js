@@ -45,8 +45,7 @@ var CATALOG=[
 ["Luxury Shopify Store Design (service)","$80","Service","/products/"],["Shopify Theme Customization (service)","$80","Service","/products/"],
 ["WooCommerce / WordPress Store (service)","$80","Service","/products/"],["Landing Page / Website Redesign (service)","$50","Service","/products/"]
 ];
-var st=document.createElement("link");st.rel="stylesheet";st.href="/ask-forgelab.css";document.head.appendChild(st);
-var st2=null;
+/* Styles live in /ask-forgelab.css, linked in each page head (CSP-safe; no style injection). */
 var btn=document.createElement("button");btn.id="af-btn";btn.textContent="● Ask ForgeLab";btn.setAttribute("aria-label","Ask ForgeLab chat");
 var panel=document.createElement("div");panel.id="af-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Ask ForgeLab");
 panel.innerHTML='<div id="af-head"><b>Ask ForgeLab</b><button id="af-close" aria-label="Close">×</button></div>'
