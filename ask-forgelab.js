@@ -49,11 +49,12 @@ var CATALOG=[
 var btn=document.createElement("button");btn.id="af-btn";btn.textContent="● Ask ForgeLab";btn.setAttribute("aria-label","Ask ForgeLab chat");
 var panel=document.createElement("div");panel.id="af-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Ask ForgeLab");
 panel.innerHTML='<div id="af-head"><b>Ask ForgeLab</b><button id="af-close" aria-label="Close">×</button></div>'
-+'<div id="af-msgs"></div><div id="af-quick"></div>'
++'<div id="af-msgs"></div><div id="af-quick"></div><div id="af-turnstile" style="margin:8px 12px"></div>'
 +'<form id="af-form"><input id="af-input" placeholder="Ask about Premium, prices, products…" autocomplete="off"><button id="af-send">Send</button></form>';
 document.body.appendChild(btn);document.body.appendChild(panel);
 var msgs=panel.querySelector("#af-msgs"),input=panel.querySelector("#af-input"),quick=panel.querySelector("#af-quick");
-var awaitingEmail=false,lastTopic="General enquiry",greeted=false;
+var awaitingEmail=false,lastTopic="General enquiry",greeted=false,afTsId=null,afTsTries=0;
+function renderTurnstile(){if(afTsId!==null)return;if(!window.turnstile||!turnstile.render){if(afTsTries++<20)setTimeout(renderTurnstile,500);return;}try{afTsId=turnstile.render("#af-turnstile",{sitekey:"0x4AAAAAAGzgbwW1pdDhG4SB",theme:"dark"});}catch(e){}}
 function add(text,who){var d=document.createElement("div");d.className="af-m "+(who==="user"?"af-user":"af-bot");
  d.innerHTML=text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\[(.+?)\]\((https?:[^)\s]+|\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
@@ -97,14 +98,15 @@ function answer(raw){var q=" "+raw.toLowerCase()+" ";
  var found=catalogSearch(raw);if(found)return found+"\n\nWant details by email? Share your email and we'll send them.";
  awaitingEmail=true;
  return "I don't want to guess on that. Leave your email and the team will reply from "+SUPPORT+" — or ask me about Premium, GEO, AI Receptionist, or a product by name.";}
-function sendLead(email){add("Sending…","bot");
+function sendLead(email){var ts=panel.querySelector('[name="cf-turnstile-response"]');if(!ts||!ts.value){awaitingEmail=true;renderTurnstile();add("Please complete the security check in this panel, then send your email again.");return;}
+add("Sending…","bot");
  var body=new FormData();body.append("email",email);body.append("topic",lastTopic);
  body.append("message","Ask ForgeLab lead — topic: "+lastTopic+" — page: "+location.href);
- body.append("_subject","Ask ForgeLab lead: "+lastTopic);body.append("_captcha","false");
+ body.append("_subject","Ask ForgeLab lead: "+lastTopic);body.append("_captcha","false");body.append("cf-turnstile-response",ts.value);
  fetch("https://forgelab-leads.mikellaly1520.workers.dev/application",{method:"POST",body:body,headers:{"Accept":"application/json"}})
  .then(function(r){if(!r.ok)throw 0;return r.json();})
  .then(function(){add("Done — we'll email you at "+email+" from "+SUPPORT+". Anything else? Ask about Premium, GEO or products.");chips(MAIN);})
- .catch(function(){add("I couldn't send that automatically. Tap to email us directly: [Email "+SUPPORT+"](mailto:"+SUPPORT+"?subject="+encodeURIComponent("Ask ForgeLab: "+lastTopic)+"&body="+encodeURIComponent("Hi ForgeLab, my email is "+email+". I'm interested in: "+lastTopic))});}
+ .catch(function(){add("I couldn't send that automatically. Tap to email us directly: [Email "+SUPPORT+"](mailto:"+SUPPORT+"?subject="+encodeURIComponent("Ask ForgeLab: "+lastTopic)+"&body="+encodeURIComponent("Hi ForgeLab, my email is "+email+". I'm interested in: "+lastTopic))}).finally(function(){if(window.turnstile&&turnstile.reset&&afTsId!==null){try{turnstile.reset(afTsId);}catch(e){}}});}
 function handle(text){text=(text||"").trim();if(!text)return;add(text,"user");input.value="";
  setTimeout(function(){
   if(awaitingEmail){var m=text.match(/[^\s@]+@[^\s@]+\.[^\s@]+/);
@@ -115,7 +117,7 @@ function handle(text){text=(text||"").trim();if(!text)return;add(text,"user");in
  },250);}
 btn.onclick=function(){var open=panel.style.display==="flex";panel.style.display=open?"none":"flex";
  if(!open&&!greeted){greeted=true;add("Hi, I'm Ask ForgeLab. Premium is our done-for-you system ($1,499, $749.50 to start, 5–7 days). Ask me anything — prices, products, GEO, AI Receptionist — or tap below.");chips(MAIN);}
- if(!open)input.focus();};
+ if(!open){renderTurnstile();input.focus();}};
 panel.querySelector("#af-close").onclick=function(){panel.style.display="none";};
 panel.querySelector("#af-form").onsubmit=function(e){e.preventDefault();handle(input.value);};
 })();
