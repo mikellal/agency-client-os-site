@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Allow: /premium-specialized/
+Allow: /products-br/
+Allow: /khayal/
 Disallow: /app/
 Disallow: /upsell/
 
