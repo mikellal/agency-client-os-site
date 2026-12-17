@@ -1,0 +1,8 @@
+keys.txt
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+credentials.json
+secrets.*
