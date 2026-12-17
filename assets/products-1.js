@@ -1,0 +1,7 @@
+const q=document.getElementById('q'),countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');let cat='All',plat='All';
+function f(){const term=q.value.trim().toLowerCase();let shown=0;document.querySelectorAll('.card').forEach(c=>{const ok=c.dataset.name.toLowerCase().includes(term)&&(cat=='All'||c.dataset.cat==cat)&&(plat=='All'||c.dataset.plat==plat);c.style.display=ok?'':'none';if(ok)shown++});document.querySelectorAll('main section').forEach(s=>{s.style.display=[...s.querySelectorAll('.card')].some(c=>c.style.display!='none')?'':'none'});countEl.textContent=shown+(shown==1?' product':' products');emptyEl.hidden=shown>0}
+q.oninput=f;
+document.querySelectorAll('.chip:not(.pchip)').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('.chip:not(.pchip)').forEach(x=>x.classList.remove('on'));ch.classList.add('on');cat=ch.dataset.cat;f()});
+document.querySelectorAll('.pchip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('.pchip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');plat=ch.dataset.plat;f()});
+document.getElementById('reset').onclick=()=>{q.value='';cat='All';plat='All';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.cat=='All'||x.dataset.plat=='All'));f()};
+f();

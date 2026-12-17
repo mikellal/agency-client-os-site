@@ -1,0 +1,4 @@
+const q=document.getElementById('q'),countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function f(){const term=norm(q.value.trim());let shown=0;document.querySelectorAll('.card').forEach(c=>{const ok=norm(c.dataset.name).includes(term);c.style.display=ok?'':'none';if(ok)shown++});document.querySelectorAll('main section').forEach(s=>{s.style.display=[...s.querySelectorAll('.card')].some(c=>c.style.display!='none')?'':'none'});countEl.textContent=shown+(shown==1?' produto':' produtos');emptyEl.hidden=shown>0}
+q.oninput=f;document.getElementById('reset').onclick=()=>{q.value='';f()};f();

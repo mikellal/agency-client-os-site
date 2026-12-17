@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-Z5WTDow05OWjKlPD+ayNbKiDNn5KHn3am6/EWgxMiqY='; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://forgelab-cart.mikellaly1520.workers.dev https://forgelab-leads.mikellaly1520.workers.dev; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interactive Demos — ForgeLab AI</title>
 <meta name="description" content="Play with live ForgeLab AI sample demos for HVAC, dental, ecommerce, real estate and restaurants. Fictional sample businesses — see the system before you apply for Premium."><style>:root{--bg:#0b0b0f;--card:#17171f;--ink:#f5f1e6;--mut:#b8b0a0;--acc:#e8b84b;--glow:#4a380e}
 *{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -72,16 +72,4 @@ html{scroll-behavior:smooth}body{overflow-x:hidden}
 <a class="card reveal" href="ecommerce/" style="text-decoration:none"><div class="price">🛍️ Ecommerce</div><h3>Verdant Timepieces</h3><p>Luxury cinematic journey: emerald dial → gold movement → on the wrist → presentation box, then strap/size configurator & exact cart total.</p></a>
 </div><p class="sub" style="margin-top:26px">Sample businesses and prices. Your build uses your brand, your prices, your booking/payment links.</p>
 <a class="btn" href="https://forgelabai.tech/premium/">Get this for my business — Premium $1,499</a></section>
-<footer class="foot">ForgeLab AI · <a href="https://forgelabai.tech/products/">Products</a></footer><script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.querySelectorAll('.ba input').forEach(r=>r.oninput=()=>r.parentElement.style.setProperty('--x',r.value+'%'));
-function chips(id,cb){const w=document.getElementById(id);if(!w)return;w.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{w.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');cb(c.dataset.v)})}
-const $=id=>document.getElementById(id),fmt=n=>'$'+Math.round(n).toLocaleString();
-const bar=document.createElement('div');bar.className='progress';document.body.prepend(bar);
-let ticking=false;function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;
-const max=document.documentElement.scrollHeight-innerHeight;
-document.documentElement.style.setProperty('--pagep',max>0?scrollY/max:0);
-document.documentElement.style.setProperty('--herop',Math.min(scrollY/innerHeight,1));})}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-</script></body></html>
+<footer class="foot">ForgeLab AI · <a href="https://forgelabai.tech/products/">Products</a></footer><script src="/assets/demos-1.js"></script></body></html>

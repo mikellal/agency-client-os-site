@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://forgelab-leads.mikellaly1520.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-0wv7GQdk4kdlu59Pmu9CJfBiKImS0PVFpQnqokS7zuE=' 'sha256-5bVMLfhTDKJCr4JU74aNk7elZF+BnPUAR5NJfTUwR+g=' 'sha256-w+dwajwR2ia45WStl5aYPeictqy/RbGWro9V3wf3kk0=' 'sha256-xlHWpcNbQnK2KuO5MVdwrOgA3zI3B4X32QWxjTLj7cs='; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://forgelab-cart.mikellaly1520.workers.dev https://forgelab-leads.mikellaly1520.workers.dev; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ForgeLab Premium Specialized — Clinics, Real Estate, Restaurants & Coaches | ForgeLab AI</title><meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="description" content="Premium Specialized is the same $1,499 core service as Premium, tailored for clinics/dental/cosmetic, real estate, restaurants/cafes and coaches/creators: website/store, 30-day AI content, client & lead system, library, launch support and sales-copy polish."><link rel="canonical" href="https://forgelabai.tech/premium-specialized/">
@@ -102,17 +102,7 @@ input[type=text]{width:100%;max-width:520px;padding:15px;border-radius:6px;borde
 <div class="final"><div class="wrap"><h2>Your industry. Your buyers. One system.</h2>
 <a class="btn" href="#apply">Apply — $1,499</a>
 <p class="small">Questions? support@forgelabai.tech</p></div></div>
-<script>
-var N=[
-{t:"Clinic Growth System",h:"A calmer smile, booked in 30 seconds.",p:"Treatment pages with prices, doctor proof, reviews and evening-slot booking — built for dental, aesthetic and medical clinics that live on filled calendars.",b:"Book a visit"},
-{t:"Real Estate Growth System",h:"Listings that turn into viewings.",p:"Property pages with galleries, area guides, mortgage calculators and instant viewing requests — plus lead follow-up so no buyer goes cold.",b:"Book a viewing"},
-{t:"Restaurant Growth System",h:"Tables booked. Orders flowing.",p:"Menu, reservations, private events and delivery links in one mouth-watering site, with content that fills quiet weeknights.",b:"Reserve a table"},
-{t:"Coach & Creator Growth System",h:"Calls booked while you create.",p:"Offer pages, application forms, content engine and client system — so your audience becomes booked calls and paid programs.",b:"Apply to work together"}];
-var panel=document.getElementById('nichePanel');
-function show(i){var n=N[i];panel.innerHTML='<div class="eyebrow">'+n.t+'</div><h2 style="margin-top:12px">'+n.h+'</h2><p class="lead">'+n.p+'</p><p><a class="btn" href="#apply">'+n.b+' — Start Your Build</a></p><p class="small">Demo structure — your build uses your brand, services and prices.</p>';
-document.querySelectorAll('.tab').forEach(function(b,j){b.classList.toggle('on',i===j)})}
-document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.n)})});show(0);
-</script>
+<script src="/assets/premium-specialized-1.js"></script>
 <section class="faq"><div class="wrap"><h2>Questions</h2><details><summary>What's the difference between Premium and Premium Specialized?</summary><p>They are the same core service at the same $1,499 price, with the same payment terms: written scope, contract and invoice before any deposit, 50% ($749.50) to start and 50% ($749.50) after delivery, delivered in 5–7 business days after the deposit plus your assets/access. Both include the same six parts: website/store ($699), 30-day AI content system ($249), client & lead system ($199), ForgeLab library ($149), launch support ($104), and sales-copy polish ($99). Premium is the flexible general version for ecommerce, local services, agencies, creators and other businesses. Premium Specialized tailors the messaging, demo, booking/order path and content to clinics/dental/cosmetic, real estate, restaurants/cafes, or coaches/creators. Specialized is not a bigger package, does not cost more, and has no hidden extra features — the difference is industry tailoring and positioning.</p></details><details><summary>How does payment work?</summary><p>Apply first. We confirm fit and send the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit. Only after you accept the contract do you pay 50% ($749.50) to start; the remaining 50% ($749.50) is due after you review the delivered work and before final handover.</p></details><details><summary>How long does it take?</summary><p>5–7 business days after both the deposit is received and brand assets, services and access are supplied.</p></details><details><summary>Do you guarantee sales?</summary><p>No honest builder can. What is guaranteed is the delivered system described on this page, checked before handover.</p></details></div></section>
 
 <section id="apply" style="scroll-margin-top:90px"><div class="wrap" style="text-align:center">
@@ -139,29 +129,7 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
 <p class="apply-note">Prefer email? Write to <a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a>. We reply with the fit decision and demo review, then send the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit or payment.</p>
 </form>
 </div></section>
-<script>
-(function(){
-var f=document.getElementById('apply-form');if(!f)return;
-var done=document.getElementById('apply-done');
-f.addEventListener('submit',function(e){e.preventDefault();
-if(!f.checkValidity()){f.reportValidity();return;}
-var buttons=f.querySelectorAll('button[type="submit"]');
-buttons.forEach(function(b){b.disabled=true;b.dataset.label=b.textContent;b.textContent='Sending application…';});
-done.style.display='block';done.textContent='Sending your application securely from this page…';
-var data=new FormData(f);
-data.append('_subject','Premium Specialized — $1,499 application');
-data.append('_template','table');
-data.append('_captcha','false');
-data.append('offer','Premium Specialized — $1,499 application');
-data.append('source_page',location.href);
-fetch('https://forgelab-leads.mikellaly1520.workers.dev/application',{method:'POST',body:data,headers:{'Accept':'application/json'}})
-.then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!(j.ok===true))throw new Error('send failed');return j;});})
-.then(function(){f.reset();done.innerHTML='<strong>Application received.</strong> Thank you — ForgeLab AI will reply by email with fit, the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit.';done.scrollIntoView({behavior:'smooth',block:'center'});})
-.catch(function(){done.innerHTML='<strong>Your application was not sent.</strong> Please try again, or email <a href="mailto:support@forgelabai.tech"><b>support@forgelabai.tech</b></a> directly.';})
-.finally(function(){buttons.forEach(function(b){b.disabled=false;b.textContent=b.dataset.label;});});
-});
-})();
-</script>
+<script src="/assets/premium-specialized-2.js"></script>
 </main><footer><div class="wrap"><span>ForgeLab AI — AI tools, templates &amp; systems to grow your business.</span>
 <a href="/products/">Products</a><a href="/premium/">Premium</a><a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a><a href="/privacy/">Privacy Policy</a></div></footer>
 <script src="/ask-forgelab.js" defer></script><style id="fl-mobile-fix">

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://forgelab-leads.mikellaly1520.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-5bVMLfhTDKJCr4JU74aNk7elZF+BnPUAR5NJfTUwR+g=' 'sha256-5vwxIt/4BUt7Ha5Yy3jRWoGwqtRkZzKHyBu9gr/zH0I=' 'sha256-Kfb0kY80ezMwGWqo8kMXkLNhYtgp9V1ZMo42oj6fvGI=' 'sha256-PNlLWAI33vYgH/7IH8LJIN189AkIaAhskXcc+VaENyA=' 'sha256-w+dwajwR2ia45WStl5aYPeictqy/RbGWro9V3wf3kk0='; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://forgelab-cart.mikellaly1520.workers.dev https://forgelab-leads.mikellaly1520.workers.dev; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ForgeLab AI Receptionist — WhatsApp, Instagram & Website Bookings 24/7 | ForgeLab AI</title><meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="description" content="AI Receptionist setup $499 + $79/mo: answers customers in seconds on WhatsApp, Instagram and your website, books appointments and sends payment links."><link rel="canonical" href="https://forgelabai.tech/ai-receptionist/">
@@ -130,37 +130,7 @@ input[type=text]{width:100%;max-width:520px;padding:15px;border-radius:6px;borde
 @media(max-width:820px){.wa-head{display:block}.wa-play{display:block;width:100%;margin:18px 0 0}.wa-progress{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.wa-progress span{font-size:9.5px;padding:7px 2px}.wa-stage{grid-template-columns:1fr}.wa-arrow{transform:rotate(90deg);min-height:38px}.wa-chat{min-height:390px}.wa-team-body{padding:16px}.wa-handoff dl div{grid-template-columns:92px 1fr}.wa-audit{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.wa-bubble,.wa-system,.wa-handoff{animation:none;opacity:1;transform:none}}
 </style>
-<script>
-(function(){
-var play=document.getElementById('waPlay'),chat=document.getElementById('waChat'),empty=document.getElementById('waEmpty');
-var handoff=document.getElementById('waHandoff'),teamEmpty=document.getElementById('waTeamEmpty'),state=document.getElementById('waTeamState');
-var labels=[].slice.call(document.querySelectorAll('[data-step-label]')),audit=[].slice.call(document.querySelectorAll('#waAudit span'));
-var timers=[],playing=false,played=false;
-var steps=[
- {at:250,step:0,audit:0,html:'<div class="wa-bubble in">Hi, do you have teeth whitening tomorrow? How much is it?<small>11:47 PM · sample customer</small></div>'},
- {at:1250,step:1,typing:true},
- {at:2050,step:1,html:'<div class="wa-bubble out">Hi Sara — whitening is $149 and takes about 60 minutes. Tomorrow we have 11:00 AM or 4:00 PM. Which works for you?<small>11:47 PM ✓✓</small></div>'},
- {at:3550,step:2,audit:1,html:'<div class="wa-bubble in">11 AM please. I’m Sara M. No sensitivity.<small>11:48 PM</small></div>'},
- {at:4550,step:2,typing:true},
- {at:5350,step:3,html:'<div class="wa-bubble out">Booked ✓ Tomorrow at 11:00 AM for teeth whitening. We’ll send a reminder here before your visit.<small>11:48 PM ✓✓</small></div>'},
- {at:6450,step:3,audit:2,html:'<div class="wa-system">✓ Sample booking created · #DEMO-1047</div>'},
- {at:7350,step:4,audit:3,handoff:true}
-];
-function clearTimers(){timers.forEach(clearTimeout);timers=[]}
-function reset(){clearTimers();chat.innerHTML='';chat.appendChild(empty);empty.style.display='block';handoff.hidden=true;teamEmpty.style.display='block';state.textContent='Waiting';state.classList.remove('done');labels.forEach(function(x){x.classList.remove('on')});audit.forEach(function(x,i){x.classList.remove('done');x.textContent='○ '+x.textContent.replace(/^[○✓]\s*/,'')});}
-function mark(step,a){labels.forEach(function(x,i){x.classList.toggle('on',i<=step)});if(a!==undefined){audit[a].classList.add('done');audit[a].textContent='✓ '+audit[a].textContent.replace(/^[○✓]\s*/,'');}}
-function run(){if(playing)return;playing=true;played=true;reset();empty.style.display='none';play.textContent='Playing sample flow…';play.disabled=true;
- steps.forEach(function(s){timers.push(setTimeout(function(){mark(s.step,s.audit);
-  if(s.typing){var t=document.createElement('div');t.className='wa-typing';t.id='waTyping';t.textContent='•••';chat.appendChild(t);}
-  else{var t=document.getElementById('waTyping');if(t)t.remove();if(s.html)chat.insertAdjacentHTML('beforeend',s.html);}
-  if(s.handoff){teamEmpty.style.display='none';handoff.hidden=false;state.textContent='✓ Team notified';state.classList.add('done');playing=false;play.disabled=false;play.textContent='↻ Replay sample flow';}
-  chat.scrollTop=chat.scrollHeight;
- },s.at));});}
-play.addEventListener('click',run);
-if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
- var io=new IntersectionObserver(function(e){if(e[0].isIntersecting&&!played){io.disconnect();setTimeout(run,450);}},{threshold:.35});io.observe(document.getElementById('demo'));}
-})();
-</script>
+<script src="/assets/ai-receptionist-1.js"></script>
 
 <section><div class="wrap"><h2>What you get</h2><div class="grid">
 <a class="card" href="#apply" aria-label="Apply and review scope, contract and invoice before payment"><h3>Trained on your business</h3><p>Your services, prices, hours, location and policies — answers sound like your best staff member, in your customer's language.</p><div class="val">Setup $499</div><span class="cta">Apply — Get Scope &amp; Invoice First →</span></a>
@@ -203,29 +173,7 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
 <p class="apply-note">Prefer email? Write to <a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a>. We reply with the fit decision and demo review, then send the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit or payment.</p>
 </form>
 </div></section>
-<script>
-(function(){
-var f=document.getElementById('apply-form');if(!f)return;
-var done=document.getElementById('apply-done');
-f.addEventListener('submit',function(e){e.preventDefault();
-if(!f.checkValidity()){f.reportValidity();return;}
-var buttons=f.querySelectorAll('button[type="submit"]');
-buttons.forEach(function(b){b.disabled=true;b.dataset.label=b.textContent;b.textContent='Sending application…';});
-done.style.display='block';done.textContent='Sending your application securely from this page…';
-var data=new FormData(f);
-data.append('_subject','AI Receptionist — $499 setup + $79/month application');
-data.append('_template','table');
-data.append('_captcha','false');
-data.append('offer','AI Receptionist — $499 setup + $79/month application');
-data.append('source_page',location.href);
-fetch('https://forgelab-leads.mikellaly1520.workers.dev/application',{method:'POST',body:data,headers:{'Accept':'application/json'}})
-.then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!(j.ok===true))throw new Error('send failed');return j;});})
-.then(function(){f.reset();done.innerHTML='<strong>Application received.</strong> Thank you — ForgeLab AI will reply by email with fit, the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit.';done.scrollIntoView({behavior:'smooth',block:'center'});})
-.catch(function(){done.innerHTML='<strong>Your application was not sent.</strong> Please try again, or email <a href="mailto:support@forgelabai.tech"><b>support@forgelabai.tech</b></a> directly.';})
-.finally(function(){buttons.forEach(function(b){b.disabled=false;b.textContent=b.dataset.label;});});
-});
-})();
-</script>
+<script src="/assets/ai-receptionist-2.js"></script>
 </main><footer><div class="wrap"><span>ForgeLab AI — AI tools, templates &amp; systems to grow your business.</span>
 <a href="/products/">Products</a><a href="/premium/">Premium</a><a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a><a href="/privacy/">Privacy Policy</a></div></footer>
 <div class="premium-sticky"><b>Premium Growth System<span>Receptionist + website + content + client system · $1,499</span></b><a href="https://forgelabai.tech/premium/#apply">Apply</a></div><script src="/ask-forgelab.js" defer></script><style>.fl-watch{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}.fl-watch a{flex:1 1 150px;max-width:230px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:999px;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer}.fl-demo{background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#171106!important;border:1px solid #e8c87a}@media(max-width:520px){.fl-watch a{flex-basis:calc(50% - 5px);padding:12px 8px;font-size:12px}}</style><style id="fl-mobile-fix">

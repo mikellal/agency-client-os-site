@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://forgelab-leads.mikellaly1520.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-5bVMLfhTDKJCr4JU74aNk7elZF+BnPUAR5NJfTUwR+g=' 'sha256-5vwxIt/4BUt7Ha5Yy3jRWoGwqtRkZzKHyBu9gr/zH0I=' 'sha256-PNlLWAI33vYgH/7IH8LJIN189AkIaAhskXcc+VaENyA=' 'sha256-w+dwajwR2ia45WStl5aYPeictqy/RbGWro9V3wf3kk0='; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://forgelab-cart.mikellaly1520.workers.dev https://forgelab-leads.mikellaly1520.workers.dev; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ForgeLab GEO Audit & Fix Pack — Get Recommended By AI | ForgeLab AI</title><meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="description" content="GEO audit $297 and fix pack $497: find out if ChatGPT and Google AI recommend your business, then fix schema, llms.txt, content and citations."><link rel="canonical" href="https://forgelabai.tech/geo-audit/">
@@ -77,15 +77,7 @@ input[type=text]{width:100%;max-width:520px;padding:15px;border-radius:6px;borde
 <section><div class="wrap"><h2>Want the whole selling system?</h2><p class="lead">GEO gets you recommended. Premium builds the website/store, content engine and client system that turn those recommendations into revenue — $1,499 — $749.50 only after you accept the contract, with delivery in 5–7 business days after the deposit and assets/access are received.</p><p><a class="btn" href="https://forgelabai.tech/premium/#apply">Apply for Premium — $1,499</a> <a class="btn ghost" href="https://forgelabai.tech/premium/">See Premium demos</a></p></div></section><div class="final"><div class="wrap"><h2>Be the answer, not the footnote.</h2>
 <a class="btn" href="#apply">Start With The Audit — $297</a>
 <p class="small">Questions? support@forgelabai.tech</p></div></div>
-<script>
-document.getElementById('runGeo').addEventListener('click',function(){
-var name=document.getElementById('biz').value.trim()||'Your Business';
-var rows=[['Mentioned in AI answers','— / 10 buyer prompts',0],['Cited as a source','— / 10 prompts',0],['Schema & llms.txt','Checked in audit',0],['Competitor comparison','Included',0]];
-var html='<div class="eyebrow">Sample structure</div><h2 style="margin-top:12px">GEO Report — '+name.replace(/</g,'&lt;')+'</h2>';
-rows.forEach(function(r){html+='<p><strong>'+r[0]+':</strong> '+r[1]+'</p>'});
-html+='<p class="small">This preview shows structure only — no fake scores. Your $297 audit contains your real results.</p>';
-document.getElementById('geoPanel').innerHTML=html;});
-</script>
+<script src="/assets/geo-audit-1.js"></script>
 <section class="faq"><div class="wrap"><h2>Questions</h2><details><summary>What is GEO?</summary><p>Generative Engine Optimization: making your business the one AI answer engines mention, cite and recommend when buyers ask.</p></details><details><summary>What does the audit include?</summary><p>Buyer-prompt tests across AI answers, mention and citation scores, competitor comparison and a prioritized fix list.</p></details><details><summary>Can you guarantee AI will recommend us?</summary><p>No one can guarantee AI answers. We install the proven signals and measure the change monthly.</p></details><details><summary>How does payment work?</summary><p>The written scope, delivery timeline, cancellation/refund terms, contract and invoice are sent for your review before any deposit/payment. Audit $297, Fix Pack $497 with the audit fee credited, monitoring $99/mo cancel anytime.</p></details></div></section>
 
 <section id="apply" style="scroll-margin-top:90px"><div class="wrap" style="text-align:center">
@@ -112,29 +104,7 @@ document.getElementById('geoPanel').innerHTML=html;});
 <p class="apply-note">Prefer email? Write to <a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a>. We reply with the fit decision and demo review, then send the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit or payment.</p>
 </form>
 </div></section>
-<script>
-(function(){
-var f=document.getElementById('apply-form');if(!f)return;
-var done=document.getElementById('apply-done');
-f.addEventListener('submit',function(e){e.preventDefault();
-if(!f.checkValidity()){f.reportValidity();return;}
-var buttons=f.querySelectorAll('button[type="submit"]');
-buttons.forEach(function(b){b.disabled=true;b.dataset.label=b.textContent;b.textContent='Sending application…';});
-done.style.display='block';done.textContent='Sending your application securely from this page…';
-var data=new FormData(f);
-data.append('_subject','GEO Audit & Fix Pack — application');
-data.append('_template','table');
-data.append('_captcha','false');
-data.append('offer','GEO Audit & Fix Pack — application');
-data.append('source_page',location.href);
-fetch('https://forgelab-leads.mikellaly1520.workers.dev/application',{method:'POST',body:data,headers:{'Accept':'application/json'}})
-.then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!(j.ok===true))throw new Error('send failed');return j;});})
-.then(function(){f.reset();done.innerHTML='<strong>Application received.</strong> Thank you — ForgeLab AI will reply by email with fit, the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit.';done.scrollIntoView({behavior:'smooth',block:'center'});})
-.catch(function(){done.innerHTML='<strong>Your application was not sent.</strong> Please try again, or email <a href="mailto:support@forgelabai.tech"><b>support@forgelabai.tech</b></a> directly.';})
-.finally(function(){buttons.forEach(function(b){b.disabled=false;b.textContent=b.dataset.label;});});
-});
-})();
-</script>
+<script src="/assets/geo-audit-2.js"></script>
 </main><footer><div class="wrap"><span>ForgeLab AI — AI tools, templates &amp; systems to grow your business.</span>
 <a href="/products/">Products</a><a href="/premium/">Premium</a><a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a><a href="/privacy/">Privacy Policy</a></div></footer>
 <div class="premium-sticky"><b>Premium Growth System<span>GEO + website + content + client system · $1,499</span></b><a href="https://forgelabai.tech/premium/#apply">Apply</a></div><script src="/ask-forgelab.js" defer></script><style>.fl-watch{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}.fl-watch a{flex:1 1 150px;max-width:230px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:999px;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer}.fl-demo{background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#171106!important;border:1px solid #e8c87a}@media(max-width:520px){.fl-watch a{flex-basis:calc(50% - 5px);padding:12px 8px;font-size:12px}}</style><style id="fl-mobile-fix">

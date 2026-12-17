@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://forgelab-leads.mikellaly1520.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' mailto:"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-5bVMLfhTDKJCr4JU74aNk7elZF+BnPUAR5NJfTUwR+g=' 'sha256-5vwxIt/4BUt7Ha5Yy3jRWoGwqtRkZzKHyBu9gr/zH0I=' 'sha256-JdfSLUjI5cPInWYIqnK21EqY+bLAZ3C+KFu/erXWkm4=' 'sha256-Z+tDGBb06dNFwsY8lc6inSI1ZA+zmRMkPQSuMO8VQSc=' 'sha256-w+dwajwR2ia45WStl5aYPeictqy/RbGWro9V3wf3kk0=' 'sha256-xlHWpcNbQnK2KuO5MVdwrOgA3zI3B4X32QWxjTLj7cs='; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://forgelab-cart.mikellaly1520.workers.dev https://forgelab-leads.mikellaly1520.workers.dev; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ForgeLab Premium Growth System — Done-For-You Website, Store & AI Sales System | ForgeLab AI</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="description" content="Premium is the flexible general version of ForgeLab AI's $1,499 done-for-you system: website/store, 30-day AI content, client & lead system, library, launch support and sales-copy polish. Same core service and price as Premium Specialized.">
@@ -267,29 +267,7 @@ pre{max-width:100%;overflow-x:auto}
 <p class="apply-note">Prefer email? Write to <a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a>. We reply with fit, demo review, written scope, contract and invoice — all before any deposit.</p>
 </form>
 </div></section>
-<script>
-(function(){
-var f=document.getElementById('apply-form');if(!f)return;
-var done=document.getElementById('apply-done');
-f.addEventListener('submit',function(e){e.preventDefault();
-if(!f.checkValidity()){f.reportValidity();return;}
-var buttons=f.querySelectorAll('button[type="submit"]');
-buttons.forEach(function(b){b.disabled=true;b.dataset.label=b.textContent;b.textContent='Sending application…';});
-done.style.display='block';done.textContent='Sending your application securely from this page…';
-var data=new FormData(f);
-data.append('_subject','ForgeLab Premium Growth System — $1,499 application');
-data.append('_template','table');
-data.append('_captcha','false');
-data.append('offer','ForgeLab Premium Growth System — $1,499 application');
-data.append('source_page',location.href);
-fetch('https://forgelab-leads.mikellaly1520.workers.dev/application',{method:'POST',body:data,headers:{'Accept':'application/json'}})
-.then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!(j.ok===true))throw new Error('send failed');return j;});})
-.then(function(){f.reset();done.innerHTML='<strong>Application received.</strong> Thank you — ForgeLab AI will reply by email with fit, the written scope, delivery timeline, cancellation/refund terms, contract and invoice for your review before any deposit.';done.scrollIntoView({behavior:'smooth',block:'center'});})
-.catch(function(){done.innerHTML='<strong>Your application was not sent.</strong> Please try again, or email <a href="mailto:support@forgelabai.tech"><b>support@forgelabai.tech</b></a> directly.';})
-.finally(function(){buttons.forEach(function(b){b.disabled=false;b.textContent=b.dataset.label;});});
-});
-})();
-</script>
+<script src="/assets/premium-1.js"></script>
 </main>
 <section id="how-it-works" style="background:#0d0c0a;color:#f5f0e6;padding:64px 20px;font-family:system-ui,sans-serif">
 <div style="max-width:980px;margin:0 auto">

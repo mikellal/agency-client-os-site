@@ -45,21 +45,8 @@ var CATALOG=[
 ["Luxury Shopify Store Design (service)","$80","Service","/products/"],["Shopify Theme Customization (service)","$80","Service","/products/"],
 ["WooCommerce / WordPress Store (service)","$80","Service","/products/"],["Landing Page / Website Redesign (service)","$50","Service","/products/"]
 ];
-var css="#af-btn{position:fixed;right:16px;bottom:88px;z-index:99999;background:#111;color:#e8c87a;border:1px solid #e8c87a;border-radius:999px;padding:12px 18px;font:600 15px system-ui;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.45)}"
-+"#af-panel{position:fixed;right:16px;bottom:148px;z-index:99999;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 170px));background:#101010;color:#f5f0e6;border:1px solid #e8c87a;border-radius:18px;display:none;flex-direction:column;overflow:hidden;font:15px/1.45 system-ui;box-shadow:0 18px 50px rgba(0,0,0,.55)}"
-+"#af-head{padding:14px 16px;background:#171410;border-bottom:1px solid #3a3222;display:flex;justify-content:space-between;align-items:center}"
-+"#af-head b{color:#e8c87a}#af-close{background:none;border:0;color:#f5f0e6;font-size:20px;cursor:pointer}"
-+"#af-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}"
-+".af-m{max-width:88%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;word-break:break-word}"
-+".af-bot{background:#1d1a14;align-self:flex-start}.af-user{background:#e8c87a;color:#111;align-self:flex-end}"
-+".af-m a{color:#e8c87a}.af-user a{color:#111}"
-+"#af-quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 10px}"
-+"#af-quick button{background:#1d1a14;color:#e8c87a;border:1px solid #55482a;border-radius:999px;padding:7px 11px;cursor:pointer;font:13px system-ui}"
-+"#af-form{display:flex;gap:8px;padding:12px;border-top:1px solid #3a3222}"
-+"#af-input{flex:1;min-width:0;background:#1d1a14;color:#fff;border:1px solid #55482a;border-radius:12px;padding:11px;font:15px system-ui}"
-+"#af-send{background:#e8c87a;color:#111;border:0;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer}"
-+"@media(max-width:760px){#af-btn{left:8px;right:auto;bottom:calc(74px + env(safe-area-inset-bottom));padding:9px 12px;font-size:13px;min-height:40px;max-width:calc(50vw - 12px)}#af-panel{right:8px;left:8px;width:auto;bottom:calc(122px + env(safe-area-inset-bottom));height:min(520px,calc(100dvh - 140px))}}";
-var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+var st=document.createElement("link");st.rel="stylesheet";st.href="/ask-forgelab.css";document.head.appendChild(st);
+var st2=null;
 var btn=document.createElement("button");btn.id="af-btn";btn.textContent="● Ask ForgeLab";btn.setAttribute("aria-label","Ask ForgeLab chat");
 var panel=document.createElement("div");panel.id="af-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Ask ForgeLab");
 panel.innerHTML='<div id="af-head"><b>Ask ForgeLab</b><button id="af-close" aria-label="Close">×</button></div>'
