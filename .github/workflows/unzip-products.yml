@@ -25,6 +25,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Block sensitive files in zip
+        run: |
+          set -euo pipefail
+          bad=0
+          for zip in products-upload.zip zip.zip zip1.zip zip2.zip zip3.zip zip4.zip zip5.zip zip6.zip zip7.zip zip8.zip zip9.zip zip10.zip zip-ready.zip; do
+            [ -f "$zip" ] || continue
+            echo "Checking $zip contents:"
+            unzip -Z1 "$zip"
+            while IFS= read -r entry; do
+              base="$(basename "$entry")"
+              lower="$(printf '%s' "$base" | tr '[:upper:]' '[:lower:]')"
+              case "$lower" in
+                keys.txt|.env|.env.*|.dev.vars|*.pem|*.key|credentials.json|secrets.*)
+                  echo "::error::Sensitive file blocked in $zip: $entry"
+                  bad=1
+                  ;;
+              esac
+            done < <(unzip -Z1 "$zip")
+          done
+          if [ "$bad" -ne 0 ]; then
+            echo "Refusing to unzip: sensitive file(s) found."
+            exit 1
+          fi
       - name: Unzip into repo root and remove zip
         run: |
           set -e
