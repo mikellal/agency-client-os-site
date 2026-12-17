@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /app/
+Disallow: /upsell/
 
 # AI search and answer engines are welcome to crawl and cite this site.
 User-agent: GPTBot
