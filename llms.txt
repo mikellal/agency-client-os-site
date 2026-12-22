@@ -1,14 +1,22 @@
 # ForgeLab AI
-> AI tools, templates and done-for-you growth systems for businesses, agencies and creators.
+> ForgeLab Marketplace: digital products from creators worldwide — templates, UI kits, courses, e-books, software and more. The homepage is the marketplace; founding sellers are onboarding and proposed 85% seller share before applicable fees of every sale. Done-for-you services live at /services/.
+
+## Marketplace
+- [ForgeLab Marketplace (home)](https://forgelabai.tech/): Search and browse digital products. 81 ForgeLab products live today.
+- [Marketplace categories](https://forgelabai.tech/marketplace/): Category and seller-onboarding hub across 24 categories.
+- [Sell on ForgeLab](https://forgelabai.tech/sell/): Become a seller — free to join, no listing fee, non-exclusive, 85% seller / 15% marketplace split via Pocketsflow Revenue Splits (payment processing/provider fees apply).
+- [All products](https://forgelabai.tech/products/): The live ForgeLab catalog — 81 unique products.
+- [Seller agreement](https://forgelabai.tech/marketplace/seller-agreement/)
+- [Refund policy](https://forgelabai.tech/marketplace/refund-policy/)
 
 ## Services
+- [Services](https://forgelabai.tech/services/): Done-for-you services overview, live demos and free sample.
 - [Premium Growth System](https://forgelabai.tech/premium/): Done-for-you website/store, AI content system and client system. $1,499, delivered in 5-7 days.
 - [Premium Specialized](https://forgelabai.tech/premium-specialized/): The Premium system specialized for clinics, real estate, restaurants and coaches. $1,499.
 - [GEO Audit & Fix Pack](https://forgelabai.tech/geo-audit/): Get recommended by AI answers. Audit $297, Fix Pack $497, monitoring $99/mo.
 - [AI Receptionist](https://forgelabai.tech/ai-receptionist/): WhatsApp, Instagram and website AI receptionist with bookings. Setup $499 + $79/mo.
 
-## Products
-- [All products](https://forgelabai.tech/products/)
+## Resources
 - [Guides](https://forgelabai.tech/guides/)
 - [Free checklist](https://forgelabai.tech/free-checklist/)
 

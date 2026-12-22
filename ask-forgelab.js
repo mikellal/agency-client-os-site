@@ -60,7 +60,7 @@ function add(text,who){var d=document.createElement("div");d.className="af-m "+(
  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
 function chips(list){quick.innerHTML="";list.forEach(function(q){var b=document.createElement("button");b.textContent=q;
  b.onclick=function(){handle(q)};quick.appendChild(b);});}
-var MAIN=["Premium $1,499 — what's included?","Show products & prices","GEO Audit $297","AI Receptionist $499","Talk to the team"];
+var MAIN=["Show products & prices","Sell on ForgeLab — keep 85%?","Premium $1,499 — what's included?","GEO Audit $297","AI Receptionist $499","Talk to the team"];
 function catalogSearch(q){var words=q.toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>2});
  var hits=CATALOG.map(function(p){var s=0,name=p[0].toLowerCase();
   words.forEach(function(w){if(name.indexOf(w)>-1)s+=2;else if(p[2].toLowerCase().indexOf(w)>-1)s+=1;});return[p,s];})
@@ -85,6 +85,10 @@ function answer(raw){var q=" "+raw.toLowerCase()+" ";
   return "GEO Audit is $297 (delivered in 3 business days): buyer-prompt tests across AI answers, mention/citation scores, competitor comparison and a prioritized fix list.\nFix Pack is $497 (audit fee credited) — schema, llms.txt, answer-ready pages, FAQ and citation signals.\nMonitoring is $99/mo, cancel anytime. No one can guarantee AI answers; we install the proven signals and measure monthly. [GEO Audit & Fix](/geo-audit/)";}
  if(has("receptionist","whatsapp","instagram dm","booking","answer customers","24/7")){lastTopic="AI Receptionist";
   return "AI Receptionist: $499 setup + $79/mo, cancel anytime. It answers in seconds on WhatsApp, Instagram DMs and your website — prices, hours, bookings and payment links — trained on your business, with instant human handover for anything sensitive. Live in 3–5 days after your details arrive. Monthly care covers hosting, monitoring, updates and a monthly report. [AI Receptionist](/ai-receptionist/)";}
+ if(has("sell on","seller","selling","marketplace","list my","list a product")){lastTopic="Marketplace seller";
+  return "ForgeLab is now a marketplace first: the homepage is the marketplace, with 81 ForgeLab products live today and founding sellers onboarding across 24 categories. The proposed revenue share is 85% to the seller and 15% to ForgeLab, calculated before applicable fees — payment processing, taxes and payout/transfer fees may reduce the net amount. Payouts run through Pocketsflow Revenue Splits and are conditional on seller eligibility, identity verification, successful activation of the revenue-splitting arrangement, and a supported payout method; creating a Pocketsflow account alone does not guarantee payment. Listing is intended to be free and non-exclusive. [Become a seller](/sell/) · [Marketplace categories](/marketplace/)";}
+ if(has("services","done-for-you services","your services")){lastTopic="Services";
+  return "ForgeLab services live at [Services](/services/): Premium Growth System $1,499 done-for-you, GEO Audit $297 (Fix $497, monitoring $99/mo) and AI Receptionist $499 + $79/mo. The homepage is now the marketplace; services keep their own page.";}
  if(has("affiliate","commission","partner","resell","earn")){lastTopic="Partner / affiliate";
   return "Partners earn $750 per Premium sale, plus a $1,000 bonus for 15 Premium sales in one calendar month. Commission is paid after the client receives delivery, pays in full, and the refund window passes. Want the partner details by email? Share your email here.";}
  if(has("free checklist","checklist","free sample","free"))return "Free sample: a free one-page mini GEO report by email — whether AI search can find and recommend your business, your top 3 gaps, and the next step. No payment or obligation; send your website/business name via [Free Checklist](/free-checklist/) or support@forgelabai.tech.";
@@ -92,9 +96,9 @@ function answer(raw){var q=" "+raw.toLowerCase()+" ";
  if(has("course"))return "Courses ($24.99 each):\n• ChatGPT & AI Agents Automation\n• AI Digital Marketing & Content Systems\n• Build & Sell Digital Products with AI Tools\nBundle of courses: $49.99. [See products](/products/)";
  if(has("template","shopify","woocommerce","wordpress","landing")){var c=catalogSearch(raw);if(c)return c+"\n\nFull catalog: [Products](/products/)";}
  if(has("product","catalog","price list","prices","what do you sell","show")){lastTopic="Products";
-  return "Start here:\n• Premium Growth System — $1,499 (done for you)\n• GEO Audit — $297 · Fix $497 · Monitoring $99/mo\n• AI Receptionist — $499 + $79/mo\n• Bundles from $29.99 · Courses $24.99 · Templates from $59 · Toolkits from $14 · Web apps from $20\n\n84 products with screenshots and intro videos: [Products & prices](/products/)\nAsk me about any product by name.";}
+  return "The ForgeLab homepage is the marketplace — 81 products live today, founding sellers onboarding (proposed 85% seller share before applicable fees, payouts conditional on eligibility/verification and Pocketsflow activation: [Sell](/sell/)). Done-for-you services live at [Services](/services/).\nStart here:\n• Premium Growth System — $1,499 (done for you)\n• GEO Audit — $297 · Fix $497 · Monitoring $99/mo\n• AI Receptionist — $499 + $79/mo\n• Bundles from $29.99 · Courses $24.99 · Templates from $59 · Toolkits from $14 · Web apps from $20\n\n81 products with screenshots and intro videos: [Products & prices](/products/)\nAsk me about any product by name.";}
  if(has("refund","guarantee"))return "For Premium/GEO/Receptionist builds: if agreed scope cannot be delivered, you're refunded for the undelivered part. Digital products marked “✓ 7-day money-back guarantee” on the Products page are covered for 7 days from purchase; free items and services are not covered by that guarantee. We don't guarantee sales or AI recommendations — no honest builder can.";
- if(has("hello","hi ","hey"))return "Hi! Ask me about Premium ($1,499 done-for-you system), GEO Audit ($297), AI Receptionist ($499 + $79/mo), or any of our 84 products and prices.";
+ if(has("hello","hi ","hey"))return "Hi! ForgeLab is a marketplace for digital products — ask me about any of our 81 products and prices, selling on ForgeLab (proposed 85% seller share before applicable fees), or our services: Premium ($1,499), GEO Audit ($297), AI Receptionist ($499 + $79/mo).";
  var found=catalogSearch(raw);if(found)return found+"\n\nWant details by email? Share your email and we'll send them.";
  awaitingEmail=true;
  return "I don't want to guess on that. Leave your email and the team will reply from "+SUPPORT+" — or ask me about Premium, GEO, AI Receptionist, or a product by name.";}
@@ -116,7 +120,7 @@ function handle(text){text=(text||"").trim();if(!text)return;add(text,"user");in
   add(answer(text),"bot");chips(MAIN);
  },250);}
 btn.onclick=function(){var open=panel.style.display==="flex";panel.style.display=open?"none":"flex";
- if(!open&&!greeted){greeted=true;add("Hi, I'm Ask ForgeLab. Premium is our done-for-you system ($1,499, $749.50 to start, 5–7 days). Ask me anything — prices, products, GEO, AI Receptionist — or tap below.");chips(MAIN);}
+ if(!open&&!greeted){greeted=true;add("Hi, I'm Ask ForgeLab. ForgeLab is a marketplace for digital products: 81 products live today, and sellers get a proposed 85% revenue share before applicable fees, with payouts conditional on eligibility and Pocketsflow activation. Ask me about products, selling, or our done-for-you services (Premium $1,499, GEO, AI Receptionist) — or tap below.");chips(MAIN);}
  if(!open){renderTurnstile();input.focus();}};
 panel.querySelector("#af-close").onclick=function(){panel.style.display="none";};
 panel.querySelector("#af-form").onsubmit=function(e){e.preventDefault();handle(input.value);};
