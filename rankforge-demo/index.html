@@ -5,7 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RankForge — Etsy &amp; KDP Keyword Research</title>
 <meta name="description" content="Find keyword ideas, score listing SEO, track competitors and calculate real profit for Etsy shops and Amazon KDP books.">
-<link rel="stylesheet" href="assets/style.css">
+<style>
+/* Inline fallback: assets/style.css was missing from the repo (2026-12-22 demo-link fix). */
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14202b;background:#f3f6f8;line-height:1.55}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:262px;flex-shrink:0;background:#0c2233;color:#c9dbe8;padding:26px 20px;display:flex;flex-direction:column;gap:18px}
+.logo{display:flex;gap:12px;align-items:center;color:#fff}.logo b{font-size:21px;display:block;line-height:1.1}.logo span{font-size:12px;color:#8fb4c9;letter-spacing:.06em;text-transform:uppercase}
+.logo-mark{display:flex;align-items:flex-end;gap:3px;height:34px}.logo-mark i{display:block;width:8px;border-radius:3px;background:#2dd4bf}.logo-mark i:nth-child(1){height:14px}.logo-mark i:nth-child(2){height:23px;background:#38bdf8}.logo-mark i:nth-child(3){height:34px;background:#f59e0b}
+.tagline{margin:0;font-size:14px;color:#9db9cc}
+.nav{display:flex;flex-direction:column;gap:6px}.nav button{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;color:#c9dbe8;font:inherit;font-weight:600;padding:11px 12px;border-radius:10px;cursor:pointer}.nav button:hover{background:#143349}.nav button.active{background:#0f766e;color:#fff}.nav .ic{width:18px;text-align:center}
+.side-foot{margin-top:auto;font-size:13px;color:#8fb4c9;border-top:1px solid #1d3d55;padding-top:14px}.side-foot b{color:#e2f0f8}
+.main{flex:1;min-width:0;padding:28px;max-width:1240px;margin:0 auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.topbar h1{margin:0;font-size:32px;letter-spacing:-.02em}.topbar p{margin:4px 0 0;color:#5b7183;max-width:680px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-weight:700;font-size:13px;padding:7px 12px;border-radius:99px}.badge .dot{width:8px;height:8px;border-radius:50%;background:#10b981}
+.view{display:none}.view.active{display:block}
+.grid{display:grid;gap:18px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.mb{margin-bottom:18px}.mt{margin-top:18px}
+.card{background:#fff;border:1px solid #dde7ee;border-radius:16px;padding:22px;box-shadow:0 6px 20px rgba(12,34,51,.05)}
+.card h3{margin:0 0 6px;font-size:18px}.sub{color:#5b7183;margin:0 0 14px;font-size:14px}
+.stat b{font-size:30px;display:block;line-height:1.1}.stat span{color:#5b7183;font-size:13px;font-weight:600}
+.btn{background:#0f766e;color:#fff;border:0;font:inherit;font-weight:700;padding:11px 18px;border-radius:10px;cursor:pointer}.btn:hover{background:#115e59}.btn.teal{background:#0d9488}.btn.ghost{background:#fff;color:#0f766e;border:1px solid #99d5cc}.btn.small{padding:8px 13px;font-size:14px}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>div{flex:1;min-width:160px}
+.flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.flex.between{justify-content:space-between}
+label{display:block;font-size:13px;font-weight:700;color:#3d5568;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #cbd9e2;border-radius:10px;background:#fff;color:inherit}textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #5eead4;border-color:#0d9488}
+.seg{display:inline-flex;background:#e6eef3;border-radius:10px;padding:4px;gap:4px}.seg button{border:0;background:none;font:inherit;font-weight:700;color:#3d5568;padding:8px 14px;border-radius:8px;cursor:pointer}.seg button.active{background:#fff;color:#0f766e;box-shadow:0 2px 8px rgba(12,34,51,.12)}
+.muted{color:#5b7183;font-size:14px}.notice{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:14px 16px;font-size:14px}
+.empty{color:#5b7183;text-align:center;padding:26px 12px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e4edf2;vertical-align:top}th{color:#5b7183;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:700;font-size:12px;background:#ecfdf5;color:#047857}.pill.mid{background:#fffbeb;color:#92400e}.pill.low{background:#fef2f2;color:#b91c1c}
+.chart{width:100%;height:auto;display:block}
+.score-ring{--p:0;width:150px;height:150px;margin:6px auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,#fff 78%,transparent 79%),conic-gradient(#0d9488 calc(var(--p)*1%),#e2e8f0 0)}
+.score-ring b{font-size:40px;line-height:1}.score-ring span{font-size:11px;font-weight:800;letter-spacing:.12em;color:#5b7183}
+.check{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #e4edf2;font-size:14px}.check:last-child{border-bottom:0}.check .mark{font-weight:900}.check .ok{color:#059669}.check .warn{color:#d97706}.check .bad{color:#dc2626}.check p{margin:2px 0 0;color:#5b7183}
+.line{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #e4edf2;font-size:14px}.line.total{font-weight:800;border-bottom:0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0c2233;color:#fff;font-weight:600;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+code{background:#eef4f7;padding:1px 6px;border-radius:6px}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+@media(max-width:760px){.layout{flex-direction:column}.sidebar{width:100%}.nav{flex-direction:row;flex-wrap:wrap}.side-foot{margin-top:0}.main{padding:20px 16px}.g4{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -290,6 +330,202 @@
   </main>
 </div>
 <div class="toast" id="toast"></div>
-<script src="assets/app.js"></script>
+<script>
+/* Inline fallback: assets/app.js was missing from the repo (2026-12-22 demo-link fix).
+   Implements only the behaviour described in this page's own copy; scores are
+   modelled estimates, not official Etsy or Amazon data. State is in-memory. */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var state={lists:[],competitors:[],results:[],activity:[],platform:"etsy",analyzer:"etsy",profit:"etsy",currency:"$"};
+var TITLES={dashboard:["Dashboard","Your research workspace at a glance — saved keywords, tracked competitors and recent activity."],
+keywords:["Keyword Ideas","Expand a seed phrase into scored long-tail ideas for Etsy or KDP."],
+analyzer:["Listing Analyzer","Score a draft listing against each marketplace's published listing rules."],
+competitors:["Competitor Tracker","Listings and books you record yourself — nothing is scraped."],
+profit:["Profit Calculator","Etsy fees and KDP royalties worked out line by line before you price."],
+lists:["Saved Lists","Group keywords by product, book or niche and export them as CSV."],
+settings:["Settings","Branding and defaults for this installation."]};
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2800)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return state.currency+(Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function log(msg){state.activity.unshift(msg);renderActivity()}
+function go(view){document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+view)});
+ document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("active",b.dataset.view===view)});
+ if(TITLES[view]){$("pageTitle").textContent=TITLES[view][0];$("pageSub").textContent=TITLES[view][1]}
+ if(view==="dashboard")renderDashboard();window.scrollTo(0,0)}
+window.go=go;
+document.querySelectorAll("#nav button").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.view)})});
+function seg(id,fn){var el=$(id);if(!el)return;el.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){el.querySelectorAll("button").forEach(function(x){x.classList.toggle("active",x===b)});fn(b.dataset.p)})})}
+seg("platformSeg",function(p){state.platform=p});
+seg("analyzerSeg",function(p){state.analyzer=p;$("tagsLabel").textContent=p==="etsy"?"Tags (one per line or comma separated — Etsy allows 13)":"Backend keywords (one per line or comma separated)";updateCounts()});
+seg("profitSeg",function(p){state.profit=p;$("etsyCalc").style.display=p==="etsy"?"":"none";$("kdpCalc").style.display=p==="kdp"?"":"none";calcProfit()});
+/* deterministic pseudo-score from the phrase itself */
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
+function scorePhrase(phrase,platform){var h=hash(phrase.toLowerCase()+"|"+platform);var words=phrase.split(/\s+/).length;
+ var intent=/(gift|for |best|how to|planner|book|set|kit|personalised|personalized|custom)/i.test(phrase)?14:0;
+ var demand=Math.max(40,Math.round(9000/Math.pow(words,1.6)*(0.45+(h%100)/130)));
+ var comp=Math.min(96,Math.max(8,Math.round(88-words*11+(h%23)-8)));
+ var trend=((h>>3)%41)-14;
+ var opp=Math.min(98,Math.max(5,Math.round(38+words*7+intent-comp*0.32+trend*0.4+((h>>5)%13))));
+ return{keyword:phrase,demand:demand,comp:comp,trend:trend,opp:opp}}
+var MODS={general:["","ideas","set","for beginners","handmade","small batch","bestseller style","near me alternative"],
+ gift:["gift","gift for her","gift for mom","birthday gift","gift set","thank you gift","housewarming gift","gift under 30"],
+ seasonal:["christmas gift","fall edition","spring collection","valentines gift","mothers day gift","holiday set","winter edition","summer edition"],
+ audience:["for women","for men","for moms","for teachers","for beginners","for small spaces","for book lovers","for new homeowners"],
+ style:["minimalist","vintage style","boho","rustic","modern","aesthetic","luxury","personalized"]};
+function runResearch(){var seed=$("seedInput").value.trim();if(!seed){toast("Enter a seed keyword first.");return}
+ var angle=$("angleSelect").value,mods=MODS[angle]||MODS.general,seen={},out=[];
+ mods.concat(MODS.general).forEach(function(m){var p=(seed+" "+m).trim().replace(/\s+/g," ");var k=p.toLowerCase();if(!seen[k]){seen[k]=1;out.push(scorePhrase(p,state.platform))}});
+ state.results=out;$("researchMeta").textContent=out.length+" ideas for "+(state.platform==="etsy"?"Etsy":"Amazon KDP")+" — modelled estimates.";
+ renderResults();log("Researched “"+seed+"” ("+(state.platform==="etsy"?"Etsy":"KDP")+") — "+out.length+" ideas.")}
+window.runResearch=runResearch;
+function pillClass(n){return n>=70?"pill":n>=45?"pill mid":"pill low"}
+function renderResults(){var body=$("resultsBody");if(!state.results.length){body.innerHTML='<tr><td colspan="7"><div class="empty">Run a search above to generate scored keyword ideas.</div></td></tr>';return}
+ var sort=$("sortSelect").value,rows=state.results.slice();
+ rows.sort(function(a,b){return sort==="vol"?b.demand-a.demand:sort==="comp"?a.comp-b.comp:sort==="trend"?b.trend-a.trend:b.opp-a.opp});
+ body.innerHTML=rows.map(function(r){var i=state.results.indexOf(r);
+  return "<tr><td><input type='checkbox' class='kw-check' data-i='"+i+"' style='width:auto'></td><td><b>"+esc(r.keyword)+"</b></td><td>"+r.demand.toLocaleString()+"</td><td>"+r.comp+"/100</td><td>"+(r.trend>=0?"▲ +":"▼ ")+r.trend+"%</td><td><span class='"+pillClass(r.opp)+"'>"+r.opp+"</span></td><td></td></tr>"}).join("")}
+window.renderResults=renderResults;
+function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/csv"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+function exportResultsCsv(){if(!state.results.length){toast("Generate keyword ideas first.");return}
+ var lines=["keyword,est_monthly_demand,competition,trend_pct,opportunity"].concat(state.results.map(function(r){return[r.keyword,r.demand,r.comp,r.trend,r.opp].map(csvCell).join(",")}));
+ download("rankforge-keywords.csv",lines.join("\n"));log("Exported "+state.results.length+" keyword ideas as CSV.")}
+window.exportResultsCsv=exportResultsCsv;
+function refreshListSelect(){$("saveListSelect").innerHTML=state.lists.length?state.lists.map(function(l,i){return "<option value='"+i+"'>"+esc(l.name)+"</option>"}).join(""):"<option value=''>No saved lists yet</option>"}
+function saveChecked(){var checked=[].slice.call(document.querySelectorAll(".kw-check:checked"));
+ if(!checked.length){toast("Tick at least one keyword to save.");return}
+ if(!state.lists.length){toast("Create a saved list first (Saved Lists).");go("lists");return}
+ var list=state.lists[+$("saveListSelect").value||0],added=0;
+ checked.forEach(function(c){var r=state.results[+c.dataset.i];if(r&&!list.keywords.some(function(k){return k.keyword===r.keyword})){list.keywords.push(r);added++}});
+ toast(added?added+" keyword(s) saved to “"+list.name+"”.":"Those keywords are already in “"+list.name+"”.");
+ if(added)log("Saved "+added+" keyword(s) to list “"+list.name+"”.")}
+window.saveChecked=saveChecked;
+function createList(){var name=$("newListName").value.trim();if(!name){toast("Give the list a name first.");return}
+ state.lists.push({name:name,platform:$("newListPlatform").value,keywords:[]});$("newListName").value="";
+ refreshListSelect();renderLists();toast("List “"+name+"” created.");log("Created saved list “"+name+"”.")}
+window.createList=createList;
+function renderLists(){var w=$("listsWrap");
+ if(!state.lists.length){w.innerHTML='<div class="card"><div class="empty">No saved lists yet. Create one above, then save keywords from Keyword Ideas.</div></div>';return}
+ w.innerHTML=state.lists.map(function(l,i){var avg=l.keywords.length?Math.round(l.keywords.reduce(function(s,k){return s+k.opp},0)/l.keywords.length):0;
+  return "<div class='card mb'><div class='flex between'><h3 style='margin:0'>"+esc(l.name)+"</h3><span class='muted'>"+(l.platform==="etsy"?"Etsy":"Amazon KDP")+" · "+l.keywords.length+" keyword(s)"+(l.keywords.length?" · avg opportunity "+avg:"")+"</span></div>"+
+  (l.keywords.length?"<div style='overflow-x:auto'><table><thead><tr><th>Keyword</th><th>Est. demand</th><th>Competition</th><th>Opportunity</th></tr></thead><tbody>"+
+   l.keywords.map(function(k){return "<tr><td><b>"+esc(k.keyword)+"</b></td><td>"+k.demand.toLocaleString()+"</td><td>"+k.comp+"/100</td><td><span class='"+pillClass(k.opp)+"'>"+k.opp+"</span></td></tr>"}).join("")+"</tbody></table></div>"
+   :"<p class='sub' style='margin:10px 0 0'>Empty — save keywords from Keyword Ideas.</p>")+
+  "<div class='flex mt'><button class='btn ghost small' onclick='exportList("+i+")'>Export CSV</button><button class='btn ghost small' onclick='deleteList("+i+")'>Delete list</button></div></div>"}).join("")}
+window.exportList=function(i){var l=state.lists[i];if(!l||!l.keywords.length){toast("This list is empty.");return}
+ download("rankforge-"+l.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".csv",
+ ["keyword,est_monthly_demand,competition,trend_pct,opportunity"].concat(l.keywords.map(function(k){return[k.keyword,k.demand,k.comp,k.trend,k.opp].map(csvCell).join(",")})).join("\n"))};
+window.deleteList=function(i){var l=state.lists[i];state.lists.splice(i,1);refreshListSelect();renderLists();if(l)log("Deleted saved list “"+l.name+"”.")};
+/* Analyzer */
+function tags(){return $("anTags").value.split(/[\n,]+/).map(function(s){return s.trim()}).filter(Boolean)}
+function updateCounts(){var t=$("anTitle").value;$("titleCount").textContent=t.length+" characters"+(state.analyzer==="etsy"?" (Etsy allows up to 140)":"");
+ var n=tags().length;$("tagCount").textContent=n+(state.analyzer==="etsy"?" of 13 tags used":" backend keywords")}
+["anTitle","anTags"].forEach(function(id){$(id).addEventListener("input",updateCounts)});
+function runAnalyzer(){var kw=$("anKeyword").value.trim().toLowerCase(),title=$("anTitle").value,desc=$("anDesc").value,tg=tags(),checks=[],score=0;
+ function add(ok,weight,label,fix){checks.push({ok:ok,label:label,fix:fix});if(ok===true)score+=weight;else if(ok==="warn")score+=Math.round(weight/2)}
+ add(kw&&title.toLowerCase().indexOf(kw)>-1?true:false,25,"Main keyword in the title",kw?"Add “"+kw+"” to the title, ideally near the front.":"Enter the main keyword you want to rank for.");
+ add(title.length>=60&&title.length<=140?true:title.length>0?"warn":false,20,"Title length ("+title.length+" characters)","Aim for a descriptive title that uses the space without keyword stuffing.");
+ if(state.analyzer==="etsy")add(tg.length===13?true:tg.length>=8?"warn":false,20,"Tags used ("+tg.length+" of 13)","Use all 13 Etsy tags with distinct long-tail phrases.");
+ else add(tg.length>=5?true:tg.length>0?"warn":false,20,"Backend keywords ("+tg.length+")","Add distinct backend keyword phrases that are not already in the title.");
+ add(kw&&desc.toLowerCase().indexOf(kw)>-1?true:false,20,"Main keyword in the description","Work the main keyword into the first lines of the description naturally.");
+ add(desc.length>=300?true:desc.length>=120?"warn":false,15,"Description depth ("+desc.length+" characters)","Cover materials, size, use cases and who it is for.");
+ score=Math.min(100,score);
+ $("scoreRing").style.setProperty("--p",score);$("scoreNum").textContent=score;
+ $("scoreVerdict").textContent=score>=80?"Strong listing — small refinements left.":score>=55?"Decent base — work through the fixes below.":"Needs work — start with the failed checks below.";
+ $("checksList").innerHTML=checks.map(function(c){var m=c.ok===true?["✓","ok"]:c.ok==="warn"?["!","warn"]:["✕","bad"];
+  return "<div class='check'><span class='mark "+m[1]+"'>"+m[0]+"</span><div><b>"+esc(c.label)+"</b>"+(c.ok===true?"":"<p>"+esc(c.fix)+"</p>")+"</div></div>"}).join("");
+ log("Analyzed a "+(state.analyzer==="etsy"?"Etsy listing":"KDP book")+" — SEO score "+score+"/100.")}
+window.runAnalyzer=runAnalyzer;
+/* Competitors */
+function threat(c){return Math.min(100,Math.round(Math.min(40,c.reviews/60)+Math.max(0,(c.rating-3.5))*16+Math.min(36,c.sales/14)))}
+function addCompetitor(){var title=$("compTitle").value.trim();if(!title){toast("Enter the listing or book title first.");return}
+ var c={title:title,seller:$("compSeller").value.trim(),platform:$("compPlatform").value,
+  price:+$("compPrice").value||0,reviews:+$("compReviews").value||0,rating:+$("compRating").value||0,
+  sales:+$("compSales").value||0,keyword:$("compKeyword").value.trim()};
+ state.competitors.push(c);$("compTitle").value="";renderCompetitors();
+ toast("Now tracking “"+title+"”.");log("Added competitor “"+title+"”.")}
+window.addCompetitor=addCompetitor;
+window.removeCompetitor=function(i){state.competitors.splice(i,1);renderCompetitors()};
+function renderCompetitors(){var cs=state.competitors;
+ var avgPrice=cs.length?cs.reduce(function(s,c){return s+c.price},0)/cs.length:0;
+ var avgRating=cs.length?cs.reduce(function(s,c){return s+c.rating},0)/cs.length:0;
+ var totalSales=cs.reduce(function(s,c){return s+c.sales},0);
+ $("compStats").innerHTML=[["Tracked competitors",cs.length],["Average price",cs.length?money(avgPrice):"—"],["Average rating",cs.length?avgRating.toFixed(1):"—"],["Est. sales / month (all)",totalSales.toLocaleString()]]
+  .map(function(s){return "<div class='card stat'><b>"+s[1]+"</b><span>"+s[0]+"</span></div>"}).join("");
+ $("compBody").innerHTML=cs.length?cs.map(function(c,i){var t=threat(c);
+  return "<tr><td><b>"+esc(c.title)+"</b>"+(c.seller?"<br><span class='muted'>"+esc(c.seller)+"</span>":"")+(c.keyword?"<br><span class='muted'>“"+esc(c.keyword)+"”</span>":"")+"</td><td>"+(c.platform==="etsy"?"Etsy":"KDP")+"</td><td>"+money(c.price)+"</td><td>"+c.reviews.toLocaleString()+"</td><td>"+c.rating.toFixed(1)+"</td><td>"+c.sales.toLocaleString()+"</td><td>"+money(c.price*c.sales)+"</td><td><span class='"+pillClass(t)+"'>"+t+"</span></td><td><button class='btn ghost small' onclick='removeCompetitor("+i+")'>Remove</button></td></tr>"}).join("")
+  :"<tr><td colspan='9'><div class='empty'>No competitors tracked yet. Add one above from your own browsing.</div></td></tr>";
+ if(cs.length){var top=cs.slice().sort(function(a,b){return threat(b)-threat(a)})[0];
+  $("compInsights").innerHTML="<div class='line'><span>Strongest competitor</span><b>"+esc(top.title)+"</b></div>"+
+   "<div class='line'><span>Their price / rating</span><b>"+money(top.price)+" · "+top.rating.toFixed(1)+"</b></div>"+
+   "<div class='line'><span>Average price to beat</span><b>"+money(avgPrice)+"</b></div>"+
+   "<p class='sub' style='margin:12px 0 0'>Match the leaders on the basics — clear keyword in the title, reviews and rating — then differentiate on angle, bundle or price.</p>"}
+ else $("compInsights").innerHTML='<div class="empty">Add competitors to see the patterns leaders share.</div>';
+ drawBars($("compChart"),cs.map(function(c){return{label:c.title.slice(0,18),value:c.sales}}),"est. sales / month")}
+/* Profit */
+function num(id){return +$(id).value||0}
+function linesHtml(lines){return lines.map(function(l){return "<div class='line"+(l[2]?" total":"")+"'><span>"+l[0]+"</span><b>"+l[1]+"</b></div>"}).join("")}
+function calcProfit(){var lines=[],summary=[];
+ if(state.profit==="etsy"){var qty=Math.max(1,num("eQty")),price=num("ePrice")*(1-num("eDiscount")/100),ship=num("eShipCharged");
+  var revenue=(price*qty)+ship,listing=0.20*qty,transaction=revenue*0.065,processing=revenue*0.03+0.25,ads=revenue*num("eAds")/100;
+  var costs=num("eCost")*qty+num("eShipCost"),profit=revenue-listing-transaction-processing-ads-costs,orders=num("eOrders");
+  $("profitSub").textContent="Per-order economics, fees included.";
+  lines=[["Revenue (items + shipping charged)",money(revenue)],["Listing fees ($0.20 × "+qty+")","−"+money(listing)],
+   ["Transaction fee (6.5%)","−"+money(transaction)],["Payment processing (3% + $0.25)","−"+money(processing)]];
+  if(ads>0)lines.push(["Offsite Ads fee ("+num("eAds")+"%)","−"+money(ads)]);
+  lines.push(["Product + your shipping cost","−"+money(costs)],["Profit per order",money(profit),true]);
+  summary=[["Margin",revenue?Math.round(profit/revenue*100)+"%":"—"],["Est. monthly profit",money(profit*orders)]];
+ }else{var fmt=$("kFormat").value,price=num("kPrice"),copies=num("kCopies"),per=0,label="";
+  if(fmt==="ebook70"){per=price*0.70-num("kSize")*0.15;label="Kindle 70% minus delivery ("+num("kSize")+" MB × $0.15)"}
+  else if(fmt==="ebook35"){per=price*0.35;label="Kindle 35% royalty"}
+  else{per=price*0.60-num("kPrint");label="Paperback 60% minus printing cost"}
+  var kenp=num("kKenp")*num("kKenpRate"),monthly=per*copies+kenp-num("kAds");
+  $("profitSub").textContent="Per-copy royalty, then the monthly picture.";
+  lines=[["List price",money(price)],[label,money(per)+" / copy"],["Royalties ("+copies.toLocaleString()+" copies)",money(per*copies)]];
+  if(kenp>0)lines.push(["KENP page reads (estimate)",money(kenp)]);
+  if(num("kAds")>0)lines.push(["Ad spend","−"+money(num("kAds"))]);
+  lines.push(["Est. monthly profit",money(monthly),true]);
+  summary=[["Royalty per copy",money(per)],["Est. monthly profit",money(monthly)]]}
+ $("profitLines").innerHTML=linesHtml(lines);
+ $("profitSummary").innerHTML=summary.map(function(s){return "<div class='card stat' style='box-shadow:none'><b>"+s[1]+"</b><span>"+s[0]+"</span></div>"}).join("")}
+window.calcProfit=calcProfit;
+/* Settings / data */
+function saveSettings(){var name=$("setName").value.trim();state.currency=$("setCurrency").value.trim()||"$";
+ if(name)$("storeBadge").textContent=name;calcProfit();renderCompetitors();toast("Settings saved for this session.");log("Updated workspace settings.")}
+window.saveSettings=saveSettings;
+function exportWorkspace(){download("rankforge-workspace.json",JSON.stringify({lists:state.lists,competitors:state.competitors,exported:new Date().toISOString()},null,2),"application/json");log("Exported workspace JSON.")}
+window.exportWorkspace=exportWorkspace;
+function resetDemo(){state.lists=[];state.competitors=[];state.results=[];state.activity=[];
+ refreshListSelect();renderLists();renderCompetitors();renderResults();renderDashboard();toast("Demo data cleared.")}
+window.resetDemo=resetDemo;
+/* Dashboard */
+function drawBars(canvas,data,unit){if(!canvas)return;var ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);ctx.font="12px system-ui,sans-serif";
+ if(!data.length){ctx.fillStyle="#5b7183";ctx.textAlign="center";ctx.fillText("Nothing to chart yet.",W/2,H/2);return}
+ var max=Math.max.apply(null,data.map(function(d){return d.value}).concat([1])),bw=Math.min(90,(W-40)/data.length-14);
+ data.forEach(function(d,i){var x=20+i*((W-40)/data.length),h=Math.max(4,(H-56)*d.value/max),y=H-34-h;
+  ctx.fillStyle="#0d9488";ctx.fillRect(x,y,bw,h);
+  ctx.fillStyle="#14202b";ctx.textAlign="center";ctx.fillText(String(Math.round(d.value)),x+bw/2,y-6);
+  ctx.fillStyle="#5b7183";ctx.fillText(d.label,x+bw/2,H-14)});
+ if(unit){ctx.fillStyle="#5b7183";ctx.textAlign="right";ctx.fillText(unit,W-8,16)}}
+function renderActivity(){$("activityFeed").innerHTML=state.activity.length?
+ state.activity.slice(0,8).map(function(a){return "<div class='line'><span>"+esc(a)+"</span></div>"}).join("")
+ :'<div class="empty">No activity yet — research keywords, score a listing or add a competitor.</div>'}
+function renderDashboard(){var kw=state.lists.reduce(function(s,l){return s+l.keywords.length},0);
+ var all=[];state.lists.forEach(function(l){all=all.concat(l.keywords)});
+ var avg=all.length?Math.round(all.reduce(function(s,k){return s+k.opp},0)/all.length):0;
+ $("statCards").innerHTML=[["Saved keywords",kw],["Saved lists",state.lists.length],["Tracked competitors",state.competitors.length],["Avg opportunity",all.length?avg:"—"]]
+  .map(function(s){return "<div class='card stat'><b>"+s[1]+"</b><span>"+s[0]+"</span></div>"}).join("");
+ drawBars($("dashChart"),state.lists.map(function(l){return{label:l.name.slice(0,18),value:l.keywords.length?l.keywords.reduce(function(s,k){return s+k.opp},0)/l.keywords.length:0}}),"avg opportunity");
+ var top=all.slice().sort(function(a,b){return b.opp-a.opp}).slice(0,5);
+ $("topKeywords").innerHTML=top.length?top.map(function(k){return "<div class='line'><span><b>"+esc(k.keyword)+"</b></span><span class='"+pillClass(k.opp)+"'>"+k.opp+"</span></div>"}).join("")
+  :'<div class="empty">Save keywords from Keyword Ideas and the best opportunities will appear here.</div>';
+ renderActivity()}
+/* init */
+$("setName").value="";$("setCurrency").value="$";
+refreshListSelect();renderLists();renderCompetitors();renderResults();renderDashboard();updateCounts();calcProfit();
+})();
+</script>
 </body>
 </html>

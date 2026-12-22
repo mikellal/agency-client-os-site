@@ -1,11 +1,11 @@
 # ForgeLab AI
 
-> ForgeLab Marketplace is a marketplace for digital products from creators worldwide — templates, UI kits, courses, e-books, software and more. The homepage is the marketplace: 81 ForgeLab products are live today and founding sellers are onboarding across 24 categories; proposed 85% seller share before applicable fees of every sale (15% marketplace share, via Pocketsflow Revenue Splits; payment processing/provider fees apply). ForgeLab also offers done-for-you growth services at /services/. Products are sold directly on this site with screenshots and intro videos before purchase. Support: support@forgelabai.tech
+> ForgeLab Marketplace is an emerging marketplace for digital products — templates, courses, e-books and software. The homepage (/) is the marketplace, /marketplace/ is the category and seller hub, and /products/ is the full catalog: 81 ForgeLab AI Direct products are live today across 7 stocked categories (Software & Apps 39, Toolkits 14, Bundles 10, Services 8, Website Templates 4, Courses 3, E-books 3), and founding sellers are onboarding across 24 planned categories (the other 20 are upcoming with no products yet). Proposed 85% seller share before applicable fees (15% marketplace share, via Pocketsflow Revenue Splits; payment processing, tax and payout fees may reduce the net; payouts conditional on eligibility, verification and split activation; no traffic or sales guaranteed). ForgeLab also offers done-for-you growth services at /services/. Products are sold directly on this site with screenshots and intro videos before purchase. Support: support@forgelabai.tech
 
 ## Main pages
 
 - [Home — ForgeLab Marketplace](https://forgelabai.tech/): Marketplace homepage. Search and browse digital products; 81 ForgeLab products live today, founding sellers onboarding.
-- [Marketplace categories](https://forgelabai.tech/marketplace/): Category and seller-onboarding hub across 24 categories.
+- [Marketplace categories](https://forgelabai.tech/marketplace/): Category and seller-onboarding hub: 7 categories stocked today (81 ForgeLab AI Direct products); 20 planned founding-seller categories are upcoming with no products yet.
 - [Sell on ForgeLab](https://forgelabai.tech/sell/): Become a seller — free to join, no listing fee, non-exclusive, 85% seller / 15% marketplace split via Pocketsflow Revenue Splits.
 - [Products](https://forgelabai.tech/products/): All 81 unique ForgeLab products — AI business bundles, courses, ebooks, website templates, agency systems and toolkits.
 - [Services](https://forgelabai.tech/services/): Done-for-you services overview, live demos, FAQ and free sample.
@@ -33,15 +33,15 @@
 
 - Brand name: ForgeLab AI (ForgeLab Brasil in Portuguese).
 - Contact email: support@forgelabai.tech
-- Eligible digital products include a 7-day guarantee.
+- Digital-product refund requests are reviewed case by case under the refund policy (non-delivery, materially broken/incomplete files that cannot be fixed, or material difference from the description); change-of-mind after download is not guaranteed. There is no blanket money-back guarantee.
 - Access is sent by email after secure checkout on this site.
 - Selected products pay affiliates up to 70% commission per sale; Premium affiliates and sales partners earn $750 per closed $1,499 sale.
 - Marketplace proposed 85% seller share before applicable fees of every sale; ForgeLab keeps 15%, via Pocketsflow Revenue Splits. Listing is free and non-exclusive; payment processing/provider fees apply and sellers need their own Pocketsflow account with payouts set up.
-- The live ForgeLab catalog has 81 unique products (84 catalog cards, because 3 courses are each listed twice).
+- The live ForgeLab catalog has 81 unique products (81 catalog cards).
 
 ## About ForgeLab AI
 
-ForgeLab is a marketplace for digital products from creators worldwide, with 81 ForgeLab products live today and founding sellers onboarding. ForgeLab AI also helps businesses, agencies and creators grow and sell more with practical AI systems instead of theory: ready-made digital products for people who want to implement themselves, and the done-for-you Premium Growth System (see /services/) for people who want it built for them in 5 to 7 days.
+ForgeLab is an emerging marketplace for digital products, with 81 ForgeLab AI Direct products live today (the only seller so far) and founding sellers onboarding. ForgeLab AI also helps businesses, agencies and creators grow and sell more with practical AI systems instead of theory: ready-made digital products for people who want to implement themselves, and the done-for-you Premium Growth System (see /services/) for people who want it built for them in 5 to 7 days.
 
 ## Who it is for
 

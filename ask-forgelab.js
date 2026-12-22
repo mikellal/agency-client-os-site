@@ -10,40 +10,40 @@ var CATALOG=[
 ["Premium Specialized (Clinics, Real Estate, Restaurants, Coaches)","$1,499","Same $1,499 core service as Premium, tailored to clinics/dental/cosmetic, real estate, restaurants/cafes or coaches/creators. Not a bigger package. Contract/invoice before deposit; 50/50; 5–7 business days after deposit + assets/access.","/premium-specialized/"],
 ["GEO Audit & Fix Pack","$297","Audit $297 · Fix Pack $497 · Monitoring $99/mo. Audit delivered in 3 business days.","/geo-audit/"],
 ["AI Receptionist","$499 setup + $79/mo","Answers on WhatsApp, Instagram and your website 24/7, books appointments, sends payment links. Live in 3–5 days. Cancel anytime.","/ai-receptionist/"],
-["All-in-One AI Business Bundle","$179.99","Bundle","/products/"],["Luxury Website Templates Bundle","$149.99","Bundle","/products/"],
-["AI Business Courses Bundle","$49.99","Bundle","/products/"],["AI eBooks Bundle","$29.99","Bundle","/products/"],
-["AI Business Club — Monthly Subscription","$19/mo","Subscription","/products/"],["AI Automation Mega Bundle","$69.99","Bundle","/products/"],
-["Content Creator Growth Bundle","$59.99","Bundle","/products/"],["Ecommerce Seller Bundle","$69.99","Bundle","/products/"],
-["Freelancer Agency Bundle","$59.99","Bundle","/products/"],["Digital Product Creator Bundle","$79.99","Bundle","/products/"],
-["ChatGPT & AI Agents Automation (course)","$24.99","Course","/products/"],["AI Digital Marketing & Content Systems (course)","$24.99","Course","/products/"],
-["Build & Sell Digital Products with AI Tools (course)","$24.99","Course","/products/"],
-["Launch Your First Digital Product in 14 Days (eBook)","$19","eBook","/products/"],["Shopify Store That Sells (eBook)","$19","eBook","/products/"],
-["AI Content System (eBook)","$14","eBook","/products/"],
-["NOIR Luxury Perfume Website Template","$79","Template","/products/"],["VELAIRE Luxury Fashion Website Template","$79","Template","/products/"],
-["NOVARIS Agency Website Template","$59","Template","/products/"],["SAFFRON Restaurant Website Template","$59","Template","/products/"],
-["AI Prompts for Business","$19","Toolkit","/products/"],["Instagram Content System","$19","Toolkit","/products/"],
-["Freelancer Client System","$39","Toolkit","/products/"],["Excel Business Dashboard","$39","Toolkit","/products/"],
-["Shopify Conversion Checklist","$19","Toolkit","/products/"],["Social Media Templates","$29","Toolkit","/products/"],
-["AI Video Shorts System","$29","Toolkit","/products/"],["Digital Product Launch Kit","$49","Toolkit","/products/"],
-["AI Email Marketing Toolkit","$19","Toolkit","/products/"],["AI Sales Scripts Toolkit","$19","Toolkit","/products/"],
-["AI SEO Content Toolkit","$24","Toolkit","/products/"],["AI Customer Support Toolkit","$19","Toolkit","/products/"],
-["AI Productivity Planner Toolkit","$14","Toolkit","/products/"],
-["AgencyLaunch Theme","$59","Web app/theme","/products/"],["AdPulse","$39","Web app","/products/"],["ArcadeForge","$24","Web app","/products/"],
-["AurumBank","$39","Web app","/products/"],["BlockRealm","$25","Web app","/products/"],["CampusCore","$39","Web app","/products/"],
-["CardForge","$28","Web app","/products/"],["CertForge — Certificate Generator","$28","Web app","/products/"],["ChatForge","$39","Web app","/products/"],
-["CineForge","$29","Web app","/products/"],["CitePulse","$29","Web app","/products/"],["DepotDash","$49","Web app","/products/"],
-["DocuForge","$29","Web app","/products/"],["EventForge","$28","Web app","/products/"],["Bookora (Flutter Booking)","$28","App","/products/"],
-["Fixora (Flutter Home Services)","$28","App","/products/"],["Loyalty Wallet + QR Scanner","$28","App","/products/"],
-["PocketTill (Flutter POS)","$28","App","/products/"],["ImportForge — WooCommerce Importer + AI SEO","$28","Plugin","/products/"],
-["LoyaltyForge","$28","Web app","/products/"],["MailPulse","$29","Web app","/products/"],["MediCore","$39","Web app","/products/"],
-["PageForge","$24","Web app","/products/"],["PinForge","$28","Web app","/products/"],["PostForge","$20","Web app","/products/"],
-["PromptForge","$28","Web app","/products/"],["QRFork","$39","Web app","/products/"],["QueryForge","$31","Web app","/products/"],
-["RankForge","$28","Web app","/products/"],["ReplayForge","$28","Web app","/products/"],["ResumeForge","$28","Web app","/products/"],
-["SignForge","$20","Web app","/products/"],["SlideForge","$29","Web app","/products/"],["TelegramForge","$28","Web app","/products/"],
-["TillForge","$39","Web app","/products/"],["ToolNova","$29","Web app","/products/"],["UptimeForge","$28","Web app","/products/"],
-["VibeForge","$29","Web app","/products/"],["VoiceForge","$28","Web app","/products/"],["Agency Client OS","$49","System","/products/"],
-["Luxury Shopify Store Design (service)","$80","Service","/products/"],["Shopify Theme Customization (service)","$80","Service","/products/"],
-["WooCommerce / WordPress Store (service)","$80","Service","/products/"],["Landing Page / Website Redesign (service)","$50","Service","/products/"]
+["All-in-One AI Business Bundle","$179.99","Bundle","/products/all-in-one-ai-business-bundle/"],["Luxury Website Templates Bundle","$149.99","Bundle","/products/luxury-website-templates-bundle/"],
+["AI Business Courses Bundle","$49.99","Bundle","/products/ai-business-courses-bundle/"],["AI eBooks Bundle","$29.99","Bundle","/products/ai-ebooks-bundle/"],
+["AI Business Club — Monthly Subscription","$19/mo","Subscription","/products/ai-business-club-monthly-subscription/"],["AI Automation Mega Bundle","$69.99","Bundle","/products/ai-automation-mega-bundle/"],
+["Content Creator Growth Bundle","$59.99","Bundle","/products/content-creator-growth-bundle/"],["Ecommerce Seller Bundle","$69.99","Bundle","/products/ecommerce-seller-bundle/"],
+["Freelancer Agency Bundle","$59.99","Bundle","/products/freelancer-agency-bundle/"],["Digital Product Creator Bundle","$79.99","Bundle","/products/digital-product-creator-bundle/"],
+["ChatGPT & AI Agents Automation (course)","$24.99","Course","/products/chatgpt-and-ai-agents-automation/"],["AI Digital Marketing & Content Systems (course)","$24.99","Course","/products/ai-digital-marketing-and-content-systems/"],
+["Build & Sell Digital Products with AI Tools (course)","$24.99","Course","/products/build-and-sell-digital-products-with-ai-tools/"],
+["Launch Your First Digital Product in 14 Days (eBook)","$19","eBook","/products/launch-your-first-digital-product-in-14-days/"],["Shopify Store That Sells (eBook)","$19","eBook","/products/shopify-store-that-sells/"],
+["AI Content System (eBook)","$14","eBook","/products/ai-content-system/"],
+["NOIR Luxury Perfume Website Template","$79","Template","/products/noir-luxury-perfume-website-template/"],["VELAIRE Luxury Fashion Website Template","$79","Template","/products/velaire-luxury-fashion-website-template/"],
+["NOVARIS Agency Website Template","$59","Template","/products/novaris-agency-website-template/"],["SAFFRON Restaurant Website Template","$59","Template","/products/saffron-restaurant-website-template/"],
+["AI Prompts for Business","$19","Toolkit","/products/ai-prompts-for-business/"],["Instagram Content System","$19","Toolkit","/products/instagram-content-system/"],
+["Freelancer Client System","$39","Toolkit","/products/freelancer-client-system/"],["Excel Business Dashboard","$39","Toolkit","/products/excel-business-dashboard/"],
+["Shopify Conversion Checklist","$19","Toolkit","/products/shopify-conversion-checklist/"],["Social Media Templates","$29","Toolkit","/products/social-media-templates/"],
+["AI Video Shorts System","$29","Toolkit","/products/ai-video-shorts-system/"],["Digital Product Launch Kit","$49","Toolkit","/products/digital-product-launch-kit/"],
+["AI Email Marketing Toolkit","$19","Toolkit","/products/ai-email-marketing-toolkit/"],["AI Sales Scripts Toolkit","$19","Toolkit","/products/ai-sales-scripts-toolkit/"],
+["AI SEO Content Toolkit","$24","Toolkit","/products/ai-seo-content-toolkit/"],["AI Customer Support Toolkit","$19","Toolkit","/products/ai-customer-support-toolkit/"],
+["AI Productivity Planner Toolkit","$14","Toolkit","/products/ai-productivity-planner-toolkit/"],
+["AgencyLaunch Theme","$59","Web app/theme","/products/agencylaunch-theme/"],["AdPulse","$39","Web app","/products/adpulse/"],["ArcadeForge","$24","Web app","/products/arcadeforge/"],
+["AurumBank","$39","Web app","/products/aurumbank/"],["BlockRealm","$25","Web app","/products/blockrealm/"],["CampusCore","$39","Web app","/products/campuscore/"],
+["CardForge","$28","Web app","/products/cardforge/"],["CertForge — Certificate Generator","$28","Web app","/products/certforge-certificate-generator/"],["ChatForge","$39","Web app","/products/chatforge/"],
+["CineForge","$29","Web app","/products/cineforge/"],["CitePulse","$29","Web app","/products/citepulse/"],["DepotDash","$49","Web app","/products/depotdash/"],
+["DocuForge","$29","Web app","/products/docuforge/"],["EventForge","$28","Web app","/products/eventforge/"],["Bookora (Flutter Booking)","$28","App","/products/bookora-flutter-booking/"],
+["Fixora (Flutter Home Services)","$28","App","/products/fixora-flutter-home-services/"],["Loyalty Wallet + QR Scanner","$28","App","/products/loyalty-wallet-plus-qr-scanner/"],
+["PocketTill (Flutter POS)","$28","App","/products/pockettill-flutter-pos/"],["ImportForge — WooCommerce Importer + AI SEO","$28","Plugin","/products/importforge-woocommerce-importer-plus-ai-seo/"],
+["LoyaltyForge","$28","Web app","/products/loyaltyforge/"],["MailPulse","$29","Web app","/products/mailpulse/"],["MediCore","$39","Web app","/products/medicore/"],
+["PageForge","$24","Web app","/products/pageforge/"],["PinForge","$28","Web app","/products/pinforge/"],["PostForge","$20","Web app","/products/postforge/"],
+["PromptForge","$28","Web app","/products/promptforge/"],["QRFork","$39","Web app","/products/qrfork/"],["QueryForge","$31","Web app","/products/queryforge/"],
+["RankForge","$28","Web app","/products/rankforge/"],["ReplayForge","$28","Web app","/products/replayforge/"],["ResumeForge","$28","Web app","/products/resumeforge/"],
+["SignForge","$20","Web app","/products/signforge/"],["SlideForge","$29","Web app","/products/slideforge/"],["TelegramForge","$28","Web app","/products/telegramforge/"],
+["TillForge","$39","Web app","/products/tillforge/"],["ToolNova","$29","Web app","/products/toolnova/"],["UptimeForge","$28","Web app","/products/uptimeforge/"],
+["VibeForge","$29","Web app","/products/vibeforge/"],["VoiceForge","$28","Web app","/products/voiceforge/"],["Agency Client OS","$49","System","/products/agency-client-os/"],
+["Luxury Shopify Store Design (service)","$80","Service","/products/luxury-shopify-store-design/"],["Shopify Theme Customization (service)","$80","Service","/products/shopify-theme-customization/"],
+["WooCommerce / WordPress Store (service)","$80","Service","/products/woocommerce-wordpress-store/"],["Landing Page / Website Redesign (service)","$50","Service","/products/landing-page-website-redesign/"]
 ];
 /* Styles live in /ask-forgelab.css, linked in each page head (CSP-safe; no style injection). */
 var btn=document.createElement("button");btn.id="af-btn";btn.textContent="● Ask ForgeLab";btn.setAttribute("aria-label","Ask ForgeLab chat");
@@ -86,7 +86,9 @@ function answer(raw){var q=" "+raw.toLowerCase()+" ";
  if(has("receptionist","whatsapp","instagram dm","booking","answer customers","24/7")){lastTopic="AI Receptionist";
   return "AI Receptionist: $499 setup + $79/mo, cancel anytime. It answers in seconds on WhatsApp, Instagram DMs and your website — prices, hours, bookings and payment links — trained on your business, with instant human handover for anything sensitive. Live in 3–5 days after your details arrive. Monthly care covers hosting, monitoring, updates and a monthly report. [AI Receptionist](/ai-receptionist/)";}
  if(has("sell on","seller","selling","marketplace","list my","list a product")){lastTopic="Marketplace seller";
-  return "ForgeLab is now a marketplace first: the homepage is the marketplace, with 81 ForgeLab products live today and founding sellers onboarding across 24 categories. The proposed revenue share is 85% to the seller and 15% to ForgeLab, calculated before applicable fees — payment processing, taxes and payout/transfer fees may reduce the net amount. Payouts run through Pocketsflow Revenue Splits and are conditional on seller eligibility, identity verification, successful activation of the revenue-splitting arrangement, and a supported payout method; creating a Pocketsflow account alone does not guarantee payment. Listing is intended to be free and non-exclusive. [Become a seller](/sell/) · [Marketplace categories](/marketplace/)";}
+  return "ForgeLab is an emerging, marketplace-first store: the homepage (/) is the marketplace, /marketplace/ is the category and seller hub, and /products/ is the full catalog. ForgeLab AI Direct is the only seller live today, with 81 products across 7 stocked categories (Software & Apps, Bundles, Toolkits, Services, Website Templates, Courses, E-books); the other planned categories are upcoming with no products yet, and founding sellers are onboarding across 24 planned categories. The proposed revenue share is 85% to the seller and 15% to ForgeLab, calculated before applicable fees — payment processing, taxes and payout/transfer fees may reduce the net amount. Payouts run through Pocketsflow Revenue Splits and are conditional on seller eligibility, identity verification, successful activation of the revenue-splitting arrangement, and a supported payout method; creating a Pocketsflow account alone does not guarantee payment. Listing is intended to be free and non-exclusive. [Become a seller](/sell/) · [Marketplace categories](/marketplace/)";}
+ if(has("categor","what categories","empty categor")){lastTopic="Categories";
+  return "7 categories have products today, all from ForgeLab AI Direct: Software & Apps (39), Toolkits (14), Bundles (10), Services (8), Website Templates (4), Courses (3) and E-books (3) — 81 products in total. The other 20 planned founding-seller categories (for example Graphics & Design, UI/UX, Audio, Video, Photography) have no products yet and are shown as upcoming, not as stocked shelves. [Marketplace categories](/marketplace/)";}
  if(has("services","done-for-you services","your services")){lastTopic="Services";
   return "ForgeLab services live at [Services](/services/): Premium Growth System $1,499 done-for-you, GEO Audit $297 (Fix $497, monitoring $99/mo) and AI Receptionist $499 + $79/mo. The homepage is now the marketplace; services keep their own page.";}
  if(has("affiliate","commission","partner","resell","earn")){lastTopic="Partner / affiliate";
@@ -96,9 +98,9 @@ function answer(raw){var q=" "+raw.toLowerCase()+" ";
  if(has("course"))return "Courses ($24.99 each):\n• ChatGPT & AI Agents Automation\n• AI Digital Marketing & Content Systems\n• Build & Sell Digital Products with AI Tools\nBundle of courses: $49.99. [See products](/products/)";
  if(has("template","shopify","woocommerce","wordpress","landing")){var c=catalogSearch(raw);if(c)return c+"\n\nFull catalog: [Products](/products/)";}
  if(has("product","catalog","price list","prices","what do you sell","show")){lastTopic="Products";
-  return "The ForgeLab homepage is the marketplace — 81 products live today, founding sellers onboarding (proposed 85% seller share before applicable fees, payouts conditional on eligibility/verification and Pocketsflow activation: [Sell](/sell/)). Done-for-you services live at [Services](/services/).\nStart here:\n• Premium Growth System — $1,499 (done for you)\n• GEO Audit — $297 · Fix $497 · Monitoring $99/mo\n• AI Receptionist — $499 + $79/mo\n• Bundles from $29.99 · Courses $24.99 · Templates from $59 · Toolkits from $14 · Web apps from $20\n\n81 products with screenshots and intro videos: [Products & prices](/products/)\nAsk me about any product by name.";}
- if(has("refund","guarantee"))return "For Premium/GEO/Receptionist builds: if agreed scope cannot be delivered, you're refunded for the undelivered part. Digital products marked “✓ 7-day money-back guarantee” on the Products page are covered for 7 days from purchase; free items and services are not covered by that guarantee. We don't guarantee sales or AI recommendations — no honest builder can.";
- if(has("hello","hi ","hey"))return "Hi! ForgeLab is a marketplace for digital products — ask me about any of our 81 products and prices, selling on ForgeLab (proposed 85% seller share before applicable fees), or our services: Premium ($1,499), GEO Audit ($297), AI Receptionist ($499 + $79/mo).";
+  return "The ForgeLab homepage (/) is the marketplace, /marketplace/ is the category and seller hub, and /products/ is the full catalog of 81 products — all from ForgeLab AI Direct, the only seller live today, across 7 stocked categories. Each product has its own page under /products/<name>/ with cover, screenshots and price. Founding sellers are onboarding (proposed 85% seller share before applicable fees, payouts conditional on eligibility/verification and Pocketsflow activation, no traffic or sales guaranteed: [Sell](/sell/)). Done-for-you services live at [Services](/services/).\nStart here:\n• Premium Growth System — $1,499 (done for you)\n• GEO Audit — $297 · Fix $497 · Monitoring $99/mo\n• AI Receptionist — $499 + $79/mo\n• Bundles from $29.99 · Courses $24.99 · Templates from $59 · Toolkits from $14 · Web apps from $20\n\n81 products with screenshots and intro videos: [Products & prices](/products/)\nAsk me about any product by name.";}
+ if(has("refund","guarantee"))return "For Premium/GEO/Receptionist builds: if agreed scope cannot be delivered, you're refunded for the undelivered part. Digital-product refund requests are reviewed case by case under our refund policy: refunds are granted for non-delivery, materially broken or incomplete files we cannot fix, or material difference from the description; change-of-mind after download is not guaranteed. [Refund policy](/marketplace/refund-policy/) We don't guarantee sales or AI recommendations — no honest builder can.";
+ if(has("hello","hi ","hey"))return "Hi! ForgeLab is an emerging marketplace for digital products — 81 ForgeLab AI Direct products live today. Ask me about products and prices, selling on ForgeLab (proposed 85% seller share before applicable fees, conditions apply), or our services: Premium ($1,499), GEO Audit ($297), AI Receptionist ($499 + $79/mo).";
  var found=catalogSearch(raw);if(found)return found+"\n\nWant details by email? Share your email and we'll send them.";
  awaitingEmail=true;
  return "I don't want to guess on that. Leave your email and the team will reply from "+SUPPORT+" — or ask me about Premium, GEO, AI Receptionist, or a product by name.";}
@@ -120,7 +122,7 @@ function handle(text){text=(text||"").trim();if(!text)return;add(text,"user");in
   add(answer(text),"bot");chips(MAIN);
  },250);}
 btn.onclick=function(){var open=panel.style.display==="flex";panel.style.display=open?"none":"flex";
- if(!open&&!greeted){greeted=true;add("Hi, I'm Ask ForgeLab. ForgeLab is a marketplace for digital products: 81 products live today, and sellers get a proposed 85% revenue share before applicable fees, with payouts conditional on eligibility and Pocketsflow activation. Ask me about products, selling, or our done-for-you services (Premium $1,499, GEO, AI Receptionist) — or tap below.");chips(MAIN);}
+ if(!open&&!greeted){greeted=true;add("Hi, I'm Ask ForgeLab. ForgeLab is an emerging marketplace for digital products: 81 ForgeLab AI Direct products live today (the only seller so far), founding sellers onboarding with a proposed 85% revenue share before applicable fees, payouts conditional on eligibility, verification and Pocketsflow activation. Ask me about products, selling, or our done-for-you services (Premium $1,499, GEO, AI Receptionist) — or tap below.");chips(MAIN);}
  if(!open){renderTurnstile();input.focus();}};
 panel.querySelector("#af-close").onclick=function(){panel.style.display="none";};
 panel.querySelector("#af-form").onsubmit=function(e){e.preventDefault();handle(input.value);};
