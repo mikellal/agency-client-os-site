@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your account — ForgeLab AI</title>
+<meta name="description" content="Your ForgeLab AI account: downloads, wishlist, selling and security.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/account/accounts.css"></head>
+<body data-page="account">
+<header><a class="brand" href="/">ForgeLab AI</a>
+<nav><a href="/products/">Products</a><a href="/marketplace/">Marketplace</a><a href="/first-offer-kit/">Free kit</a><a href="/account/">Account</a></nav></header>
+<main class="wrap">
+<h1>Your account</h1>
+<div class="card"><h2>Profile</h2><p id="who">Loading…</p>
+<p><span class="badge" id="verified-badge">Checking…</span></p>
+<p class="fine" id="marketing-state"></p></div>
+<div class="card"><h2>Free First Offer Kit</h2>
+<div id="kit-verified" hidden>
+<p>Your email is verified — the kit is ready.</p>
+<a class="btn" href="/api/accounts/kit/download">Download the kit (ZIP, 22 files)</a>
+<p class="fine">Free download for registered, verified accounts. Keep your downloaded copy.</p>
+</div>
+<div id="kit-unverified" hidden>
+<p>Verify your email to unlock the free kit download. Check your inbox for the verification link (valid 24 hours), or request a new one:</p>
+<div id="turnstile"></div>
+<button class="btn ghost" id="resend-btn" type="button">Resend verification email</button>
+</div>
+<p class="fine"><a href="/first-offer-kit/">See exactly what is inside the kit</a></p></div>
+<div class="card"><h2>Wishlist</h2><ul id="wishlist"><li>Loading…</li></ul></div>
+<div class="card"><h2>Selling</h2><p id="seller">Seller application status loads here. An account alone does not guarantee seller approval or payout eligibility; payouts require verification and a supported withdrawal method.</p>
+<button class="btn ghost" id="apply" type="button">Apply to sell</button>
+<p class="fine"><a href="/sell/">How selling on ForgeLab works</a></p></div>
+<div class="card"><h2>Security</h2>
+<button class="btn ghost" id="logout" type="button">Sign out</button>
+<button class="btn ghost" id="logoutAll" type="button">Sign out everywhere</button></div>
+<div class="card"><h2>Your data</h2>
+<button class="btn ghost" id="exportBtn" type="button">Export my data</button>
+<button class="btn ghost" id="deactivateBtn" type="button">Deactivate account</button>
+<button class="btn ghost" id="deleteBtn" type="button">Delete account</button>
+<p class="fine">See the <a href="/privacy/">privacy policy</a> for what we store and how long we keep it.</p></div>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+</main>
+<footer>ForgeLab AI · <a href="/privacy/">Privacy</a> · <a href="/license/">License</a> · <a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a></footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script src="/account/accounts.js" defer></script>
+</body></html>

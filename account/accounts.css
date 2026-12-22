@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#0b0906;color:#f3ead8;line-height:1.6}
+a{color:#e8c877}
+.wrap{max-width:560px;margin:auto;padding:24px 20px 64px}
+header{border-bottom:1px solid rgba(201,162,75,.35);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Playfair Display",Georgia,serif;font-size:22px;color:#f3ead8;text-decoration:none}
+header nav a{margin-left:16px;font-size:14px;text-decoration:none}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,7vw,40px);line-height:1.15;margin:24px 0 8px}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin:0 0 8px}
+.lede{color:#c9c2b2}
+label{display:block;margin:16px 0 6px;font-weight:600;font-size:14px}
+input[type=email],input[type=password],input[type=text]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(201,162,75,.45);background:#171208;color:#f3ead8;font:inherit}
+input:focus{outline:2px solid #c9a24b;outline-offset:1px}
+.btn{display:block;width:100%;padding:15px 26px;margin-top:22px;border-radius:999px;background:linear-gradient(135deg,#e8c877,#c9a24b);color:#1a1206;font-weight:700;border:0;cursor:pointer;font:inherit;text-align:center;text-decoration:none}
+.btn.ghost{background:transparent;color:#e8c877;border:1px solid #c9a24b}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.msg{margin-top:16px;min-height:24px}
+.msg.err{color:#ff9c8a}
+.msg.ok{color:#a8e6a1}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;font-weight:400}
+.check input{width:18px;height:18px;margin-top:3px;flex:none}
+.card{background:#14100a;border:1px solid rgba(201,162,75,.28);border-radius:16px;padding:20px;margin-top:20px}
+.card .btn{margin-top:14px}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid #c9a24b;color:#e8c877}
+.badge.ok{border-color:#7fb069;color:#a8e6a1}
+.badge.warn{border-color:#c96a4b;color:#ff9c8a}
+#turnstile{margin-top:18px;min-height:65px}
+.ts-note{border:1px dashed rgba(201,162,75,.6);border-radius:12px;padding:12px 16px;font-size:14px;color:#c9c2b2;margin:0}
+.fine{color:#c9c2b2;font-size:14px}
+footer{border-top:1px solid rgba(201,162,75,.25);margin-top:48px;padding:20px;font-size:14px;color:#c9c2b2;text-align:center}
+footer a{margin:0 8px}
+@media(max-width:430px){.wrap{padding:16px 16px 48px}input{font-size:16px}header nav a{margin-left:10px}}

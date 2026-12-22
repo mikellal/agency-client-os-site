@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Create account — ForgeLab AI</title>
+<meta name="description" content="Create a free ForgeLab AI account to download the free First Offer Kit and save products.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/account/accounts.css"></head>
+<body data-page="register">
+<header><a class="brand" href="/">ForgeLab AI</a>
+<nav><a href="/products/">Products</a><a href="/marketplace/">Marketplace</a><a href="/first-offer-kit/">Free kit</a><a href="/account/">Account</a></nav></header>
+<main class="wrap">
+<h1>Create your free account</h1>
+<p class="lede">One account for free downloads like the First Offer Kit, your wishlist, and applying to sell. Creating an account does not buy anything, and seller approval and payout eligibility are reviewed separately.</p>
+<form id="f" novalidate>
+<label for="name">Display name (optional)</label><input id="name" type="text" autocomplete="name" maxlength="80">
+<label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<label for="password">Password (at least 12 characters)</label><input id="password" type="password" required minlength="12" autocomplete="new-password">
+<label class="check"><input id="terms" type="checkbox" required><span>I accept the <a href="/license/">license and terms</a> and the <a href="/privacy/">privacy policy</a>.</span></label>
+<label class="check"><input id="marketing" type="checkbox"><span><strong>Optional:</strong> email me occasional ForgeLab AI launch tips, new free resources and product updates. Unsubscribe anytime. Downloads work either way.</span></label>
+<div id="turnstile"></div>
+<button class="btn" id="submit" type="submit">Create account</button>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<p class="fine">After registering, we email a verification link (valid 24 hours). Verify your email, then sign in to download. Already have an account? <a href="/account/login/">Sign in</a></p>
+</form>
+</main>
+<footer>ForgeLab AI · <a href="/privacy/">Privacy</a> · <a href="/license/">License</a> · <a href="mailto:support@forgelabai.tech">support@forgelabai.tech</a></footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script src="/account/accounts.js" defer></script>
+</body></html>
