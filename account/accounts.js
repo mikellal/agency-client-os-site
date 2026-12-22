@@ -4,7 +4,7 @@
 "use strict";
 const ACCOUNTS_LIVE = true;
 // TODO(parent): replace with the production Turnstile sitekey before publish.
-const TURNSTILE_SITEKEY = "REPLACE_WITH_TURNSTILE_SITEKEY";
+const TURNSTILE_SITEKEY = "0x4AAAAAAG8Mgay2NsvrDNfY";
 const API = "/api/accounts";
 
 function csrfToken() {
