@@ -1,8 +1,17 @@
 # ForgeLab AI
-> ForgeLab Marketplace is an emerging marketplace for digital products — templates, courses, e-books and software. The homepage (/) is the marketplace, /marketplace/ is the category and seller hub, and /products/ is the full catalog. ForgeLab AI Direct is the only seller live today (81 products, 7 stocked categories); founding sellers are onboarding with a proposed 85% seller share before applicable fees, subject to eligibility, verification and payout activation. No traffic or sales are guaranteed. Done-for-you services live at /services/.
+> ForgeLab AI primarily provides Shopify store services (CRO audits, speed fixes, Klaviyo email flows, accessibility) at fixed prices with written scope before payment; the homepage (/) is the services homepage. ForgeLab also runs an emerging digital-products marketplace at /marketplace/, with the full catalog at /products/. ForgeLab AI Direct is the only seller live today (81 products, 7 stocked categories); founding sellers are onboarding with a proposed 85% seller share before applicable fees, subject to eligibility, verification and payout activation. No traffic or sales are guaranteed. Done-for-you services live at /services/.
+
+## Shopify store services (primary)
+- [Home](https://forgelabai.tech/): Shopify store services — conversion, speed, Klaviyo email flows and accessibility. Fixed prices, written scope before payment.
+- [Services](https://forgelabai.tech/services/): All Shopify services with prices and scope.
+- [Shopify CRO Audit](https://forgelabai.tech/shopify-cro/): Manual mobile + desktop conversion audit, $399 one-time; implementation from $999 total with the audit fee credited within 30 days.
+- [Shopify Speed Fix](https://forgelabai.tech/services/shopify-speed/): Fixed-price theme speed pass measured before/after, $349.
+- [Klaviyo Email Flows](https://forgelabai.tech/services/klaviyo-email-flows/): Five core flows built in draft, $599 setup; optional management $399/month. Klaviyo subscription paid by the store to Klaviyo.
+- [Accessibility Audit + Core Fixes](https://forgelabai.tech/services/accessibility-ada-wcag/): WCAG 2.2 AA scan, manual keyboard checks and core theme fixes, $599; optional monitoring $149/month. Technical service, not legal advice.
+- [Request a Store Review](https://forgelabai.tech/request-review/): Fit check first; written scope, price and timeline before any invoice. No result or sales lift is guaranteed.
+- [About](https://forgelabai.tech/about/)
 
 ## Marketplace
-- [ForgeLab Marketplace (home)](https://forgelabai.tech/): Search and browse digital products. 81 ForgeLab products live today.
 - [Marketplace categories](https://forgelabai.tech/marketplace/): Category and seller-onboarding hub: 7 categories stocked today (81 ForgeLab AI Direct products); 20 planned founding-seller categories are upcoming with no products yet.
 - [Sell on ForgeLab](https://forgelabai.tech/sell/): Become a seller — free to join, no listing fee, non-exclusive, 85% seller / 15% marketplace split via Pocketsflow Revenue Splits (payment processing/provider fees apply).
 - [All products](https://forgelabai.tech/products/): The live ForgeLab catalog — 81 unique products.
