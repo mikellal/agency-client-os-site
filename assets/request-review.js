@@ -1,7 +1,7 @@
 (function(){
 var f=document.getElementById('review-form');if(!f)return;
 var done=document.getElementById('review-done');
-var map={'shopify-cro':0,'shopify-speed':1,'klaviyo-email-flows':2,'accessibility-ada-wcag':3};
+var map={'shopify-cro':0,'shopify-speed':1,'klaviyo-email-flows':2,'accessibility-ada-wcag':3,'catalog-cleanup':4,'product-descriptions':5,'theme-upgrade':6,'tiktok-shop-setup':7};
 var q=new URLSearchParams(location.search).get('service');
 if(q&&q in map){document.getElementById('service').selectedIndex=map[q];}
 f.addEventListener('submit',function(e){e.preventDefault();
