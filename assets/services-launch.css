@@ -16,7 +16,7 @@ nav.main{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
 nav.main a{color:var(--cream);text-decoration:none;font-size:15px;font-weight:600}
 nav.main a:hover{color:var(--gold-l)}
 nav.main a.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,var(--gold-l),var(--gold));color:var(--ink);font-weight:700}
-.hero{padding:76px 0 56px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.2),transparent 65%)}
+.hero{padding:76px 0 56px;text-align:center;background:radial-gradient(ellipse 80% 320px at 50% 0,rgba(201,162,75,.09),transparent 70%)}
 .hero.flush{padding-top:56px}
 .eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:700;margin:0 0 12px}
 h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(36px,6vw,62px);line-height:1.12;margin:0 0 16px;font-weight:600}
