@@ -1,5 +1,5 @@
 # ForgeLab AI
-> ForgeLab AI primarily provides Shopify store services (CRO audits, speed fixes, Klaviyo email flows, accessibility) at fixed prices with written scope before payment; the homepage (/) is the services homepage. ForgeLab also runs an emerging digital-products marketplace at /marketplace/, with the full catalog at /products/. ForgeLab AI Direct is the only seller live today (81 products, 7 stocked categories); founding sellers are onboarding with a proposed 85% seller share before applicable fees, subject to eligibility, verification and payout activation. No traffic or sales are guaranteed. Done-for-you services live at /services/.
+> ForgeLab AI primarily provides Shopify store services (CRO audits, speed fixes, Klaviyo email flows, accessibility) at fixed prices with written scope before payment; the homepage (/) is the services homepage. ForgeLab also runs an emerging digital-products marketplace at /marketplace/, with the full catalog at /products/. ForgeLab AI Direct is the only seller live today (53 products, 7 stocked categories); founding sellers are onboarding with a proposed 85% seller share before applicable fees, subject to eligibility, verification and payout activation. No traffic or sales are guaranteed. Done-for-you services live at /services/.
 
 ## Shopify store services (primary)
 - [Home](https://forgelabai.tech/): Shopify store services — conversion, speed, Klaviyo email flows and accessibility. Fixed prices, written scope before payment.
@@ -12,9 +12,9 @@
 - [About](https://forgelabai.tech/about/)
 
 ## Marketplace
-- [Marketplace categories](https://forgelabai.tech/marketplace/): Category and seller-onboarding hub: 7 categories stocked today (81 ForgeLab AI Direct products); 20 planned founding-seller categories are upcoming with no products yet.
+- [Marketplace categories](https://forgelabai.tech/marketplace/): Category and seller-onboarding hub: 7 categories stocked today (53 ForgeLab AI Direct products); 20 planned founding-seller categories are upcoming with no products yet.
 - [Sell on ForgeLab](https://forgelabai.tech/sell/): Become a seller — free to join, no listing fee, non-exclusive, 85% seller / 15% marketplace split via Pocketsflow Revenue Splits (payment processing/provider fees apply).
-- [All products](https://forgelabai.tech/products/): The live ForgeLab catalog — 81 unique products.
+- [All products](https://forgelabai.tech/products/): The live ForgeLab catalog — 53 unique products.
 - [Sellers](https://forgelabai.tech/sellers/): ForgeLab AI Direct is the only seller live today; founding sellers onboarding.
 - [Category: Software & Apps](https://forgelabai.tech/marketplace/category/software-and-apps/): 39 products.
 - [Category: Toolkits](https://forgelabai.tech/marketplace/category/toolkits/): 14 products.
@@ -23,7 +23,7 @@
 - [Category: Website Templates](https://forgelabai.tech/marketplace/category/website-templates/): 4 products.
 - [Category: Courses](https://forgelabai.tech/marketplace/category/courses/): 3 products.
 - [Category: E-books](https://forgelabai.tech/marketplace/category/e-books/): 3 products.
-- Product pages: each of the 81 products has its own page at https://forgelabai.tech/products/<product-slug>/ (linked from /products/ and the category pages).
+- Product pages: each of the 53 products has its own page at https://forgelabai.tech/products/<product-slug>/ (linked from /products/ and the category pages).
 - [Seller agreement](https://forgelabai.tech/marketplace/seller-agreement/)
 - [Refund policy](https://forgelabai.tech/marketplace/refund-policy/)
 

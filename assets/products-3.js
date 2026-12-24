@@ -22,18 +22,7 @@ function totals(){var t={};cart.forEach(function(i){t[i.currency]=(t[i.currency]
 function checkoutUSD(t){return Math.round(((t.USD||0)+((t.BRL||0)/BRL_PER_USD))*100)/100}
 var FIXED_CHECKOUTS=[
  {names:["all-in-one ai business bundle"],price:179.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b0b25b65026bf701f85a"},
- {names:["ai business courses bundle"],price:49.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b0ea5b65026bf7020491"},
- {names:["ai ebooks bundle"],price:29.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b0fa5b65026bf7020b6e"},
- {names:["luxury website templates bundle"],price:149.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b1095b65026bf7020f36"},
- {names:["agency client os"],price:49,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b1265b65026bf702176f"},
- {names:["agency client os"],price:79,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b1385b65026bf7021d5a"},
  {names:["first sale sprint","first sale sprint: 50 ai prompts + templates to sell your digital product this week"],price:9,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b1485b65026bf70220f7"},
- {names:["ai business club","ai business club \u2014 monthly subscription","ai business club - monthly subscription"],price:19,url:"https://forgelabai.pocketsflow.com/checkout?subscriptionId=6b21b1605b65026bf7022d44"},
- {names:["ai automation mega bundle"],price:69.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b67e5b65026bf70338e6"},
- {names:["content creator growth bundle"],price:59.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b68f5b65026bf7033f4f"},
- {names:["ecommerce seller bundle"],price:69.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b6a55b65026bf70345a4"},
- {names:["freelancer agency bundle"],price:59.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b6b65b65026bf7034a1a"},
- {names:["digital product creator bundle"],price:79.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b6d65b65026bf7035101"},
  {names:["chatgpt & ai agents automation"],price:24.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b6ea5b65026bf7035547"},
  {names:["ai digital marketing & content systems"],price:24.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b6f95b65026bf70359b7"},
  {names:["build & sell digital products with ai tools"],price:24.99,url:"https://forgelabai.pocketsflow.com/checkout?productId=6b21b70d5b65026bf7035ed5"}
