@@ -7,7 +7,7 @@
      worker change; empty = events are no-ops, optionally console in debug). */
 (function () {
   "use strict";
-  var CF_WA_TOKEN = ""; /* <-- Ans: paste Cloudflare Web Analytics token */
+  var CF_WA_TOKEN = "efc744e788984fb3b466f4d8b4785bf0"; /* <-- Ans: paste Cloudflare Web Analytics token */
   var EVENT_ENDPOINT = ""; /* <-- set only after approved worker endpoint exists */
   var DEBUG = /[?&]fl-analytics-debug=1/.test(location.search);
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
