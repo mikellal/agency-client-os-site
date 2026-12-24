@@ -31,7 +31,7 @@
 - [Services](https://forgelabai.tech/services/): Done-for-you services overview, live demos and free sample.
 - [Premium Growth System](https://forgelabai.tech/premium/): Done-for-you website/store, AI content system and client system. $1,499, delivered in 5-7 days.
 - [Premium Specialized](https://forgelabai.tech/premium-specialized/): The Premium system specialized for clinics, real estate, restaurants and coaches. $1,499.
-- [GEO Audit & Fix Pack](https://forgelabai.tech/geo-audit/): Get recommended by AI answers. Audit $297, Fix Pack $497, monitoring $99/mo.
+- [GEO Audit](https://forgelabai.tech/geo-audit/): Get recommended by AI answers. Audit $297, Fix Pack $497, monitoring $99/mo.
 - [AI Receptionist](https://forgelabai.tech/ai-receptionist/): WhatsApp, Instagram and website AI receptionist with bookings. Setup $499 + $79/mo.
 
 ## Resources
